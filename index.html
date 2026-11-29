@@ -30,7 +30,7 @@
   return originalSet.apply(this,arguments);
  };
  window.hr106PrivacyGuard={
-  release:'MOBILE-R1.5.109-GLASS-LOGIN-PERSISTENT-AUTH',
+  release:'MOBILE-R1.5.110-SILENT-SESSION-RESTORE',
   isAllowed:function(){return permitted;},
   allowVerifiedSession:function(){permitted=true;},
   lock:function(){
@@ -126,13 +126,13 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="app-release" content="MOBILE-R1.5.109-GLASS-LOGIN-PERSISTENT-AUTH">
+<meta name="app-release" content="MOBILE-R1.5.110-SILENT-SESSION-RESTORE">
 
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b1437">
 <link rel="manifest" href="/employees/manifest.webmanifest">
-<title>سجل الموظفين – مديرية زراعة صلاح الدين • Mobile R1.5.109</title>
+<title>سجل الموظفين – مديرية زراعة صلاح الدين • Mobile R1.5.110</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;900&family=Tajawal:wght@400;500;700;800;900&family=Noto+Kufi+Arabic:wght@400;500;600;700;800;900&family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/employees/assets/fonts/hr-fonts.css?v=r1411">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -8936,9 +8936,31 @@ window.r1529ManualRefreshTimeoutGuard={release:RELEASE,timeoutMs:SECURE_TIMEOUT_
 
 </style>
 <link rel="stylesheet" href="assets/hr-glass-login-r15109.css?v=15109">
+<!-- R1.5.110 — Hide credential form until persistent Firebase auth state has resolved. -->
+<style id="hr110-session-gate-style">
+#hr105-auth.hr110-auth-resolving .hr105-login-content,#hr105-auth.hr110-auth-resolving .hr105-header{visibility:hidden!important}
+#hr105-auth #hr110-auth-loader[hidden]{display:none!important}
+#hr105-auth #hr110-auth-loader{position:absolute;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:24px;text-align:center;box-sizing:border-box;min-height:100dvh;background:radial-gradient(circle at 50% 38%,#f6faff 0%,#e8efff 54%,#dce8ff 100%);color:#092458;font-family:var(--hr-body-font,'Zain','Cairo',sans-serif)}
+#hr105-auth #hr110-auth-loader .hr110-mark{display:grid;place-items:center;width:100px;height:100px;border-radius:32px;background:linear-gradient(145deg,#fff,#dce9ff);border:2px solid #ffffffef;box-shadow:0 14px 28px #4483d13a,inset 0 2px 9px #ffffffd9}
+#hr105-auth #hr110-auth-loader .hr110-mark img{display:block;width:57px;height:57px;object-fit:contain;filter:drop-shadow(0 5px 6px #0d73eb37)}
+#hr105-auth #hr110-auth-loader .hr110-heading{font:900 clamp(19px,5vw,26px)/1.6 var(--hr-title-font,'Ya Modern Pro','Cairo',sans-serif)}
+#hr105-auth #hr110-auth-loader .hr110-description{font:700 clamp(13px,3.6vw,16px)/1.7 var(--hr-body-font,'Zain','Cairo',sans-serif);color:#4c648e}
+#hr105-auth #hr110-auth-loader .hr110-spinner{display:block;width:30px;height:30px;border:3px solid #93bcff;border-top-color:#1268ee;border-radius:50%;animation:hr110-spin .85s linear infinite}
+#hr105-auth .hr105-screen.hr109-dark #hr110-auth-loader{background:radial-gradient(circle at 50% 38%,#1b3265 0%,#10224d 60%,#07142e 100%);color:#edf4ff}
+#hr105-auth .hr105-screen.hr109-dark #hr110-auth-loader .hr110-description{color:#c2d3f3}
+@keyframes hr110-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#hr105-auth #hr110-auth-loader .hr110-spinner{animation:none}}
+</style>
+
 <!-- R1.5.105: Integrated login, based on the approved Windows/mobile design -->
-<section id="hr105-auth" aria-label="تسجيل الدخول إلى نظام شؤون الموظفين" lang="ar" dir="rtl">
+<section id="hr105-auth" class="hr110-auth-resolving" aria-label="تسجيل الدخول إلى نظام شؤون الموظفين" lang="ar" dir="rtl">
   <div class="hr105-screen">
+    <div id="hr110-auth-loader" class="hr110-auth-loader" role="status" aria-live="polite" aria-label="جارٍ التحقق من جلسة الدخول">
+      <div class="hr110-mark"><img src="assets/hr-login-brand-r.png" alt="" width="57" height="57"></div>
+      <strong class="hr110-heading">نظام الموظفين</strong>
+      <span id="hr110-auth-phase" class="hr110-description">جارٍ التحقق من الجلسة المحفوظة…</span>
+      <span class="hr110-spinner" aria-hidden="true"></span>
+    </div>
     <button id="hr109-theme-toggle" class="hr109-theme-toggle" type="button" aria-label="تفعيل الوضع الداكن" aria-pressed="false" title="الوضع الداكن"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M20.1 15.3A8.7 8.7 0 0 1 8.7 3.9 8.8 8.8 0 1 0 20.1 15.3Z"/></svg></button>
     <span class="hr109-orb hr109-orb-side" aria-hidden="true"></span>
     <span class="hr109-orb hr109-orb-bottom" aria-hidden="true"></span>
@@ -9025,6 +9047,21 @@ window.r1529ManualRefreshTimeoutGuard={release:RELEASE,timeoutMs:SECURE_TIMEOUT_
  let sessionTimeout=0;
  let restoringSession=false,manualSignInRunning=false,explicitLogout=false;
  const retrySession=el('hr105-retry-session');
+ const sessionGate=el('hr110-auth-loader'),sessionPhase=el('hr110-auth-phase');
+ function setSessionGate(visible,label){
+   if(!sessionGate)return;
+   if(visible && label && sessionPhase)sessionPhase.textContent=label;
+   shell.classList.toggle('hr110-auth-resolving',!!visible);
+   sessionGate.hidden=!visible;
+ }
+ // On no signed-in account, the regular credential form becomes visible.
+ // A restored account keeps the session gate visible until server role and employee data are verified.
+ setTimeout(function(){
+   if(shell.classList.contains('hr110-auth-resolving') && !restoringSession && !manualSignInRunning && !verified){
+     setSessionGate(false);
+     error('تعذر تحديد حالة الجلسة المحفوظة. تحقق من الاتصال ثم أعد فتح التطبيق.');
+   }
+ },25000);
  function toggleRetry(visible){retrySession.hidden=!visible;}
  const msg=text=>el('hr105-status').textContent=String(text||'');
  function error(text){el('hr105-error').textContent=String(text||'');}
@@ -9101,6 +9138,7 @@ window.r1529ManualRefreshTimeoutGuard={release:RELEASE,timeoutMs:SECURE_TIMEOUT_
    if(window.r1579FirstTapRouter)window.r1579FirstTapRouter.markReady('employee-data-ready');
    showSession();
    shell.hidden=true;
+   setSessionGate(false);
    busy(false);
  }
  async function logout(){
@@ -9151,7 +9189,7 @@ window.r1529ManualRefreshTimeoutGuard={release:RELEASE,timeoutMs:SECURE_TIMEOUT_
  });
   async function restoreSession(account){
     if(!account||restoringSession||manualSignInRunning||verified||explicitLogout)return;
-    restoringSession=true;toggleRetry(false);error('');msg('');busy(true,'جاري استعادة الجلسة الآمنة…');
+    restoringSession=true;setSessionGate(true,'جارٍ استعادة جلستك والتحقق من الصلاحيات…');toggleRetry(false);error('');msg('');busy(true,'جاري استعادة الجلسة الآمنة…');
     try{
       if(window.hr106LegacyCleanupReady)await window.hr106LegacyCleanupReady;
       if(!account.emailVerified)throw Error('يجب تأكيد البريد الإلكتروني أولًا');
@@ -9171,6 +9209,7 @@ window.r1529ManualRefreshTimeoutGuard={release:RELEASE,timeoutMs:SECURE_TIMEOUT_
       const rejected=reason.includes('رفض الخادم صلاحية')||reason.includes('يجب تأكيد البريد الإلكتروني')||reason.includes('انتهت جلسة تسجيل الدخول');
       if(rejected){try{await auth.signOut();}catch(_){}}
       else if(auth&&auth.currentUser===account){toggleRetry(true);}
+      setSessionGate(false);
       error(rejected?'تعذر التحقق من صلاحية الحساب. يرجى تسجيل الدخول مجددًا.':'تعذر استعادة الجلسة حاليًا. تحقق من اتصال الإنترنت ثم اضغط «إعادة محاولة الدخول المحفوظ».');
       busy(false);msg('');
     }finally{restoringSession=false;}
@@ -9251,22 +9290,22 @@ window.r1529ManualRefreshTimeoutGuard={release:RELEASE,timeoutMs:SECURE_TIMEOUT_
  window.hrSecureNotesOpen=openNotes;
  window.hrSecureNotesClose=closeNotes;
  window.addEventListener('keydown',function(e){if(e.key==='Escape'&&!notes.hidden)closeNotes();});
- if(!LIVE_HOST&&!LOCAL_TEST){error('هذه النسخة التجريبية مخصصة فقط لنطاق التطبيق المعتمد');busy(false);sub.disabled=true;return;}
- if(CFG.apiKey.indexOf('__HR105_')===0){error('نسخة معاينة تصميم فقط — يجب ضبط Firebase Web API Key محليًا قبل اختبار الدخول');sub.disabled=true;return;}
- if(!window.firebase||!firebase.auth){error('تعذر تحميل مكتبات Firebase؛ تحقق من الإنترنت');sub.disabled=true;return;}
+ if(!LIVE_HOST&&!LOCAL_TEST){setSessionGate(false);error('هذه النسخة التجريبية مخصصة فقط لنطاق التطبيق المعتمد');busy(false);sub.disabled=true;return;}
+ if(CFG.apiKey.indexOf('__HR105_')===0){setSessionGate(false);error('نسخة معاينة تصميم فقط — يجب ضبط Firebase Web API Key محليًا قبل اختبار الدخول');sub.disabled=true;return;}
+ if(!window.firebase||!firebase.auth){setSessionGate(false);error('تعذر تحميل مكتبات Firebase؛ تحقق من الإنترنت');sub.disabled=true;return;}
  try{
    firebase.initializeApp({apiKey:CFG.apiKey,authDomain:CFG.authDomain,projectId:CFG.projectId},'HRUnifiedR15105');
    auth=firebase.app('HRUnifiedR15105').auth();
     // Firebase securely owns the persistent auth state. No password, token or employee list is written by this UI.
     authReady=auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).then(function(){
       auth.onAuthStateChanged(function(account){
-        if(!account){toggleRetry(false);if(verified&&!explicitLogout){window.hr106PrivacyGuard.lock();location.reload();}return;}
+        if(!account){toggleRetry(false);if(verified&&!explicitLogout){window.hr106PrivacyGuard.lock();location.reload();return;}setSessionGate(false);return;}
         if(manualSignInRunning||restoringSession||verified||explicitLogout)return;
         restoreSession(account);
-      },function(){error('تعذر قراءة الجلسة المحفوظة؛ تحقق من اتصال الإنترنت');});
+      },function(){setSessionGate(false);error('تعذر قراءة الجلسة المحفوظة؛ تحقق من اتصال الإنترنت');});
       return true;
-    },function(){error('تعذر حفظ جلسة الدخول على الجهاز');return false;});
- }catch(_){error('تعذر تهيئة تسجيل الدخول الموحد');sub.disabled=true;}
+    },function(){setSessionGate(false);error('تعذر حفظ جلسة الدخول على الجهاز');return false;});
+ }catch(_){setSessionGate(false);error('تعذر تهيئة تسجيل الدخول الموحد');sub.disabled=true;}
 })();
 
 </script>
@@ -12000,7 +12039,7 @@ body.subview-career.r1583-content-open #r1507-chrome-toggle .r1507-dot{width:8px
 // R1563_CAREER_MATCH_INTEGRITY | CANONICAL_EXACT_ONLY title matching + explicit source diagnostics; no fuzzy inference.
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.109-GLASS-LOGIN-PERSISTENT-AUTH';
+var RELEASE='MOBILE-R1.5.110-SILENT-SESSION-RESTORE';
 var PAGE_ID='view-career';
 var MAP_URL='assets/job-title-progression.json';
 var JOB_URL='assets/job-titles.json';
@@ -12387,7 +12426,7 @@ body.subview-notes #r1502-dashboard{display:none!important}
 (function(){
 'use strict';
 
-var RELEASE='MOBILE-R1.5.109-GLASS-LOGIN-PERSISTENT-AUTH';
+var RELEASE='MOBILE-R1.5.110-SILENT-SESSION-RESTORE';
 var PAGE_ID='view-notes';
 var DB_NAME='hr_mobile_personal_notes';
 var DB_VERSION=1;
@@ -12950,7 +12989,7 @@ window.r1571MyNotes={
 <script id="r1551-canonical-release">
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.109-GLASS-LOGIN-PERSISTENT-AUTH';
+var RELEASE='MOBILE-R1.5.110-SILENT-SESSION-RESTORE';
 function setRelease(){try{APP_RELEASE=RELEASE}catch(e){window.APP_RELEASE=RELEASE}try{window.APP_RELEASE=RELEASE}catch(e){}try{var m=document.querySelector('meta[name="app-release"]');if(m)m.setAttribute('content',RELEASE)}catch(e){}try{R122_AUTO_STATUS='التحديث يدوي فقط';R122_AUTO_CHECK_MS=0}catch(e){}}
 function canonicalFromHtml(txt){txt=String(txt||'');var m=txt.match(/<meta\\s+name=["']app-release["']\\s+content=["']([^"']+)["'][^>]*>/i);if(!m)m=txt.match(/<meta\\s+content=["']([^"']+)["']\\s+name=["']app-release["'][^>]*>/i);return m&&m[1]?m[1]:''}
 async function fetchPublishedRelease(){if(navigator.onLine===false)return '';var u=new URL('index.html',location.href);u.searchParams.set('_release_check',Date.now().toString());u.searchParams.set('v','15105');var res=await fetch(u.toString(),{cache:'no-store',headers:{'Cache-Control':'no-cache, no-store, max-age=0','Pragma':'no-cache'}});if(!res.ok)throw new Error('HTTP '+res.status);return canonicalFromHtml(await res.text())}
@@ -13090,7 +13129,7 @@ body.light-mode #r1502-dashboard.r1579-dashboard .r1579-scope-card,body.light-mo
 // R1579_FIRST_TAP_ROUTER — explicit startup intent queue; no MutationObserver.
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.109-GLASS-LOGIN-PERSISTENT-AUTH';
+var RELEASE='MOBILE-R1.5.110-SILENT-SESSION-RESTORE';
 var state={bootReady:false,pending:null,routing:false,userIntent:null,lastRoute:'',readyReason:''};
 var MODULES={
   employees:[
@@ -13355,7 +13394,7 @@ body.light-mode #r1502-dashboard.r1580-compact .r1580-stat b{color:#17325a!impor
 // R1580_VECTOR_ICON_SYSTEM — preserves the existing Font Awesome vector icon set.
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.109-GLASS-LOGIN-PERSISTENT-AUTH';
+var RELEASE='MOBILE-R1.5.110-SILENT-SESSION-RESTORE';
 function $(s,r){return (r||document).querySelector(s)}
 function all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function numFromScope(key){var e=$('#r1502-dashboard [data-main="'+key+'"] .r1579-scope-count');var n=Number(String(e&&e.textContent||'').replace(/[^0-9]/g,''));return isFinite(n)?n:0}
@@ -13469,7 +13508,7 @@ window.r1580CompactProfessionalUI={release:RELEASE,enhance:enhance,install:insta
 // R1581_UNIFORM_CARD_TITLE_CLARITY
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.109-GLASS-LOGIN-PERSISTENT-AUTH';
+var RELEASE='MOBILE-R1.5.110-SILENT-SESSION-RESTORE';
 var lastDataMode='perm';
 var routeBusy=false;
 function qs(s,r){return (r||document).querySelector(s)}
@@ -13742,7 +13781,7 @@ body.light-mode.r1582-ui #r1502-dashboard.r1580-compact .r1579-module-card .r157
 // R1582_PROFESSIONAL_SINGLE_SCROLL
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.109-GLASS-LOGIN-PERSISTENT-AUTH';
+var RELEASE='MOBILE-R1.5.110-SILENT-SESSION-RESTORE';
 var resizeTimer=0;
 
 function q(s,r){return (r||document).querySelector(s)}
@@ -13934,7 +13973,7 @@ body.r1583-dashboard-home #r1502-dashboard.r1580-compact{
 // R1583_CONTENT_MODE_SWITCH
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.109-GLASS-LOGIN-PERSISTENT-AUTH';
+var RELEASE='MOBILE-R1.5.110-SILENT-SESSION-RESTORE';
 var contentKey='';
 var adminWrapped=false;
 
@@ -14105,7 +14144,7 @@ body.r1583-content-open.chrome-collapsed #scroll{display:block!important}
 // R1584_CAPTURED_CONTENT_MODE_FIX
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.109-GLASS-LOGIN-PERSISTENT-AUTH',pendingKey='',pendingTimer=0;
+var RELEASE='MOBILE-R1.5.110-SILENT-SESSION-RESTORE',pendingKey='',pendingTimer=0;
 function q(s,r){return (r||document).querySelector(s)}
 function forceChromeExpanded(){
  try{
@@ -14172,7 +14211,7 @@ body.r1583-content-open #r1507-chrome-toggle .r1507-dot{background:#37f0a5!impor
 // R1585_HOME_STABILITY
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.109-GLASS-LOGIN-PERSISTENT-AUTH';
+var RELEASE='MOBILE-R1.5.110-SILENT-SESSION-RESTORE';
 function returnHome(){
  if(!document.body)return false;
  try{if(window.r1507ChromeSafeFloatingToggle&&typeof window.r1507ChromeSafeFloatingToggle.set==='function')window.r1507ChromeSafeFloatingToggle.set(false)}catch(e){}
@@ -14210,7 +14249,7 @@ body.r1583-content-open:not(.r1583-dashboard-home) #r1507-chrome-toggle{
 // R1586_HOME_NO_HIDE_SHOW
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.109-GLASS-LOGIN-PERSISTENT-AUTH';
+var RELEASE='MOBILE-R1.5.110-SILENT-SESSION-RESTORE';
 function normalizeDashboardHome(){
   if(!document.body)return false;
   if(document.body.classList.contains('r1583-dashboard-home')&&!document.body.classList.contains('r1583-content-open')){
