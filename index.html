@@ -2,6 +2,32 @@
 <html lang="ar" dir="rtl">
 <head>
 
+<!-- R1.5.112: no tracking / no persistent data; only latency stamps in memory -->
+<link rel="preconnect" href="https://script.google.com" crossorigin>
+<link rel="dns-prefetch" href="https://script.googleusercontent.com">
+<style id="hr112-bridge-style">
+#hr111-performance .hr112-breakdown{display:block;font-size:12px;line-height:1.75;margin:6px 0 2px;padding:7px 10px;border-radius:10px;background:#e6f0ff;color:#122d5c;font-family:var(--hr-body-font,'Zain','Cairo',sans-serif);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+</style>
+<script id="hr112-bridge-timing-script">
+(function(){'use strict';
+ var marks=Object.create(null),pageMessages=0;
+ function mark(k){if(!Object.prototype.hasOwnProperty.call(marks,k))marks[k]=performance.now();}
+ function start(){marks=Object.create(null);pageMessages=0;mark('request');}
+ function page(){pageMessages++;mark('firstPage');marks.lastPage=performance.now();}
+ function dur(a,b){var t1=marks[a],t2=marks[b];return typeof t1==='number'&&typeof t2==='number'&&t2>=t1?((t2-t1)/1000).toFixed(2)+' ث':'—';}
+ function breakdown(){
+   if(!('request' in marks))return '';
+   return 'تفصيل جلب البيانات — رمز Firebase: '+dur('request','tokenReady')+
+   ' | تهيئة بوابة Google: '+dur('frameStart','frameReady')+
+   ' | بدء استجابة الخادم: '+dur('tokenSent','begin')+
+   ' | نقل دفعات البيانات: '+dur('begin','done')+
+   ' | تجهيز البيانات في التطبيق: '+dur('done','dataApplied')+
+   ' | عدد رسائل الدفعات: '+String(pageMessages);
+ }
+ window.hr112BridgeTiming={start:start,mark:mark,page:page,breakdown:breakdown};
+})();
+</script>
+
 <!-- R1.5.111 – private local timings only, no stored credentials or employee data -->
 <style id="hr111-perf-style">
 #hr111-performance[hidden]{display:none!important}
@@ -26,7 +52,12 @@ function report(failed){
    var v=function(k){return Number.isFinite(p[k])?sec(p[k]-started):'—';};
    detail.textContent='التهيئة: '+v('firebaseState')+' | التنظيف: '+v('cleanupDone')+' | الصلاحيات: '+span('roleStart','roleDone')+' | البيانات: '+span('dataStart','dataDone')+' | العرض: '+span('dataDone','ready')+' | الإجمالي: '+v(failed?'failed':'ready');
    var note=document.createElement('small');note.textContent='قياسات زمنية محلية فقط، لا تحتوي على بيانات موظفين أو حسابات';note.style.display='block';
-   box.append(x,heading,detail,note);document.body.appendChild(box);
+   var bridgeText=window.hr112BridgeTiming&&window.hr112BridgeTiming.breakdown?window.hr112BridgeTiming.breakdown():'';
+   var bridgeLine=null;
+   if(bridgeText){bridgeLine=document.createElement('span');bridgeLine.className='hr112-breakdown';bridgeLine.textContent=bridgeText;}
+   if(bridgeLine)box.append(x,heading,detail,bridgeLine,note);
+   else box.append(x,heading,detail,note);
+   document.body.appendChild(box);
    setTimeout(function(){if(box.parentNode)box.remove();},60000);
  }catch(_){/* diagnostics must never stop authentication */}
 }
@@ -62,7 +93,7 @@ window.hr111BootPerf={mark:mark,report:report};
   return originalSet.apply(this,arguments);
  };
  window.hr106PrivacyGuard={
-  release:'MOBILE-R1.5.111-STARTUP-TIMING',
+  release:'MOBILE-R1.5.112-DATA-BRIDGE-TIMING',
   isAllowed:function(){return permitted;},
   allowVerifiedSession:function(){permitted=true;},
   lock:function(){
@@ -159,13 +190,13 @@ window.hr111BootPerf={mark:mark,report:report};
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="app-release" content="MOBILE-R1.5.111-STARTUP-TIMING">
+<meta name="app-release" content="MOBILE-R1.5.112-DATA-BRIDGE-TIMING">
 
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b1437">
 <link rel="manifest" href="/employees/manifest.webmanifest">
-<title>سجل الموظفين – مديرية زراعة صلاح الدين • Mobile R1.5.111</title>
+<title>سجل الموظفين – مديرية زراعة صلاح الدين • Mobile R1.5.112</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;900&family=Tajawal:wght@400;500;700;800;900&family=Noto+Kufi+Arabic:wght@400;500;600;700;800;900&family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/employees/assets/fonts/hr-fonts.css?v=r1411">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -2694,7 +2725,10 @@ function hr1508DatasetFromApi(api){
      throw new Error('خدمة قراءة الموظفين الجديدة لم تُضبط بعد');
    if(location.origin!==TRUSTED_PARENT)throw new Error('مصدر تطبيق غير معتمد');
    if(!window.hr106DataLoginReady())throw new Error('يجب تسجيل الدخول والتحقق من الصلاحيات');
-   var a=auth(),user=a.currentUser,token=await user.getIdToken();
+   var a=auth(),user=a.currentUser;
+   if(window.hr112BridgeTiming)window.hr112BridgeTiming.start();
+   var token=await user.getIdToken();
+   if(window.hr112BridgeTiming)window.hr112BridgeTiming.mark('tokenReady');
    var bytes=new Uint8Array(20);crypto.getRandomValues(bytes);
    var nonce=Array.from(bytes,function(b){return b.toString(16).padStart(2,'0');}).join('');
    return new Promise(function(resolve,reject){
@@ -2717,10 +2751,11 @@ function hr1508DatasetFromApi(api){
        var data=ev.data;
        if(!data||data.hrData!=='v1'||data.nonce!==nonce)return;
        if(!window.hr106DataLoginReady()||auth().currentUser!==user){end(Error('انتهت جلسة تسجيل الدخول'));return;}
-       if(data.type==='READY'){
+        if(data.type==='READY'){
          if(state.sender&&state.sender!==ev.source)return;
+         if(window.hr112BridgeTiming)window.hr112BridgeTiming.mark('frameReady');
          state.sender=ev.source;state.senderOrigin=ev.origin;
-         try{state.sender.postMessage({hrData:'v1',nonce:nonce,type:'TOKEN',idToken:token},state.senderOrigin)}
+         try{state.sender.postMessage({hrData:'v1',nonce:nonce,type:'TOKEN',idToken:token},state.senderOrigin);if(window.hr112BridgeTiming)window.hr112BridgeTiming.mark('tokenSent')}
          catch(_){end(Error('تعذر تمرير جلسة المصادقة'));}
          return;
        }
@@ -2736,6 +2771,7 @@ function hr1508DatasetFromApi(api){
            t.permanent<0||t.contracts<0||t.permanent+t.contracts>20000){
            end(Error('بيانات وصفية غير صالحة'));return;
          }
+         if(window.hr112BridgeTiming)window.hr112BridgeTiming.mark('begin');
          state.begun=true;state.meta=meta;state.expected.permanent=t.permanent;state.expected.contracts=t.contracts;
        }else if(data.type==='PAGE'){
          var type=data.typeName||data.kind||data['typeOfRows']||data['type'];
@@ -2751,6 +2787,7 @@ function hr1508DatasetFromApi(api){
             state.received[type]>state.expected[type]){
            end(Error('حجم صفحة البيانات غير صحيح'));return;
          }
+         if(window.hr112BridgeTiming)window.hr112BridgeTiming.page();
          Array.prototype.push.apply(state.all[type],data.rows);
        }else if(data.type==='DONE'){
          if(!state.begun||data.version!==state.meta.version||
@@ -2758,6 +2795,7 @@ function hr1508DatasetFromApi(api){
            state.received.contracts!==state.expected.contracts){
            end(Error('بيانات غير مكتملة أو تغير الإصدار أثناء التحميل'));return;
          }
+         if(window.hr112BridgeTiming)window.hr112BridgeTiming.mark('done');
          var m=state.meta;
          end(null,{ok:true,version:m.version,publishedAt:m.publishedAt,
            versionMeta:m.versionMeta,changeSummary:m.changeSummary,
@@ -2766,6 +2804,7 @@ function hr1508DatasetFromApi(api){
        }
      }
      window.addEventListener('message',message);
+     if(window.hr112BridgeTiming)window.hr112BridgeTiming.mark('frameStart');
      frame.src=GATEWAY+'?embed=1&nonce='+encodeURIComponent(nonce);
      document.body.appendChild(frame);
    });
@@ -9168,6 +9207,7 @@ window.r1529ManualRefreshTimeoutGuard={release:RELEASE,timeoutMs:SECURE_TIMEOUT_
      throw Error('تعذر التحقق من بيانات الموظفين');
    }
    if(window.hr111BootPerf)window.hr111BootPerf.mark('dataDone');
+   if(window.hr112BridgeTiming)window.hr112BridgeTiming.mark('dataApplied');
    r1509RefreshVisibleUi('تم تحميل بيانات الموظفين تلقائيًا');
    const splash=el('splash');
    if(splash)splash.classList.add('hide');
@@ -12082,7 +12122,7 @@ body.subview-career.r1583-content-open #r1507-chrome-toggle .r1507-dot{width:8px
 // R1563_CAREER_MATCH_INTEGRITY | CANONICAL_EXACT_ONLY title matching + explicit source diagnostics; no fuzzy inference.
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.111-STARTUP-TIMING';
+var RELEASE='MOBILE-R1.5.112-DATA-BRIDGE-TIMING';
 var PAGE_ID='view-career';
 var MAP_URL='assets/job-title-progression.json';
 var JOB_URL='assets/job-titles.json';
@@ -12469,7 +12509,7 @@ body.subview-notes #r1502-dashboard{display:none!important}
 (function(){
 'use strict';
 
-var RELEASE='MOBILE-R1.5.111-STARTUP-TIMING';
+var RELEASE='MOBILE-R1.5.112-DATA-BRIDGE-TIMING';
 var PAGE_ID='view-notes';
 var DB_NAME='hr_mobile_personal_notes';
 var DB_VERSION=1;
@@ -13032,7 +13072,7 @@ window.r1571MyNotes={
 <script id="r1551-canonical-release">
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.111-STARTUP-TIMING';
+var RELEASE='MOBILE-R1.5.112-DATA-BRIDGE-TIMING';
 function setRelease(){try{APP_RELEASE=RELEASE}catch(e){window.APP_RELEASE=RELEASE}try{window.APP_RELEASE=RELEASE}catch(e){}try{var m=document.querySelector('meta[name="app-release"]');if(m)m.setAttribute('content',RELEASE)}catch(e){}try{R122_AUTO_STATUS='التحديث يدوي فقط';R122_AUTO_CHECK_MS=0}catch(e){}}
 function canonicalFromHtml(txt){txt=String(txt||'');var m=txt.match(/<meta\\s+name=["']app-release["']\\s+content=["']([^"']+)["'][^>]*>/i);if(!m)m=txt.match(/<meta\\s+content=["']([^"']+)["']\\s+name=["']app-release["'][^>]*>/i);return m&&m[1]?m[1]:''}
 async function fetchPublishedRelease(){if(navigator.onLine===false)return '';var u=new URL('index.html',location.href);u.searchParams.set('_release_check',Date.now().toString());u.searchParams.set('v','15105');var res=await fetch(u.toString(),{cache:'no-store',headers:{'Cache-Control':'no-cache, no-store, max-age=0','Pragma':'no-cache'}});if(!res.ok)throw new Error('HTTP '+res.status);return canonicalFromHtml(await res.text())}
@@ -13172,7 +13212,7 @@ body.light-mode #r1502-dashboard.r1579-dashboard .r1579-scope-card,body.light-mo
 // R1579_FIRST_TAP_ROUTER — explicit startup intent queue; no MutationObserver.
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.111-STARTUP-TIMING';
+var RELEASE='MOBILE-R1.5.112-DATA-BRIDGE-TIMING';
 var state={bootReady:false,pending:null,routing:false,userIntent:null,lastRoute:'',readyReason:''};
 var MODULES={
   employees:[
@@ -13437,7 +13477,7 @@ body.light-mode #r1502-dashboard.r1580-compact .r1580-stat b{color:#17325a!impor
 // R1580_VECTOR_ICON_SYSTEM — preserves the existing Font Awesome vector icon set.
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.111-STARTUP-TIMING';
+var RELEASE='MOBILE-R1.5.112-DATA-BRIDGE-TIMING';
 function $(s,r){return (r||document).querySelector(s)}
 function all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function numFromScope(key){var e=$('#r1502-dashboard [data-main="'+key+'"] .r1579-scope-count');var n=Number(String(e&&e.textContent||'').replace(/[^0-9]/g,''));return isFinite(n)?n:0}
@@ -13551,7 +13591,7 @@ window.r1580CompactProfessionalUI={release:RELEASE,enhance:enhance,install:insta
 // R1581_UNIFORM_CARD_TITLE_CLARITY
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.111-STARTUP-TIMING';
+var RELEASE='MOBILE-R1.5.112-DATA-BRIDGE-TIMING';
 var lastDataMode='perm';
 var routeBusy=false;
 function qs(s,r){return (r||document).querySelector(s)}
@@ -13824,7 +13864,7 @@ body.light-mode.r1582-ui #r1502-dashboard.r1580-compact .r1579-module-card .r157
 // R1582_PROFESSIONAL_SINGLE_SCROLL
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.111-STARTUP-TIMING';
+var RELEASE='MOBILE-R1.5.112-DATA-BRIDGE-TIMING';
 var resizeTimer=0;
 
 function q(s,r){return (r||document).querySelector(s)}
@@ -14016,7 +14056,7 @@ body.r1583-dashboard-home #r1502-dashboard.r1580-compact{
 // R1583_CONTENT_MODE_SWITCH
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.111-STARTUP-TIMING';
+var RELEASE='MOBILE-R1.5.112-DATA-BRIDGE-TIMING';
 var contentKey='';
 var adminWrapped=false;
 
@@ -14187,7 +14227,7 @@ body.r1583-content-open.chrome-collapsed #scroll{display:block!important}
 // R1584_CAPTURED_CONTENT_MODE_FIX
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.111-STARTUP-TIMING',pendingKey='',pendingTimer=0;
+var RELEASE='MOBILE-R1.5.112-DATA-BRIDGE-TIMING',pendingKey='',pendingTimer=0;
 function q(s,r){return (r||document).querySelector(s)}
 function forceChromeExpanded(){
  try{
@@ -14254,7 +14294,7 @@ body.r1583-content-open #r1507-chrome-toggle .r1507-dot{background:#37f0a5!impor
 // R1585_HOME_STABILITY
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.111-STARTUP-TIMING';
+var RELEASE='MOBILE-R1.5.112-DATA-BRIDGE-TIMING';
 function returnHome(){
  if(!document.body)return false;
  try{if(window.r1507ChromeSafeFloatingToggle&&typeof window.r1507ChromeSafeFloatingToggle.set==='function')window.r1507ChromeSafeFloatingToggle.set(false)}catch(e){}
@@ -14292,7 +14332,7 @@ body.r1583-content-open:not(.r1583-dashboard-home) #r1507-chrome-toggle{
 // R1586_HOME_NO_HIDE_SHOW
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.111-STARTUP-TIMING';
+var RELEASE='MOBILE-R1.5.112-DATA-BRIDGE-TIMING';
 function normalizeDashboardHome(){
   if(!document.body)return false;
   if(document.body.classList.contains('r1583-dashboard-home')&&!document.body.classList.contains('r1583-content-open')){
