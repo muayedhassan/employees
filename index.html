@@ -3,6 +3,7 @@
 <head>
 <script id="hr117m-opt-in">(function(){var l=new URLSearchParams(location.search).get('layout');if(l==='r15117-mobile-v2'||l==='r15118-light-v5'||l==='r15118-unified-v6')document.documentElement.classList.add('hr117m-preview');if(l==='r15118-light-v5'||l==='r15118-unified-v6')document.documentElement.classList.add('hr118-light');if(l==='r15118-unified-v6')document.documentElement.classList.add('hr118-unified');})();</script>
 <script id="hr119-government-opt-in">(function(){if(new URLSearchParams(location.search).get("layout")==="r15119-government-v7"){document.documentElement.classList.add("hr117m-preview","hr118-light","hr118-unified","hr119-government");}})();</script>
+<script id="hr120-government-opt-in">(function(){if(new URLSearchParams(location.search).get("layout")==="r15120-government-v8"){document.documentElement.classList.add("hr117m-preview","hr118-light","hr118-unified","hr119-government","hr120-polish");}})();</script>
 
 <!-- R1.5.112: no tracking / no persistent data; only latency stamps in memory -->
 <link rel="preconnect" href="https://script.google.com" crossorigin>
@@ -15085,5 +15086,265 @@ html.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-d
 @media(prefers-reduced-motion:reduce){
 html.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-scope-card,html.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-module-card{transition:none!important;}
 }
+}
+</style>
+
+<style id="hr120-government-v8">
+@font-face{font-family:HRV8Title;src:url("./assets/fonts/SFSultan-Black.ttf");font-style:normal;font-weight:400;font-display:swap;}
+@font-face{font-family:HRV8Body;src:url("./assets/fonts/ZainMobile.ttf");font-style:normal;font-weight:400;font-display:swap;}
+@font-face{font-family:HRV8Number;src:url("./assets/fonts/Stencil.ttf");font-style:normal;font-weight:400;font-display:swap;}
+html.hr120-polish{--v8-title:HRV8Title,"HRSultanArabic","SF Sultan Black","SF Sultan",sans-serif;--v8-body:HRV8Body,"Zain","HRBodyArabic",sans-serif;--v8-number:HRV8Number,"HRNumberFont","Stencil",sans-serif;}
+/* HR_R15120_GOVERNMENT_V8 — opt-in, screen only, no runtime data logic */
+@media screen {
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui{--paper:#F2F5F9!important;--card:#FFFFFF!important;--ink:#17212F!important;--muted:#475569!important;--line:#DFE6EE!important;--head-bg:#FFFFFF!important;--nav-bg:#FFFFFF!important;--red:#B52D40!important;--red-bg:#F9EDEF!important;--icon-blue:#2467A5!important;--icon-green:#187653!important;--icon-violet:#173B60!important;--icon-orange:#8C6723!important;--shadow:0 2px 9px #173B6009!important;--hr-title-font:var(--v8-title)!important;--hr-body-font:var(--v8-body)!important;--hr-number-font:var(--v8-number)!important;--r11-title-font:var(--v8-title)!important;--r11-body-font:var(--v8-body)!important;--r11-num-font:var(--v8-number)!important;background:#F2F5F9!important;color:#17212F!important;font-family:var(--v8-body)!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui .app{background:#F2F5F9!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui #main-header.header.r1432-header{background:#FFFFFF!important;border-radius:0 0 14px 14px!important;border-bottom:2px solid #B58A35!important;box-shadow:none!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui #main-header.header.r1432-header .hdr-title{color:#173B60!important;font-family:var(--v8-title)!important;font-size:clamp(15px,4.4vw,19px)!important;font-weight:400!important;line-height:1.45!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui #main-header.header.r1432-header .hdr-min,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui #main-header.header.r1432-header .hdr-dept{font-family:var(--v8-body)!important;font-size:11px!important;color:#475569!important;line-height:1.3!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui #main-header.header.r1432-header .r1432-header-logo,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui #main-header.header.r1432-header .r1432-header-logo i,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui #main-header.header.r1432-header .r1432-header-logo i:before{color:#187653!important;text-shadow:none!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui #main-header.header.r1432-header .r1432-header-logo{background:#E8F3ED!important;border-color:#CDE4D8!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui #main-header.header.r1432-header #today-date,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui #main-header.header.r1432-header #today-time{color:#173B60!important;font-family:var(--v8-number)!important;font-weight:400!important;font-size:13px!important;font-variant-numeric:tabular-nums!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui #main-header.header.r1432-header .connection-refresh{background:#E8F0FA!important;color:#2467A5!important;border-color:#CADCEC!important;font-family:var(--v8-body)!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui #main-header.header.r1432-header .r1432-connection-state{background:#E8F3ED!important;color:#187653!important;border-color:#CDE4D8!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui #main-header.header.r1432-header .connection-strip:not(.online) .r1432-connection-state{background:#F9EDEF!important;color:#B52D40!important;border-color:#E8CBD0!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact{background:#F2F5F9!important;gap:10px!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-hero,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-scope-wrap,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-group{background:#FFFFFF!important;border:1px solid #DFE6EE!important;border-radius:14px!important;box-shadow:none!important;padding:10px!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-section-title,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-hero h2{font-family:var(--v8-title)!important;color:#173B60!important;font-weight:400!important;font-size:16px!important;line-height:1.45!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-scope-card,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-module-card{background:#FFFFFF!important;border:1px solid #DFE6EE!important;border-radius:12px!important;box-shadow:none!important;min-height:70px!important;height:auto!important;padding:9px!important;gap:7px!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-scope-card.is-active,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-module-card.is-active{background:#FFFFFF!important;border-color:#2467A5!important;box-shadow:inset 0 0 0 1px #2467A5!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-card-copy b{font-family:var(--v8-title)!important;font-weight:400!important;font-size:14px!important;color:#173B60!important;line-height:1.45!important;white-space:normal!important;overflow-wrap:anywhere!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-card-copy small,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-section-note,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-hero p{font-family:var(--v8-body)!important;font-size:12px!important;color:#475569!important;line-height:1.35!important;white-space:normal!important;text-overflow:clip!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-card-ico,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-mini-ico,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-hero-icon{background:#E8F0FA!important;color:#2467A5!important;border:1px solid #D7E5F4!important;border-radius:10px!important;box-shadow:none!important;text-shadow:none!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-card-ico{width:36px!important;height:36px!important;font-size:20px!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-card-ico i{color:inherit!important;text-shadow:none!important;font-size:inherit!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-scope-card[data-main="cont"] .r1579-card-ico{background:#FAF5E9!important;color:#8C6723!important;border-color:#EADDBE!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-scope-card[data-main="admin"] .r1579-card-ico{background:#E8EEF5!important;color:#173B60!important;border-color:#D8E2EF!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-module-card[data-key="updates"] .r1579-card-ico,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-module-card[data-key="career"] .r1579-card-ico{background:#E8F3ED!important;color:#187653!important;border-color:#CDE4D8!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-module-card[data-key="alerts"] .r1579-card-ico{background:#F9EDEF!important;color:#B52D40!important;border-color:#E8CBD0!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-scope-count{color:#173B60!important;background:#E8F0FA!important;border-color:#D7E5F4!important;font-family:var(--v8-number)!important;font-size:18px!important;font-weight:400!important;min-height:28px!important;height:auto!important;text-shadow:none!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-scope-card[data-main="admin"] .r1579-scope-count{font-family:var(--v8-body)!important;font-size:12px!important;color:#173B60!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-scope-grid,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-module-grid,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-groups{gap:10px!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-module-card:before{background:none!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1579-boot-ready #r1502-dashboard .r1579-ready-pill{color:#187653!important;background:#E8F3ED!important;border-color:#CDE4D8!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1579-boot-ready #r1502-dashboard .r1579-ready-pill i{color:#187653!important;text-shadow:none!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1432-home-hero,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r14-hero,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r147-hero,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r12-home,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1424-hero,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .updates-hero,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1551-hero,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1470-hero,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1475-hero,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1594-hero,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1590-lawhero,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1597-hero,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1571-refhero,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1562-employeeShell{background:#FFFFFF!important;border-radius:14px!important;border-color:#DFE6EE!important;box-shadow:none!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r14-title,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r12-hero-title,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1424-hero-title,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1424-section-title,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .updates-hero-title,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .updates-section-title,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1551-hero-title,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1470-title,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1475-title,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1562-title,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1590-lawtitle,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1571-overview-title,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1571-paneltitle,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .aqs-title,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .employee-results-title b,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .admin-section-title{color:#173B60!important;font-family:var(--v8-title)!important;font-weight:400!important;font-size:16px!important;line-height:1.5!important;text-shadow:none!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1562-name,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r14-name,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r12-card-name,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r11-card-name{font-family:var(--v8-body)!important;font-size:16px!important;font-weight:600!important;color:#173B60!important;line-height:1.45!important;white-space:normal!important;overflow-wrap:anywhere!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r14-kpi-v,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r12-kpi-v,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1424-hero-kpi-v,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .updates-kpi-v,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1432-scope-kpi b,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r146-kpi-body b,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r147-kpi-body b,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1551-kpi b,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1557-kpi b,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1470-kpi b,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1475-kpi b,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1590-kpi b,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1571-stat b,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .admin-sum-card b,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1470-count,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .updates-tab-count{font-family:var(--v8-number)!important;font-weight:400!important;color:#173B60!important;font-size:clamp(18px,5vw,28px)!important;text-shadow:none!important;line-height:1.3!important;font-variant-numeric:tabular-nums!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r14-kpi-v:is(.danger,.error,.overdue,.is-danger),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r12-kpi-v:is(.danger,.error,.overdue,.is-danger),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1424-hero-kpi-v:is(.danger,.error,.overdue,.is-danger),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .updates-kpi-v:is(.danger,.error,.overdue,.is-danger),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1432-scope-kpi b:is(.danger,.error,.overdue,.is-danger),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r146-kpi-body b:is(.danger,.error,.overdue,.is-danger),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r147-kpi-body b:is(.danger,.error,.overdue,.is-danger),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1551-kpi b:is(.danger,.error,.overdue,.is-danger),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1557-kpi b:is(.danger,.error,.overdue,.is-danger),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1470-kpi b:is(.danger,.error,.overdue,.is-danger),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1475-kpi b:is(.danger,.error,.overdue,.is-danger),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1590-kpi b:is(.danger,.error,.overdue,.is-danger),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1571-stat b:is(.danger,.error,.overdue,.is-danger),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .admin-sum-card b:is(.danger,.error,.overdue,.is-danger),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1470-count:is(.danger,.error,.overdue,.is-danger),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .updates-tab-count:is(.danger,.error,.overdue,.is-danger){color:#B52D40!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r14-kpi-v:is(.success,.positive,.is-success),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r12-kpi-v:is(.success,.positive,.is-success),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1424-hero-kpi-v:is(.success,.positive,.is-success),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .updates-kpi-v:is(.success,.positive,.is-success),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1432-scope-kpi b:is(.success,.positive,.is-success),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r146-kpi-body b:is(.success,.positive,.is-success),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r147-kpi-body b:is(.success,.positive,.is-success),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1551-kpi b:is(.success,.positive,.is-success),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1557-kpi b:is(.success,.positive,.is-success),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1470-kpi b:is(.success,.positive,.is-success),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1475-kpi b:is(.success,.positive,.is-success),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1590-kpi b:is(.success,.positive,.is-success),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1571-stat b:is(.success,.positive,.is-success),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .admin-sum-card b:is(.success,.positive,.is-success),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1470-count:is(.success,.positive,.is-success),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .updates-tab-count:is(.success,.positive,.is-success){color:#187653!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1432-meta-badge b,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r14-version b,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r147-version-badge b{color:#173B60!important;font-family:var(--v8-number)!important;font-weight:400!important;font-size:13px!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r14-kpi-l,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r12-kpi-l,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1424-hero-kpi-l,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .updates-kpi-l,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1432-scope-kpi small,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r146-kpi-body span,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r147-kpi-body span,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1571-stat small{font-family:var(--v8-body)!important;font-size:13px!important;color:#475569!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .aqs-input-row,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r702-main-input,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1551-searchbox,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1551-search{background:#E8F0FA!important;border-color:#CBDDED!important;color:#173B60!important;border-radius:12px!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r14-action,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r147-actions button,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1424-export-btn{background:#E8F0FA!important;border-color:#CBDDED!important;color:#2467A5!important;font-family:var(--v8-body)!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #view-list .r14-emp-card,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #view-list .r12-emp-card,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #view-list .r11-emp-card,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #view-list .emp-card,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #view-list .r14-search-result,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #view-list .aqs-result{background:#FFFFFF!important;border-color:#DFE6EE!important;border-radius:12px!important;box-shadow:none!important;margin-block-end:8px!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #view-list .r14-emp-card:nth-child(even),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #view-list .r12-emp-card:nth-child(even),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #view-list .r11-emp-card:nth-child(even),
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #view-list .emp-card:nth-child(even){background:#FAFCFE!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #view-list .r14-serial,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #view-list .r11-card-num,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #view-list .r12-card-file{color:#173B60!important;background:#E8F0FA!important;font-family:var(--v8-number)!important;font-weight:400!important;font-size:13px!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui .main-tabs,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui .sub-tabs{background:#FFFFFF!important;border-color:#DFE6EE!important;box-shadow:none!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui .main-tab,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui .sub-tab{background:#FFFFFF!important;color:#475569!important;font-family:var(--v8-body)!important;text-shadow:none!important;border-radius:10px!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui .main-tab.perm-active,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui .main-tab.cont-active,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui .main-tab.admin-active,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui .sub-tab.perm-sub-active,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui .sub-tab.cont-sub-active,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui .sub-tab.admin-sub-active{background:#E8F0FA!important;color:#2467A5!important;border-color:#CADCEC!important;box-shadow:none!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui .main-tab i,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui .sub-tab i{color:inherit!important;text-shadow:none!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #r1507-chrome-toggle,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #r1503-chrome-handle{background:#E8F0FA!important;color:#2467A5!important;border-color:#CADCEC!important;box-shadow:none!important;}
+@media(max-width:360px){
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-card-copy b{font-size:12px!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-card-copy small{font-size:11px!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-card-ico{width:32px!important;height:32px!important;font-size:18px!important;}
+}
+@media(prefers-reduced-motion:reduce){
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-scope-card,html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-module-card{transition:none!important;}
+}
+}
+
+@media screen {
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui #main-header.header.r1432-header{padding:calc(var(--safe-top,0px) + 7px) 12px 7px!important;border-radius:0 0 12px 12px!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui #main-header.header.r1432-header .hdr-title{font-size:clamp(16px,4.5vw,19px)!important;font-weight:400!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui #main-header.header.r1432-header .r1432-date-chip{min-height:28px!important;padding:3px 6px!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui #main-header.header.r1432-header .r1432-connection-strip{margin-top:4px!important;min-height:30px!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-scope-card.is-active,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-module-card.is-active{border:1px solid #2467A5!important;outline:none!important;box-shadow:0 0 0 1px #2467A5!important;background:#FFFFFF!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-card-copy b{font-family:var(--v8-title)!important;font-size:13px!important;font-weight:400!important;line-height:1.5!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-card-copy small,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-section-note{font-family:var(--v8-body)!important;font-size:11px!important;font-weight:400!important;line-height:1.5!important;white-space:normal!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-scope-count{font-family:var(--v8-number)!important;font-weight:400!important;font-synthesis:none!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-scope-card[data-main="admin"] .r1579-scope-count{font-family:var(--v8-body)!important;font-size:12px!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-hero,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-card,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-kpi{background:#FFFFFF!important;color:#173B60!important;border:1px solid #DFE6EE!important;border-radius:14px!important;box-shadow:none!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-hero:before,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-hero:after{background:none!important;opacity:0!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-hero-head{gap:8px!important;flex-wrap:wrap!important;align-items:center!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-hero-copy{flex:1 1 145px!important;min-width:0!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-title,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-card-title,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-banner-title{font-family:var(--v8-title)!important;font-weight:400!important;font-size:15px!important;line-height:1.5!important;color:#173B60!important;text-shadow:none!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-sub,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-health span,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-kpi-l,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-card-sub,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-row-l,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-banner-text,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-note{font-family:var(--v8-body)!important;font-size:12px!important;font-weight:400!important;line-height:1.55!important;color:#475569!important;text-shadow:none!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-hero-ico,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-card-ico{background:#E8F0FA!important;color:#2467A5!important;border-color:#CADCEC!important;box-shadow:none!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-hero-ico i,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-card-ico i{color:#2467A5!important;text-shadow:none!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-health{background:#F2F5F9!important;border-color:#DFE6EE!important;min-width:0!important;padding:7px 9px!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-health strong{font-family:var(--v8-body)!important;color:#173B60!important;font-size:14px!important;font-weight:600!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-kpi-v,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-row-v.info{font-family:var(--v8-number)!important;font-size:13px!important;font-weight:400!important;font-synthesis:none!important;color:#173B60!important;white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important;line-height:1.4!important;text-shadow:none!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-kpi i{color:#2467A5!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-row-v{font-family:var(--v8-body)!important;font-size:12px!important;color:#173B60!important;line-height:1.5!important;overflow-wrap:anywhere!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-row-v.ok,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-pill.ok,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-status-banner:not(.warn):not(.bad) i{color:#187653!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-row-v.warn,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-pill.warn,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-status-banner.warn i{color:#8C6723!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-row-v.bad,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-pill.bad,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-status-banner.bad i{color:#B52D40!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-status-banner{background:#E8F3ED!important;border-color:#CDE4D8!important;box-shadow:none!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-status-banner.warn{background:#FAF5E9!important;border-color:#E8D9B5!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-status-banner.bad{background:#F9EDEF!important;border-color:#E8CBD0!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-action{font-family:var(--v8-body)!important;font-size:13px!important;box-shadow:none!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-action.primary{background:#2467A5!important;color:#FFFFFF!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-action.green{background:#187653!important;color:#FFFFFF!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .sys71-action.ghost{background:#E8F0FA!important;color:#173B60!important;border-color:#CADCEC!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll *:has(> .r1435-tab){background:#F2F5F9!important;box-shadow:none!important;border-color:#DFE6EE!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1435-tab{font-family:var(--v8-body)!important;font-size:13px!important;font-weight:600!important;box-shadow:none!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1424-hero-sub,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .r1424-section-sub{font-family:var(--v8-body)!important;font-size:12px!important;line-height:1.55!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll{padding-top:4px!important;scroll-padding-bottom:70px!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .system-page-r71,
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll .reports-page{padding-top:6px!important;margin-top:0!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #r1503-chrome-handle{max-width:125px!important;min-height:38px!important;padding:5px 8px!important;border-radius:12px!important;box-shadow:none!important;backdrop-filter:none!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #r1503-chrome-handle .r1503-handle-text:after{font-family:var(--v8-body)!important;font-size:11px!important;font-weight:600!important;}
+html.hr120-polish.hr119-government.hr118-unified.hr118-light body.light-mode.r1582-ui.r1583-content-open #scroll{padding-bottom:calc(var(--safe-bottom,0px) + 70px)!important;}
 }
 </style>
