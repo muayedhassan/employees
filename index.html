@@ -42,25 +42,7 @@ var started=performance.now(),p=Object.create(null);
 function mark(k){p[k]=performance.now();}
 function sec(ms){return Number.isFinite(ms)&&ms>=0?(ms/1000).toFixed(1)+' ث':'—';}
 function span(a,b){return (Number.isFinite(p[a])&&Number.isFinite(p[b]))?sec(p[b]-p[a]):'—';}
-function report(failed){
- try{
-   var existing=document.getElementById('hr111-performance');if(existing)existing.remove();
-   var box=document.createElement('aside');box.id='hr111-performance';box.setAttribute('role','status');
-   var x=document.createElement('button');x.type='button';x.textContent='إخفاء';x.onclick=function(){box.remove();};
-   var heading=document.createElement('strong');heading.textContent=failed?'قياس الاستعادة (لم تكتمل)':'قياس سرعة فتح النظام';
-   var detail=document.createElement('span');detail.className='hr111-metrics';
-   var v=function(k){return Number.isFinite(p[k])?sec(p[k]-started):'—';};
-   detail.textContent='التهيئة: '+v('firebaseState')+' | التنظيف: '+v('cleanupDone')+' | الصلاحيات: '+span('roleStart','roleDone')+' | البيانات: '+span('dataStart','dataDone')+' | العرض: '+span('dataDone','ready')+' | الإجمالي: '+v(failed?'failed':'ready');
-   var note=document.createElement('small');note.textContent='قياسات زمنية محلية فقط، لا تحتوي على بيانات موظفين أو حسابات';note.style.display='block';
-   var bridgeText=window.hr112BridgeTiming&&window.hr112BridgeTiming.breakdown?window.hr112BridgeTiming.breakdown():'';
-   var bridgeLine=null;
-   if(bridgeText){bridgeLine=document.createElement('span');bridgeLine.className='hr112-breakdown';bridgeLine.textContent=bridgeText;}
-   if(bridgeLine)box.append(x,heading,detail,bridgeLine,note);
-   else box.append(x,heading,detail,note);
-   document.body.appendChild(box);
-   setTimeout(function(){if(box.parentNode)box.remove();},60000);
- }catch(_){/* diagnostics must never stop authentication */}
-}
+function report(failed){ /* Startup timing panel disabled; timing hooks retained. */ }
 window.hr111BootPerf={mark:mark,report:report};
 })();
 </script>
