@@ -1,6 +1,6 @@
 {
-  "name": "سجل الموظفين - Mobile R1.5.127",
-  "short_name": "HR Mobile R1.5.127",
+  "name": "سجل الموظفين - Mobile R1.5.128",
+  "short_name": "HR Mobile R1.5.128",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
@@ -8,7 +8,7 @@
   "display": "standalone",
   "background_color": "#061024",
   "theme_color": "#10265f",
-  "description": "Night-only employee registry with compact collapsible header and Stencil numerals. Existing data and security protections preserved.",
+  "description": "Night-only employee registry with gold header edge, spaced role icons, compact scope cards and Stencil numerals.",
   "icons": [
     {
       "src": "assets/icon-192.png",
