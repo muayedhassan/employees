@@ -1,10 +1,31 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script id="hr117m-opt-in">(function(){var l=new URLSearchParams(location.search).get('layout');if(l==='r15117-mobile-v2'||l==='r15118-light-v5'||l==='r15118-unified-v6')document.documentElement.classList.add('hr117m-preview');if(l==='r15118-light-v5'||l==='r15118-unified-v6')document.documentElement.classList.add('hr118-light');if(l==='r15118-unified-v6')document.documentElement.classList.add('hr118-unified');})();</script>
-<script id="hr119-government-opt-in">(function(){if(new URLSearchParams(location.search).get("layout")==="r15119-government-v7"){document.documentElement.classList.add("hr117m-preview","hr118-light","hr118-unified","hr119-government");}})();</script>
-<script id="hr120-government-opt-in">(function(){if(new URLSearchParams(location.search).get("layout")==="r15120-government-v8"){document.documentElement.classList.add("hr117m-preview","hr118-light","hr118-unified","hr119-government","hr120-polish");}})();</script>
-<script id="hr121-government-night-opt-in">(function(){if(new URLSearchParams(location.search).get("layout")==="r15121-government-night-v9"){document.documentElement.classList.add("hr117m-preview","hr118-light","hr118-unified","hr119-government","hr120-polish","hr121-night");}})();</script>
+<script id="hr122-night-only">/* HR_R15122_NIGHT_ONLY_BASELINE */
+(function(){
+'use strict';
+var root=document.documentElement;
+root.classList.add("hr117m-preview","hr118-light","hr118-unified","hr119-government","hr120-polish","hr121-night","hr122-night-only");
+function lock(){
+  var body=document.body;if(!body)return;
+  if(body.classList.contains("light-mode")||body.classList.contains("light")){body.classList.remove("light-mode","light");}
+  if(typeof window.lightMode==="boolean"&&window.lightMode){window.lightMode=false;}
+  var button=document.getElementById("theme-btn");
+  if(button&&!button.disabled){button.disabled=true;button.hidden=true;button.setAttribute("aria-hidden","true");button.setAttribute("tabindex","-1");}
+}
+function init(){
+  lock();
+  if(document.body&&typeof MutationObserver!=="undefined"){
+    new MutationObserver(lock).observe(document.body,{attributes:true,attributeFilter:["class"]});
+  }
+}
+if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",init,{once:true});}else{init();}
+window.addEventListener("pageshow",lock);
+})();
+</script>
+
+
+
 
 <!-- R1.5.112: no tracking / no persistent data; only latency stamps in memory -->
 <link rel="preconnect" href="https://script.google.com" crossorigin>
@@ -15653,5 +15674,13 @@ html.hr121-night.hr120-polish.hr119-government.hr118-unified.hr118-light body:no
 html.hr121-night.hr120-polish.hr119-government.hr118-unified.hr118-light body:not(.light-mode).r1582-ui #r1502-dashboard .r1579-scope-count{font-family:var(--v8-number)!important;font-weight:400!important;font-synthesis:none!important;color:#A6D0FF!important;}
 html.hr121-night.hr120-polish.hr119-government.hr118-unified.hr118-light body:not(.light-mode).r1582-ui #r1502-dashboard .r1579-scope-card[data-main="admin"] .r1579-scope-count{font-family:var(--v8-body)!important;}
 html.hr121-night.hr120-polish.hr119-government.hr118-unified.hr118-light body:not(.light-mode).r1582-ui.r1583-content-open #scroll .sys71-kpi-v{font-family:var(--v8-number),var(--v8-body)!important;font-weight:400!important;font-synthesis:none!important;}
+}
+</style>
+
+<style id="hr122-night-only-style">
+@media screen {
+html.hr122-night-only #theme-btn,
+html.hr122-night-only #main-header .r1432-theme-btn{display:none!important;visibility:hidden!important;pointer-events:none!important;}
+html.hr122-night-only{color-scheme:dark;background:#0D1522;}
 }
 </style>
