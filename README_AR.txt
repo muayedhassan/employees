@@ -1,7 +1,7 @@
 مشروع تطبيق الموظفين WebView / Median
 =====================================
-الإصدار الرسمي المعتمد: MOBILE-R1.5.129-UNIFIED-NEON-INTERIOR
-المرجع السابق: 0556ef01741f3accca98517a3b08c6efb11e8d2c
+الإصدار الرسمي المعتمد: MOBILE-R1.5.130-COMPACT-TYPOGRAPHY-CARDS
+المرجع السابق: bf8788e44114c78ad536c610fdf0ed61d83bc0fe
 الرابط الأساسي: https://muayedhassan.github.io/employees/
 المظهر: ليلي دائم، واجهة رئيسية Neon Fluent بالأزرق والأخضر والبنفسجي. تنسيقات الصفحات الداخلية السابقة محفوظة.
 سياسة الإصدارات: كل تطوير لاحق يبدأ من آخر main منشور ومتحقق منه، ويستخدم رقم إصدار جديد في VERSION.txt ووسم app-release ومتغيرات الإصدار وmanifest.webmanifest ومدقق الإصدار.
@@ -16,3 +16,5 @@ R1.5.127: compact header, collapsible details, restored Stencil numbers and date
 R1.5.128: gold bottom header border, spaced gold role icons, slightly smaller scope cards; Stencil and header toggle retained.
 
 R1.5.129: unified neon interior surfaces and gold top footer edges; original routing, printing, data, header and home preserved.
+
+R1.5.130: compact typography and card spacing; original routing, printing, data, colors and gold header/footer preserved.
