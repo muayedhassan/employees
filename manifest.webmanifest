@@ -1,6 +1,6 @@
 {
-  "name": "سجل الموظفين - Mobile R1.5.130",
-  "short_name": "HR Mobile R1.5.130",
+  "name": "سجل الموظفين - Mobile R1.5.131",
+  "short_name": "HR Mobile R1.5.131",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
@@ -8,7 +8,7 @@
   "display": "standalone",
   "background_color": "#061024",
   "theme_color": "#10265f",
-  "description": "Night-only employee registry with compact typography and aligned cards; existing Neon identity and gold edges preserved.",
+  "description": "Night-only employee registry with readable typography and non-overlapping interior navigation; Neon identity preserved.",
   "icons": [
     {
       "src": "assets/icon-192.png",
