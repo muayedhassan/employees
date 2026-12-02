@@ -1,6 +1,6 @@
 {
-  "name": "سجل الموظفين - Mobile R1.5.102",
-  "short_name": "HR Mobile R1.5.102",
+  "name": "سجل الموظفين - Mobile R1.5.125",
+  "short_name": "HR Mobile R1.5.125",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
@@ -8,7 +8,7 @@
   "display": "standalone",
   "background_color": "#061024",
   "theme_color": "#10265f",
-  "description": "Fixes five-digit appointment order numbers displaying as Excel dates. Existing privacy and PDF/Excel protections preserved.",
+  "description": "Night-only employee registry with Microsoft Fluent Color icons. Existing security and employee data protections preserved.",
   "icons": [
     {
       "src": "assets/icon-192.png",
