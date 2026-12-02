@@ -1,7 +1,7 @@
 مشروع تطبيق الموظفين WebView / Median
 =====================================
-الإصدار الرسمي المعتمد: MOBILE-R1.5.126-NEON-FLUENT-HOME
-المرجع السابق: 301e2ba1c4017732415f2bc3683b49bb5f48ae7c
+الإصدار الرسمي المعتمد: MOBILE-R1.5.127-NEON-COMPACT-HEADER
+المرجع السابق: 79b8ec4b55177d47bfcda630d77409cc0876f3ab
 الرابط الأساسي: https://muayedhassan.github.io/employees/
 المظهر: ليلي دائم، واجهة رئيسية Neon Fluent بالأزرق والأخضر والبنفسجي. تنسيقات الصفحات الداخلية السابقة محفوظة.
 سياسة الإصدارات: كل تطوير لاحق يبدأ من آخر main منشور ومتحقق منه، ويستخدم رقم إصدار جديد في VERSION.txt ووسم app-release ومتغيرات الإصدار وmanifest.webmanifest ومدقق الإصدار.
@@ -10,3 +10,5 @@
 الحماية: لا تنشر بيانات الموظفين أو ملفات Excel أو بيانات الاعتماد. لا تحذف IndexedDB أو مفاتيح الجلسة. لا تغيّر عقد الربط أو الصلاحيات ضمن تحديث الواجهة.
 الفحص قبل النشر: npm run verify:mobile و VERIFY_MOBILE_R1.cmd.
 المجلد المحلي الأصلي C:\HRMobileRepo-SecureApp-CLEAN قد يتضمن تعديلات غير مدمجة؛ لا تكتب فوقه أو تعيد ضبطه.
+
+R1.5.127: compact header, collapsible details, restored Stencil numbers and dates, smaller scope cards.
