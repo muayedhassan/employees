@@ -100,7 +100,7 @@ window.hr111BootPerf={mark:mark,report:report};
   return originalSet.apply(this,arguments);
  };
  window.hr106PrivacyGuard={
-  release:'MOBILE-R1.5.134-CLEAN-LABELS-SMOOTH-FIRST-OPEN',
+  release:'MOBILE-R1.5.135-REFINED-LOADER-CLEAN-UI-TEXT',
   isAllowed:function(){return permitted;},
   allowVerifiedSession:function(){permitted=true;},
   lock:function(){
@@ -197,13 +197,13 @@ window.hr111BootPerf={mark:mark,report:report};
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="app-release" content="MOBILE-R1.5.134-CLEAN-LABELS-SMOOTH-FIRST-OPEN">
+<meta name="app-release" content="MOBILE-R1.5.135-REFINED-LOADER-CLEAN-UI-TEXT">
 
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b1437">
 <link rel="manifest" href="/employees/manifest.webmanifest">
-<title>سجل الموظفين – مديرية زراعة صلاح الدين • Mobile R1.5.134</title>
+<title>سجل الموظفين – مديرية زراعة صلاح الدين • Mobile R1.5.135</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;900&family=Tajawal:wght@400;500;700;800;900&family=Noto+Kufi+Arabic:wght@400;500;600;700;800;900&family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/employees/assets/fonts/hr-fonts.css?v=r1411">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -2012,6 +2012,33 @@ html:root #hr105-auth #hr110-auth-loader .hr110-spinner{width:22px!important;hei
 @media(prefers-reduced-motion:reduce){html:root #splash .splash-fill,html:root #hr105-auth #hr110-auth-loader .hr110-spinner{animation:none!important;}}
 }
 </style>
+<style id="hr135-refined-loader">
+/* HR_R15135_REFINED_LOADER — presentation only; authentication remains authoritative. */
+@media screen {
+html:root #hr105-auth:not([hidden]) #hr110-auth-loader:not([hidden]){background:radial-gradient(ellipse at 50% 25%,#19385A 0%,#0C1B34 43%,#08152C 82%)!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:0!important;padding:24px!important;color:#F3F6FC!important;box-sizing:border-box!important;font-family:HR133Zain,"Zain","Noto Sans Arabic",Tahoma,Arial,sans-serif!important;}
+html:root #hr105-auth #hr110-auth-loader[hidden]{display:none!important;}
+html:root #hr105-auth #hr110-auth-loader .hr110-mark{display:grid!important;place-items:center!important;width:68px!important;height:68px!important;border-radius:22px!important;background:linear-gradient(145deg,#253F65,#142942)!important;border:1px solid #D4B36B!important;box-shadow:0 8px 28px #0003!important;margin-bottom:20px!important;}
+html:root #hr105-auth #hr110-auth-loader .hr110-mark img{width:43px!important;height:43px!important;filter:none!important;}
+html:root #hr105-auth #hr110-auth-loader .hr110-heading{font-family:HR133Sultan,HR133Zain,"Zain",Tahoma,Arial,sans-serif!important;font-size:21px!important;font-weight:400!important;font-synthesis:none!important;color:#F3F6FC!important;line-height:1.55!important;margin:0!important;}
+html:root #hr105-auth #hr110-auth-loader .hr135-org{font-family:HR133Zain,"Zain",Tahoma,Arial,sans-serif!important;font-size:14px!important;color:#D4B36B!important;margin:2px 0 25px!important;}
+html:root #hr105-auth #hr110-auth-loader .hr110-description{font-family:HR133Zain,"Zain",Tahoma,Arial,sans-serif!important;font-size:14px!important;font-weight:400!important;font-synthesis:none!important;color:#C6D4E9!important;line-height:1.6!important;min-height:24px!important;max-width:100%!important;}
+html:root #hr105-auth #hr110-auth-loader .hr110-spinner{display:none!important;}
+html:root #hr105-auth #hr110-auth-loader .hr135-progress{display:grid!important;gap:10px!important;width:min(280px,100%)!important;margin-top:18px!important;}
+.hr135-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;direction:rtl;}
+.hr135-track span{display:block;position:relative;overflow:hidden;height:5px;border-radius:6px;background:#304565;}
+.hr135-track span.hr135-done{background:#D4B36B;}
+.hr135-track span.hr135-current{background:#425878;}
+.hr135-track span.hr135-current::after{content:"";position:absolute;inset-block:0;width:42%;border-radius:6px;background:linear-gradient(90deg,#A88A4B,#F2D58E);animation:hr135-progress 1.35s ease-in-out infinite alternate;}
+@keyframes hr135-progress{from{right:0}to{right:58%}}
+.hr135-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;color:#A7B7CF;font-family:HR133Zain,"Zain",Tahoma,Arial,sans-serif;font-size:12px;line-height:1.5;}
+.hr135-steps .hr135-done,.hr135-steps .hr135-current{color:#F0D18B;}
+html:root #splash{background:radial-gradient(ellipse at 50% 25%,#19385A,#08152C 80%)!important;}
+html:root #splash .splash-title{font-family:HR133Sultan,HR133Zain,"Zain",Tahoma,Arial,sans-serif!important;font-weight:400!important;font-size:20px!important;}
+html:root #splash .splash-bar{width:min(220px,70vw)!important;height:5px!important;background:#304565!important;}
+html:root #splash .splash-fill{background:linear-gradient(90deg,#A88A4B,#F2D58E)!important;}
+@media(prefers-reduced-motion:reduce){.hr135-track span.hr135-current::after{animation:none!important;width:100%;opacity:.7;}}
+}
+</style>
 </head>
 <body class="subview-list">
 <div id="stars"></div>
@@ -2224,6 +2251,7 @@ html:root #hr105-auth #hr110-auth-loader .hr110-spinner{width:22px!important;hei
           <div><b><i class="fas fa-sliders"></i> فلاتر البحث</b><small>خصص النتائج بدون مغادرة بطاقة البحث.</small></div>
           <div class="r702-filter-head-actions"><span id="active-filter-text"></span><button type="button" id="filter-close-btn" class="r702-filter-close" title="إغلاق الفلاتر"><i class="fas fa-chevron-up"></i></button></div>
         </div>
+        <label class="r702-filter-item hr135-search-field"><span>مجال البحث</span><select class="filter-select" id="hr135-search-mode" aria-label="مجال البحث"><option value="all">شامل</option><option value="name">الاسم</option></select></label>
         <label class="r702-filter-item"><span><i class="fas fa-venus-mars"></i> الجنس</span><select class="filter-select" id="filter-gender" onchange="doFilter()"><option value="">كل الأجناس</option></select></label>
         <label class="r702-filter-item"><span><i class="fas fa-user-check"></i> الحالة الوظيفية</span><select class="filter-select" id="filter-status" onchange="doFilter()"><option value="">كل الحالات</option></select></label>
         <label class="r702-filter-item"><span><i class="fas fa-sitemap"></i> الشعبة / القسم</span><select class="filter-select" id="filter-division" onchange="doFilter()"><option value="">كل الشعب</option></select></label>
@@ -9053,9 +9081,9 @@ window.r1529ManualRefreshTimeoutGuard={release:RELEASE,timeoutMs:SECURE_TIMEOUT_
   <div class="hr105-screen">
     <div id="hr110-auth-loader" class="hr110-auth-loader" role="status" aria-live="polite" aria-label="جارٍ التحقق من جلسة الدخول">
       <div class="hr110-mark"><img src="assets/hr-login-brand-r.png" alt="" width="57" height="57"></div>
-      <strong class="hr110-heading">نظام الموظفين</strong>
+      <strong class="hr110-heading">نظام الموظفين</strong><span class="hr135-org">مديرية زراعة صلاح الدين</span>
       <span id="hr110-auth-phase" class="hr110-description">جارٍ التحقق من الجلسة المحفوظة…</span>
-      <span class="hr110-spinner" aria-hidden="true"></span>
+      <span class="hr110-spinner" aria-hidden="true"></span><div class="hr135-progress" aria-label="مراحل تجهيز النظام"><div class="hr135-track" aria-hidden="true"><span></span><span></span><span></span></div><div class="hr135-steps"><span>الجلسة</span><span>الصلاحيات</span><span>البيانات</span></div></div>
     </div>
     <button id="hr109-theme-toggle" class="hr109-theme-toggle" type="button" aria-label="تفعيل الوضع الداكن" aria-pressed="false" title="الوضع الداكن"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M20.1 15.3A8.7 8.7 0 0 1 8.7 3.9 8.8 8.8 0 1 0 20.1 15.3Z"/></svg></button>
     <span class="hr109-orb hr109-orb-side" aria-hidden="true"></span>
@@ -9117,6 +9145,35 @@ window.r1529ManualRefreshTimeoutGuard={release:RELEASE,timeoutMs:SECURE_TIMEOUT_
 
 <script src="https://www.gstatic.com/firebasejs/11.6.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/11.6.0/firebase-auth-compat.js"></script>
+<script id="hr135-ui-progress">
+/* HR_R15135_PRESENTATION_BINDINGS — observe genuine phase labels; delegate search to existing controls. */
+(function(){
+ 'use strict';
+ const phase=document.getElementById('hr110-auth-phase');
+ const loader=document.getElementById('hr110-auth-loader');
+ if(phase&&loader){
+   const steps=Array.from(loader.querySelectorAll('.hr135-steps span'));
+   const segments=Array.from(loader.querySelectorAll('.hr135-track span'));
+   function update(){
+     const label=phase.textContent||'';
+     const step=label.includes('تحميل بيانات الموظفين')?2:label.includes('صلاحيات الحساب')?1:0;
+     [steps,segments].forEach(group=>group.forEach((el,j)=>{el.classList.toggle('hr135-done',j<step);el.classList.toggle('hr135-current',j===step);}));
+     steps.forEach((el,j)=>{if(j===step)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');});
+   }
+   update();new MutationObserver(update).observe(phase,{childList:true,characterData:true,subtree:true});
+ }
+ const picker=document.getElementById('hr135-search-mode'),types=document.getElementById('aqs-types'),scope=document.getElementById('search-scope');
+ if(picker&&types&&scope){
+   function sync(){const option=picker.querySelector('option[value="'+scope.value+'"]');picker.value=option?scope.value:'all';}
+   picker.addEventListener('change',function(){
+     const value=picker.value;if(value!=='all'&&value!=='name')return;
+     const target=types.querySelector('[data-aqs-field="'+value+'"]');if(target&&!target.disabled)target.click();sync();
+   });
+   new MutationObserver(sync).observe(types,{subtree:true,attributes:true,attributeFilter:['class']});
+   sync();
+ }
+})();
+</script>
 <script id="hr105-unified-auth-script">
 /* HR R1.5.105 Unified Firebase sign-in + secure Apps Script notes bridge.
    Candidate only; never publish until hosted iframe + RPC end-to-end tests pass.
@@ -9437,7 +9494,9 @@ window.r1529ManualRefreshTimeoutGuard={release:RELEASE,timeoutMs:SECURE_TIMEOUT_
   try{APP_RELEASE=RELEASE;}catch(e){window.APP_RELEASE=RELEASE;}
   try{window.APP_RELEASE=RELEASE;}catch(e){}
 })();
-</script>\n\n<style id="r1543-dashboard-card-order-style">
+</script>
+
+<style id="r1543-dashboard-card-order-style">
 #r1502-dashboard .r1502-module-card[data-key="system"]{
   grid-column:1 / -1;
 }
@@ -9888,7 +9947,8 @@ window.r1546OfficialDataContract={
   window.addEventListener('load',function(){setRelease();setTimeout(setRelease,500);});
   window.r1546CanonicalReleaseFix={release:RELEASE,check:checkUpdate,apply:applyUpdate,fetchPublishedRelease:fetchPublishedRelease};
 })();
-</script>\n
+</script>
+
 <!-- MOBILE R1.5.47: shared review state across all HR manager devices -->
 <!-- R1.5.104: obsolete manager notes script disabled and removed: r1547-manager-notes-shared-review-state-script -->
 
@@ -12146,7 +12206,7 @@ body.subview-career.r1583-content-open #r1507-chrome-toggle .r1507-dot{width:8px
 // R1563_CAREER_MATCH_INTEGRITY | CANONICAL_EXACT_ONLY title matching + explicit source diagnostics; no fuzzy inference.
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.134-CLEAN-LABELS-SMOOTH-FIRST-OPEN';
+var RELEASE='MOBILE-R1.5.135-REFINED-LOADER-CLEAN-UI-TEXT';
 var PAGE_ID='view-career';
 var MAP_URL='assets/job-title-progression.json';
 var JOB_URL='assets/job-titles.json';
@@ -12533,7 +12593,7 @@ body.subview-notes #r1502-dashboard{display:none!important}
 (function(){
 'use strict';
 
-var RELEASE='MOBILE-R1.5.134-CLEAN-LABELS-SMOOTH-FIRST-OPEN';
+var RELEASE='MOBILE-R1.5.135-REFINED-LOADER-CLEAN-UI-TEXT';
 var PAGE_ID='view-notes';
 var DB_NAME='hr_mobile_personal_notes';
 var DB_VERSION=1;
@@ -13096,13 +13156,13 @@ window.r1571MyNotes={
 <script id="r1551-canonical-release">
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.134-CLEAN-LABELS-SMOOTH-FIRST-OPEN';
+var RELEASE='MOBILE-R1.5.135-REFINED-LOADER-CLEAN-UI-TEXT';
 function setRelease(){try{APP_RELEASE=RELEASE}catch(e){window.APP_RELEASE=RELEASE}try{window.APP_RELEASE=RELEASE}catch(e){}try{var m=document.querySelector('meta[name="app-release"]');if(m)m.setAttribute('content',RELEASE)}catch(e){}try{R122_AUTO_STATUS='التحديث يدوي فقط';R122_AUTO_CHECK_MS=0}catch(e){}}
 function canonicalFromHtml(txt){txt=String(txt||'');var m=txt.match(/<meta\s+name=["']app-release["']\s+content=["']([^"']+)["'][^>]*>/i);if(!m)m=txt.match(/<meta\s+content=["']([^"']+)["']\s+name=["']app-release["'][^>]*>/i);return m&&m[1]?m[1]:''}
-async function fetchPublishedRelease(){if(navigator.onLine===false)return '';var u=new URL('index.html',location.href);u.searchParams.set('_release_check',Date.now().toString());u.searchParams.set('v','15134');var res=await fetch(u.toString(),{cache:'no-store',headers:{'Cache-Control':'no-cache, no-store, max-age=0','Pragma':'no-cache'}});if(!res.ok)throw new Error('HTTP '+res.status);return canonicalFromHtml(await res.text())}
+async function fetchPublishedRelease(){if(navigator.onLine===false)return '';var u=new URL('index.html',location.href);u.searchParams.set('_release_check',Date.now().toString());u.searchParams.set('v','15135');var res=await fetch(u.toString(),{cache:'no-store',headers:{'Cache-Control':'no-cache, no-store, max-age=0','Pragma':'no-cache'}});if(!res.ok)throw new Error('HTTP '+res.status);return canonicalFromHtml(await res.text())}
 async function checkUpdate(showMessage){setRelease();if(navigator.onLine===false){if(showMessage&&typeof showToast==='function')showToast('لا يمكن فحص تحديث النظام بدون إنترنت','warn');return false}try{if(showMessage&&typeof showToast==='function')showToast('جاري فحص تحديث النظام...');var remote=await fetchPublishedRelease();if(!remote)throw new Error('MISSING_PUBLISHED_RELEASE');var has=remote!==RELEASE;try{R71_REMOTE_RELEASE=remote||RELEASE;R71_UPDATE_STATE=has?'new':'current';R122_AUTO_STATUS=has?'تحديث متوفر يدويًا':'محدث'}catch(e){}if(showMessage&&typeof showToast==='function')showToast(has?'يوجد تحديث جديد، يمكنك ضغط حدث النظام الآن':'النظام محدث ولا يحتاج إجراء');return has}catch(e){try{R71_UPDATE_STATE='error';R122_AUTO_STATUS='تعذر الفحص'}catch(_){}if(showMessage&&typeof showToast==='function')showToast('تعذر فحص تحديث النظام حاليًا','warn');return false}}
-async function applyUpdate(){setRelease();if(navigator.onLine===false){if(typeof showToast==='function')showToast('تحديث النظام يحتاج إنترنت','warn');return}var run=async function(){if(typeof showToast==='function')showToast('جاري تنزيل أحدث واجهة...');try{if('caches' in window){var keys=await caches.keys();await Promise.all(keys.filter(function(k){return k.indexOf('employee-registry-')===0}).map(function(k){return caches.delete(k)}))}}catch(e){}try{if('serviceWorker' in navigator){var reg=await navigator.serviceWorker.register('service-worker.js?v=15134&_u='+Date.now(),{scope:'./',updateViaCache:'none'});try{await reg.update()}catch(e){}try{if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'})}catch(e){}}}catch(e){}var u=new URL('index.html',location.href);u.search='';u.searchParams.set('v','15134');u.searchParams.set('_manual_update',Date.now().toString());location.replace(u.toString())};if(typeof showConfirm==='function')showConfirm('تحديث النظام يدويًا','سيتم تنزيل أحدث واجهة مرة واحدة فقط. بيانات الموظفين وIndexedDB ومفتاح البيانات لن تُحذف.',run);else if(window.confirm('تحديث النظام يدويًا؟'))await run()}
-setRelease();try{r71FetchDeployedRelease=fetchPublishedRelease}catch(e){}try{r71CheckInterface=function(silent){if(silent)return Promise.resolve(false);return checkUpdate(true)}}catch(e){}try{r122CheckForAppUpdate=function(silent){if(silent){try{R122_AUTO_STATUS='التحديث يدوي فقط'}catch(e){}return Promise.resolve(false)}return checkUpdate(true)}}catch(e){}try{r122ApplyInterfaceUpdate=applyUpdate}catch(e){}try{r71ForceRefresh=applyUpdate}catch(e){}try{r71CheckAll=async function(){await checkUpdate(true)}}catch(e){}try{r122RefreshAppAndData=async function(){await checkUpdate(true);return false}}catch(e){}try{r122StartAutoUpdateWatchers=function(){try{R122_AUTO_WATCHERS_STARTED=true;R122_AUTO_STATUS='التحديث يدوي فقط'}catch(e){}return false}}catch(e){}try{r122RegisterServiceWorker=async function(){if(!('serviceWorker' in navigator)||location.protocol==='file:')return;try{return await navigator.serviceWorker.register('service-worker.js?v=15134',{scope:'./',updateViaCache:'none'})}catch(e){}}}catch(e){}
+async function applyUpdate(){setRelease();if(navigator.onLine===false){if(typeof showToast==='function')showToast('تحديث النظام يحتاج إنترنت','warn');return}var run=async function(){if(typeof showToast==='function')showToast('جاري تنزيل أحدث واجهة...');try{if('caches' in window){var keys=await caches.keys();await Promise.all(keys.filter(function(k){return k.indexOf('employee-registry-')===0}).map(function(k){return caches.delete(k)}))}}catch(e){}try{if('serviceWorker' in navigator){var reg=await navigator.serviceWorker.register('service-worker.js?v=15135&_u='+Date.now(),{scope:'./',updateViaCache:'none'});try{await reg.update()}catch(e){}try{if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'})}catch(e){}}}catch(e){}var u=new URL('index.html',location.href);u.search='';u.searchParams.set('v','15135');u.searchParams.set('_manual_update',Date.now().toString());location.replace(u.toString())};if(typeof showConfirm==='function')showConfirm('تحديث النظام يدويًا','سيتم تنزيل أحدث واجهة مرة واحدة فقط. بيانات الموظفين وIndexedDB ومفتاح البيانات لن تُحذف.',run);else if(window.confirm('تحديث النظام يدويًا؟'))await run()}
+setRelease();try{r71FetchDeployedRelease=fetchPublishedRelease}catch(e){}try{r71CheckInterface=function(silent){if(silent)return Promise.resolve(false);return checkUpdate(true)}}catch(e){}try{r122CheckForAppUpdate=function(silent){if(silent){try{R122_AUTO_STATUS='التحديث يدوي فقط'}catch(e){}return Promise.resolve(false)}return checkUpdate(true)}}catch(e){}try{r122ApplyInterfaceUpdate=applyUpdate}catch(e){}try{r71ForceRefresh=applyUpdate}catch(e){}try{r71CheckAll=async function(){await checkUpdate(true)}}catch(e){}try{r122RefreshAppAndData=async function(){await checkUpdate(true);return false}}catch(e){}try{r122StartAutoUpdateWatchers=function(){try{R122_AUTO_WATCHERS_STARTED=true;R122_AUTO_STATUS='التحديث يدوي فقط'}catch(e){}return false}}catch(e){}try{r122RegisterServiceWorker=async function(){if(!('serviceWorker' in navigator)||location.protocol==='file:')return;try{return await navigator.serviceWorker.register('service-worker.js?v=15135',{scope:'./',updateViaCache:'none'})}catch(e){}}}catch(e){}
 document.addEventListener('DOMContentLoaded',function(){setRelease();setTimeout(setRelease,250);setTimeout(setRelease,1200)});window.addEventListener('load',function(){setRelease();setTimeout(setRelease,500)});window.r1551CanonicalRelease={release:RELEASE,check:checkUpdate,apply:applyUpdate};
 })();
 </script>
@@ -13236,7 +13296,7 @@ body.light-mode #r1502-dashboard.r1579-dashboard .r1579-scope-card,body.light-mo
 // R1579_FIRST_TAP_ROUTER — explicit startup intent queue; no MutationObserver.
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.134-CLEAN-LABELS-SMOOTH-FIRST-OPEN';
+var RELEASE='MOBILE-R1.5.135-REFINED-LOADER-CLEAN-UI-TEXT';
 var state={bootReady:false,pending:null,routing:false,userIntent:null,lastRoute:'',readyReason:''};
 var MODULES={
   employees:[
@@ -13502,7 +13562,7 @@ body.light-mode #r1502-dashboard.r1580-compact .r1580-stat b{color:#17325a!impor
 // R1580_VECTOR_ICON_SYSTEM — preserves the existing Font Awesome vector icon set.
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.134-CLEAN-LABELS-SMOOTH-FIRST-OPEN';
+var RELEASE='MOBILE-R1.5.135-REFINED-LOADER-CLEAN-UI-TEXT';
 function $(s,r){return (r||document).querySelector(s)}
 function all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function numFromScope(key){var e=$('#r1502-dashboard [data-main="'+key+'"] .r1579-scope-count');var n=Number(String(e&&e.textContent||'').replace(/[^0-9]/g,''));return isFinite(n)?n:0}
@@ -13616,7 +13676,7 @@ window.r1580CompactProfessionalUI={release:RELEASE,enhance:enhance,install:insta
 // R1581_UNIFORM_CARD_TITLE_CLARITY
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.134-CLEAN-LABELS-SMOOTH-FIRST-OPEN';
+var RELEASE='MOBILE-R1.5.135-REFINED-LOADER-CLEAN-UI-TEXT';
 var lastDataMode='perm';
 var routeBusy=false;
 function qs(s,r){return (r||document).querySelector(s)}
@@ -13889,7 +13949,7 @@ body.light-mode.r1582-ui #r1502-dashboard.r1580-compact .r1579-module-card .r157
 // R1582_PROFESSIONAL_SINGLE_SCROLL
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.134-CLEAN-LABELS-SMOOTH-FIRST-OPEN';
+var RELEASE='MOBILE-R1.5.135-REFINED-LOADER-CLEAN-UI-TEXT';
 var resizeTimer=0;
 
 function q(s,r){return (r||document).querySelector(s)}
@@ -14081,7 +14141,7 @@ body.r1583-dashboard-home #r1502-dashboard.r1580-compact{
 // R1583_CONTENT_MODE_SWITCH
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.134-CLEAN-LABELS-SMOOTH-FIRST-OPEN';
+var RELEASE='MOBILE-R1.5.135-REFINED-LOADER-CLEAN-UI-TEXT';
 var contentKey='';
 var adminWrapped=false;
 
@@ -14252,7 +14312,7 @@ body.r1583-content-open.chrome-collapsed #scroll{display:block!important}
 // R1584_CAPTURED_CONTENT_MODE_FIX
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.134-CLEAN-LABELS-SMOOTH-FIRST-OPEN',pendingKey='',pendingTimer=0;
+var RELEASE='MOBILE-R1.5.135-REFINED-LOADER-CLEAN-UI-TEXT',pendingKey='',pendingTimer=0;
 function q(s,r){return (r||document).querySelector(s)}
 function forceChromeExpanded(){
  try{
@@ -14319,7 +14379,7 @@ body.r1583-content-open #r1507-chrome-toggle .r1507-dot{background:#37f0a5!impor
 // R1585_HOME_STABILITY
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.134-CLEAN-LABELS-SMOOTH-FIRST-OPEN';
+var RELEASE='MOBILE-R1.5.135-REFINED-LOADER-CLEAN-UI-TEXT';
 function returnHome(){
  if(!document.body)return false;
  try{if(window.r1507ChromeSafeFloatingToggle&&typeof window.r1507ChromeSafeFloatingToggle.set==='function')window.r1507ChromeSafeFloatingToggle.set(false)}catch(e){}
@@ -14357,7 +14417,7 @@ body.r1583-content-open:not(.r1583-dashboard-home) #r1507-chrome-toggle{
 // R1586_HOME_NO_HIDE_SHOW
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.134-CLEAN-LABELS-SMOOTH-FIRST-OPEN';
+var RELEASE='MOBILE-R1.5.135-REFINED-LOADER-CLEAN-UI-TEXT';
 function normalizeDashboardHome(){
   if(!document.body)return false;
   if(document.body.classList.contains('r1583-dashboard-home')&&!document.body.classList.contains('r1583-content-open')){
@@ -16656,5 +16716,35 @@ html.hr122-night-only:is(#hr134-specificity-guard,:root):is(#hr134-specificity-g
 html.hr122-night-only:is(#hr134-specificity-guard,:root):is(#hr134-specificity-guard,:root):is(#hr134-specificity-guard,:root):is(#hr134-specificity-guard,:root):is(#hr134-specificity-guard,:root) body:not(.light-mode).r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-group .r1579-module-card .r1579-arrow{align-self:center!important;}
 html.hr122-night-only:is(#hr134-specificity-guard,:root):is(#hr134-specificity-guard,:root):is(#hr134-specificity-guard,:root):is(#hr134-specificity-guard,:root):is(#hr134-specificity-guard,:root) body:not(.light-mode).r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-scope-wrap .r1579-section-note{display:block!important;}
 html.hr122-night-only:is(#hr134-specificity-guard,:root):is(#hr134-specificity-guard,:root):is(#hr134-specificity-guard,:root):is(#hr134-specificity-guard,:root):is(#hr134-specificity-guard,:root) body:not(.light-mode).r1582-ui.r1583-dashboard-home #r1502-dashboard.r1579-dashboard.r1580-compact .r1579-scope-grid .r1579-scope-card{min-height:80px!important;padding:6px 4px!important;}
+}
+</style>
+
+<style id="hr135-clean-interior">
+/* HR_R15135_CLEAN_INTERIOR — hide specified redundant text, not data or routing. */
+@media screen {
+html.hr122-night-only:is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root) body:not(.light-mode).r1582-ui.r1583-content-open #view-reports .r1424-hero-sub,
+html.hr122-night-only:is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root) body:not(.light-mode).r1582-ui.r1583-content-open #view-reports .r1424-section-head:has(+ .r1424-templates) .r1424-section-sub,
+html.hr122-night-only:is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root) body:not(.light-mode).r1582-ui.r1583-content-open #view-list .r1432-hero-note,
+html.hr122-night-only:is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root) body:not(.light-mode).r1582-ui.r1583-content-open #view-list .r1441-hero-meta .r1432-meta-badge > :is(span,small),
+html.hr122-night-only:is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root) body:not(.light-mode).r1582-ui.r1583-content-open #view-list .r1441-kpis .r147-kpi-body > small,
+html.hr122-night-only:is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root) body:not(.light-mode).r1582-ui.r1583-content-open #view-list #aqs-types,
+html.hr122-night-only:is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root) body:not(.light-mode).r1582-ui.r1583-content-open #view-list #page-live-status,
+html.hr122-night-only:is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root) body:not(.light-mode).r1582-ui.r1583-content-open #view-list .employee-results-title small{display:none!important;}
+html.hr122-night-only:is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root) body:not(.light-mode).r1582-ui.r1583-content-open #view-reports .r1424-hero-main{align-items:center!important;gap:9px!important;margin-block-end:9px!important;min-height:0!important;}
+html.hr122-night-only:is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root) body:not(.light-mode).r1582-ui.r1583-content-open #view-reports .r1424-section-head:has(+ .r1424-templates){align-items:center!important;min-height:0!important;padding-block:8px!important;}
+html.hr122-night-only:is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root) body:not(.light-mode).r1582-ui.r1583-content-open #view-list .r1432-home-main{align-items:center!important;gap:8px!important;}
+html.hr122-night-only:is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root) body:not(.light-mode).r1582-ui.r1583-content-open #view-list .r1441-hero-meta{gap:7px!important;margin-block:8px!important;align-items:stretch!important;}
+html.hr122-night-only:is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root) body:not(.light-mode).r1582-ui.r1583-content-open #view-list .r1441-hero-meta .r1432-meta-badge{min-height:38px!important;padding:7px 4px!important;display:grid!important;place-items:center!important;gap:0!important;}
+html.hr122-night-only:is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root) body:not(.light-mode).r1582-ui.r1583-content-open #view-list .r1441-hero-meta .r1432-meta-badge b{font-family:HR133Digits,HR133Zain,"Zain",Tahoma,Arial,sans-serif!important;font-weight:400!important;font-synthesis:none!important;overflow-wrap:anywhere!important;text-align:center!important;white-space:normal!important;font-size:12px!important;}
+html.hr122-night-only:is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root) body:not(.light-mode).r1582-ui.r1583-content-open #view-list .r1441-kpis{gap:7px!important;align-items:stretch!important;}
+html.hr122-night-only:is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root) body:not(.light-mode).r1582-ui.r1583-content-open #view-list .r1441-kpis .r147-kpi{min-height:64px!important;padding:6px 4px!important;gap:4px!important;}
+html.hr122-night-only:is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root) body:not(.light-mode).r1582-ui.r1583-content-open #view-list .r1441-kpis .r147-kpi-body{display:grid!important;gap:3px!important;align-content:center!important;}
+html.hr122-night-only:is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root) body:not(.light-mode).r1582-ui.r1583-content-open #view-list #admin-quick-search{padding:10px!important;gap:8px!important;}
+html.hr122-night-only:is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root) body:not(.light-mode).r1582-ui.r1583-content-open #view-list #admin-quick-search .aqs-head{margin-block-end:8px!important;min-height:0!important;}
+html.hr122-night-only:is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root) body:not(.light-mode).r1582-ui.r1583-content-open #view-list #admin-quick-search .r702-main-input{margin-block-start:0!important;min-height:44px!important;}
+html.hr122-night-only:is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root) body:not(.light-mode).r1582-ui.r1583-content-open #view-list #admin-quick-search .r701-search-toolbar{gap:7px!important;margin-block-start:8px!important;}
+html.hr122-night-only:is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root) body:not(.light-mode).r1582-ui.r1583-content-open #view-list .employee-results-head{align-items:center!important;min-height:0!important;padding-block:8px!important;}
+html.hr122-night-only:is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root) body:not(.light-mode).r1582-ui.r1583-content-open #view-list #adv-filters .hr135-search-field{min-width:0!important;}
+html.hr122-night-only:is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root):is(#hr135-specificity-guard,:root) body:not(.light-mode).r1582-ui.r1583-content-open #view-list #adv-filters .hr135-search-field select{width:100%!important;min-width:0!important;min-height:36px!important;font-family:HR133Zain,"Zain",Tahoma,Arial,sans-serif!important;}
 }
 </style>

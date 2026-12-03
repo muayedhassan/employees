@@ -3,7 +3,7 @@ import fs from 'node:fs';
 
 const fail=m=>{console.error('VERIFY_MOBILE_R1 FAIL:',m);process.exit(1)};
 const read=p=>fs.readFileSync(p,'utf8');
-const E='MOBILE-R1.5.134-CLEAN-LABELS-SMOOTH-FIRST-OPEN';
+const E='MOBILE-R1.5.135-REFINED-LOADER-CLEAN-UI-TEXT';
 const CAREER='MOBILE-R1.5.88-REFERENCE-BACKED-CAREER-PROGRESSION-CONSOLIDATION';
 const countOf=(h,n)=>h.split(n).length-1;
 const key=(d,t)=>d+'|||'+String(t||'').trim();
@@ -19,7 +19,7 @@ const m=JSON.parse(read('manifest.webmanifest'));
 const v=read('VERSION.txt').trim();
 
 if(v!==E||!i.includes('<meta name="app-release" content="'+E+'">'))fail('release mismatch');
-if(!String(m.name||'').includes('R1.5.134')||!String(m.short_name||'').includes('R1.5.134'))fail('manifest release mismatch');
+if(!String(m.name||'').includes('R1.5.135')||!String(m.short_name||'').includes('R1.5.135'))fail('manifest release mismatch');
 
 for(const x of [
  'R1579_DASHBOARD_VISUAL_SYSTEM_FIRST_TAP_NAVIGATION_FIX_RELEASE',
@@ -64,7 +64,7 @@ for(const x of [
 if(!sw.includes('R1.5.106 network-only Service Worker')||!sw.includes("r.mode==='navigate'")||!sw.includes("fetch(r,{cache:'no-store'})"))fail('network-only service worker mismatch');
 for(const marker of ['HR_R15122_NIGHT_ONLY_BASELINE','HR_R15123_GOLD_ACCENT_V11','HR_R15125_FLUENT_COLOR_V13'])if(!i.includes(marker))fail('missing stable design '+marker);
 const canonical=i.match(/<script id="r1551-canonical-release">([\s\S]*?)<\/script>/);
-if(!canonical||!canonical[1].includes(E)||!canonical[1].includes('service-worker.js?v=15134')||!canonical[1].includes('MISSING_PUBLISHED_RELEASE'))fail('canonical updater mismatch');
+if(!canonical||!canonical[1].includes(E)||!canonical[1].includes('service-worker.js?v=15135')||!canonical[1].includes('MISSING_PUBLISHED_RELEASE'))fail('canonical updater mismatch');
 const parser=canonical[1].match(/function canonicalFromHtml\(txt\)\{[^\r\n]+/);
 if(!parser||new Function(parser[0]+';return canonicalFromHtml(arguments[0])')(i)!==E)fail('canonical release reader mismatch');
 
@@ -136,3 +136,6 @@ console.log("VERIFY_R15133_REFINED_NEON OK");
 
 if(!i.includes("HR_R15134_CLEAN_LABELS")||!i.includes("HR_R15134_SMOOTH_FIRST_OPEN"))fail("Clean labels or startup visual layer missing");
 console.log("VERIFY_R15134_CLEAN_LABELS_SMOOTH_FIRST_OPEN OK");
+
+if(!i.includes("HR_R15135_CLEAN_INTERIOR")||!i.includes("HR_R15135_REFINED_LOADER")||!i.includes("HR_R15135_PRESENTATION_BINDINGS"))fail("Refined loader or interior missing");
+console.log("VERIFY_R15135_REFINED_LOADER_CLEAN_UI_TEXT OK");
