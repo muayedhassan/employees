@@ -1,6 +1,6 @@
 {
-  "name": "سجل الموظفين - Mobile R1.5.135",
-  "short_name": "HR Mobile R1.5.135",
+  "name": "سجل الموظفين - Mobile R1.5.136",
+  "short_name": "HR Mobile R1.5.136",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
@@ -8,7 +8,7 @@
   "display": "standalone",
   "background_color": "#061024",
   "theme_color": "#10265f",
-  "description": "Refined Neon with phase-aware startup progress and simplified internal interfaces.",
+  "description": "Refined Neon gold interior accents and responsive search; original authentication and data policy preserved.",
   "icons": [
     {
       "src": "assets/icon-192.png",
