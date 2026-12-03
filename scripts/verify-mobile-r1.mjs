@@ -3,7 +3,7 @@ import fs from 'node:fs';
 
 const fail=m=>{console.error('VERIFY_MOBILE_R1 FAIL:',m);process.exit(1)};
 const read=p=>fs.readFileSync(p,'utf8');
-const E='MOBILE-R1.5.137-SMART-SPACE-GOLD-NAVIGATION';
+const E='MOBILE-R1.5.138-RECORDS-SMART-FILTERS';
 const CAREER='MOBILE-R1.5.88-REFERENCE-BACKED-CAREER-PROGRESSION-CONSOLIDATION';
 const countOf=(h,n)=>h.split(n).length-1;
 const key=(d,t)=>d+'|||'+String(t||'').trim();
@@ -19,7 +19,7 @@ const m=JSON.parse(read('manifest.webmanifest'));
 const v=read('VERSION.txt').trim();
 
 if(v!==E||!i.includes('<meta name="app-release" content="'+E+'">'))fail('release mismatch');
-if(!String(m.name||'').includes('R1.5.137')||!String(m.short_name||'').includes('R1.5.137'))fail('manifest release mismatch');
+if(!String(m.name||'').includes('R1.5.138')||!String(m.short_name||'').includes('R1.5.138'))fail('manifest release mismatch');
 
 for(const x of [
  'R1579_DASHBOARD_VISUAL_SYSTEM_FIRST_TAP_NAVIGATION_FIX_RELEASE',
@@ -64,7 +64,7 @@ for(const x of [
 if(!sw.includes('R1.5.106 network-only Service Worker')||!sw.includes("r.mode==='navigate'")||!sw.includes("fetch(r,{cache:'no-store'})"))fail('network-only service worker mismatch');
 for(const marker of ['HR_R15122_NIGHT_ONLY_BASELINE','HR_R15123_GOLD_ACCENT_V11','HR_R15125_FLUENT_COLOR_V13'])if(!i.includes(marker))fail('missing stable design '+marker);
 const canonical=i.match(/<script id="r1551-canonical-release">([\s\S]*?)<\/script>/);
-if(!canonical||!canonical[1].includes(E)||!canonical[1].includes('service-worker.js?v=15137')||!canonical[1].includes('MISSING_PUBLISHED_RELEASE'))fail('canonical updater mismatch');
+if(!canonical||!canonical[1].includes(E)||!canonical[1].includes('service-worker.js?v=15138')||!canonical[1].includes('MISSING_PUBLISHED_RELEASE'))fail('canonical updater mismatch');
 const parser=canonical[1].match(/function canonicalFromHtml\(txt\)\{[^\r\n]+/);
 if(!parser||new Function(parser[0]+';return canonicalFromHtml(arguments[0])')(i)!==E)fail('canonical release reader mismatch');
 
@@ -143,5 +143,8 @@ console.log("VERIFY_R15135_REFINED_LOADER_CLEAN_UI_TEXT OK");
 if(!i.includes("HR_R15136_GOLD_UI")||!i.includes("HR_R15136_RESPONSIVE_SEARCH")||!i.includes("HR_R15136_TWO_ROW_DISTANCE"))fail("R1.5.136 patch missing");
 console.log("VERIFY_R15136_GOLD_UI_RESPONSIVE_SEARCH OK");
 
-if(!i.includes("HR_R15137_SMART_SPACE_GOLD_NAVIGATION")||!i.includes("HR_R15137_HEADER_DEFAULT_COLLAPSED")||!i.includes("HR_R15137_PERSISTENT_NAV"))fail("R1.5.137 patch missing");
+if(!i.includes("HR_R15137_SMART_SPACE_GOLD_NAVIGATION")||!i.includes("HR_R15137_HEADER_DEFAULT_COLLAPSED")||!i.includes("HR_R15137_PERSISTENT_NAV"))fail("R1.5.138 patch missing");
 console.log("VERIFY_R15137_SMART_SPACE_GOLD_NAVIGATION OK");
+
+if(!i.includes("HR_R15138_RECORDS_FILTER_PAGINATION")||!i.includes("HR_R15138_RESULTS_SUMMARY")||!i.includes('id="filter-step"')||!i.includes('id="hr138-result-total"'))fail("R1.5.138 records patch missing");
+console.log("VERIFY_R15138_RECORDS_SMART_FILTERS OK");
