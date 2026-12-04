@@ -1,6 +1,6 @@
 {
-  "name": "سجل الموظفين - Mobile R1.5.138",
-  "short_name": "HR Mobile R1.5.138",
+  "name": "سجل الموظفين - Mobile R1.5.139",
+  "short_name": "HR Mobile R1.5.139",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
@@ -8,7 +8,7 @@
   "display": "standalone",
   "background_color": "#061024",
   "theme_color": "#10265f",
-  "description": "Secure employee records with four filters, live result counts and list-contained pagination; dark gold persistent navigation retained.",
+  "description": "Secure employee records and premium employee profile; existing privacy, filters, PDF and navigation retained.",
   "icons": [
     {
       "src": "assets/icon-192.png",
