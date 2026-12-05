@@ -1,8 +1,8 @@
 {
-    "versionCode":  5,
-    "versionName":  "1.2.2-secure",
-    "file":  "HR-ANDROID-V1.2.2-SECURE.apk",
-    "sha256":  "5fbe5ce5952d438de71d09521dc64cd8a52a627a948dad375ac70e5b8d6efd11",
-    "sizeBytes":  6656404,
-    "notes":  "واجهة أدوات جديدة، عرض الإصدار وحجم التحديث، متابعة التنزيل والتحقق، وإلغاء التنزيل وإعادة المحاولة."
+    "versionCode":  6,
+    "versionName":  "1.2.3-secure",
+    "file":  "HR-ANDROID-V1.2.3-SECURE.apk",
+    "sha256":  "5feba38ab40ad650927fbd3121865f02a5f572f661efc1c496a2305023f4c0d5",
+    "sizeBytes":  6738492,
+    "notes":  "تصحيح خطوط واجهات Android الأصلية لتطابق النظام: SF Sultan Black وZain Mobile وStencil، مع المحافظة على أدوات الإصدار السابق والتحديث الآمن."
 }
