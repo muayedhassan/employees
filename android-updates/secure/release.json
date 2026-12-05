@@ -1,6 +1,8 @@
 {
-    "versionCode":  4,
-    "versionName":  "1.2.1-secure",
-    "file":  "HR-ANDROID-V1.2.1-SECURE.apk",
-    "sha256":  "49454c05f0fc8addb1081b71106481327cf337837534c3155e18b16be64e8049"
+    "versionCode":  5,
+    "versionName":  "1.2.2-secure",
+    "file":  "HR-ANDROID-V1.2.2-SECURE.apk",
+    "sha256":  "5fbe5ce5952d438de71d09521dc64cd8a52a627a948dad375ac70e5b8d6efd11",
+    "sizeBytes":  6656404,
+    "notes":  "واجهة أدوات جديدة، عرض الإصدار وحجم التحديث، متابعة التنزيل والتحقق، وإلغاء التنزيل وإعادة المحاولة."
 }
