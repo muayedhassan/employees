@@ -100,7 +100,7 @@ window.hr111BootPerf={mark:mark,report:report};
   return originalSet.apply(this,arguments);
  };
  window.hr106PrivacyGuard={
-  release:'MOBILE-R1.5.141-UNIFIED-REPORTS-FILTERS',
+  release:'MOBILE-R1.5.142-RECORDS-FILTER-ISOLATION',
   isAllowed:function(){return permitted;},
   allowVerifiedSession:function(){permitted=true;},
   lock:function(){
@@ -197,13 +197,13 @@ window.hr111BootPerf={mark:mark,report:report};
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="app-release" content="MOBILE-R1.5.141-UNIFIED-REPORTS-FILTERS">
+<meta name="app-release" content="MOBILE-R1.5.142-RECORDS-FILTER-ISOLATION">
 
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b1437">
 <link rel="manifest" href="/employees/manifest.webmanifest">
-<title>سجل الموظفين – مديرية زراعة صلاح الدين • Mobile R1.5.141</title>
+<title>سجل الموظفين – مديرية زراعة صلاح الدين • Mobile R1.5.142</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;900&family=Tajawal:wght@400;500;700;800;900&family=Noto+Kufi+Arabic:wght@400;500;600;700;800;900&family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/employees/assets/fonts/hr-fonts.css?v=r1411">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -2258,7 +2258,7 @@ html:root #splash .splash-fill{background:linear-gradient(90deg,#A88A4B,#F2D58E)
         <label class="r702-filter-item"><span><i class="fas fa-graduation-cap"></i> التحصيل</span><select class="filter-select" id="filter-education"><option value="">كل التحصيلات</option></select></label>
         <label class="r702-filter-item"><span><i class="fas fa-layer-group"></i> الدرجة</span><select class="filter-select" id="filter-grade"><option value="">كل الدرجات</option></select></label>
         <label class="r702-filter-item"><span><span class="hr138-step-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 13h4V9h4V5h4" stroke="#f2c77b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span> المرحلة</span><select class="filter-select" id="filter-step"><option value="">كل المراحل</option></select></label>
-        <label class="r702-filter-item hr141-scope"><span><i class="fas fa-users"></i> الحالة الوظيفية</span><select class="filter-select" id="filter-employment-kind"><option value="all">الدائميون والعقود</option><option value="perm">دائمي</option><option value="cont">عقد</option></select></label>
+        <label class="r702-filter-item hr141-scope"><span><i class="fas fa-users"></i> الحالة الوظيفية</span><select class="filter-select" id="filter-employment-kind"><option value="">بدون فلترة</option><option value="all">الدائميون والعقود</option><option value="perm">دائمي</option><option value="cont">عقد</option></select></label>
         <button class="filter-reset r702-filter-reset" id="filter-reset-btn" type="button"><i class="fas fa-rotate-left"></i><span>مسح جميع الفلاتر</span></button>
       </div>
 
@@ -2270,7 +2270,7 @@ html:root #splash .splash-fill{background:linear-gradient(90deg,#A88A4B,#F2D58E)
           <div class="employee-results-title"><span class="employee-results-icon" aria-hidden="true"><i class="fas fa-users"></i></span><div><b id="hr138-result-label">قائمة الموظفين</b><span id="hr138-result-extra"></span></div></div>
           <div class="hr138-result-count" role="status" aria-live="polite" aria-atomic="true"><small>العدد</small><b id="hr138-result-total">—</b></div>
         </div>
-        <div id="hr141-counts" class="hr141-counts" role="status" aria-live="polite"><span>دائمي <b id="hr141-perm-count">0</b></span><span>عقد <b id="hr141-cont-count">0</b></span></div>
+        <div id="hr141-counts" hidden class="hr141-counts" role="status" aria-live="polite"><span>دائمي <b id="hr141-perm-count">0</b></span><span>عقد <b id="hr141-cont-count">0</b></span></div>
         <div class="card-list" id="cards"></div>
         <div class="no-res" id="nores"><i class="fas fa-search-minus"></i><p>لا توجد نتائج مطابقة</p></div>
         <div class="pg-wrap" id="pg" role="navigation" aria-label="ترقيم قائمة الموظفين"></div>
@@ -3185,11 +3185,13 @@ function highlightName(name, query) {
 function pp(){return parseInt(document.getElementById('pp').value);}
 
 // ── LETTERS ──────────────────────────────────────────────────────────────────
-function hr141Scope(){var e=document.getElementById('filter-employment-kind');return e&&['all','perm','cont'].includes(e.value)?e.value:'all';}
-function hr141Rows(scope){return scope==='perm'?(BASE.perm||[]).slice():scope==='cont'?(BASE.cont||[]).slice():(BASE.perm||[]).concat(BASE.cont||[]);}
+function hr141Scope(){var e=document.getElementById('filter-employment-kind');return e&&['all','perm','cont'].includes(e.value)?e.value:'';}
+function hr141Rows(scope){return scope==='all'?(BASE.perm||[]).concat(BASE.cont||[]):scope==='perm'||scope==='cont'?(BASE[scope]||[]).slice():(BASE[mode]||[]).slice();}
+/* HR_R15142_FILTER_ISOLATION */
+function hr142Filtering(){return !!hr141Scope()||Object.keys(getActiveFilters()).length>0;}
 function hr141Kind(e){return e&&e.type==='cont'?'cont':'perm';}
 function hr141Counts(rows){var c={total:rows.length,perm:0,cont:0};rows.forEach(function(e){c[hr141Kind(e)]++;});return c;}
-function hr141ScopeLabel(){return {all:'الدائميون والعقود',perm:'الدائميون',cont:'العقود'}[hr141Scope()];}
+function hr141ScopeLabel(){return {all:'الدائميون والعقود',perm:'الدائميون',cont:'العقود'}[hr141Scope()||mode]||'';}
 function buildLetters(){
   var lf=document.getElementById('lf');
   if(!lf){activeLetter='';return;}
@@ -3230,7 +3232,7 @@ function getActiveFilters(){
   Object.keys(map).forEach(function(k){var el=document.getElementById(map[k]);if(el&&el.value)out[k]=el.value;});return out;
 }
 function updateFilterBadge(){
-  var n=Object.keys(getActiveFilters()).length+(hr141Scope()==='all'?0:1),b=document.getElementById('filter-count-badge'),t=document.getElementById('active-filter-text');
+  var n=Object.keys(getActiveFilters()).length+(hr141Scope()?1:0),b=document.getElementById('filter-count-badge'),t=document.getElementById('active-filter-text');
   if(b){b.textContent=n;b.style.display=n?'flex':'none';}
   if(t)t.textContent=n?('فلاتر نشطة: '+n):'';
   var btn=document.getElementById('filter-toggle-btn');if(btn)btn.classList.toggle('active',n>0||document.getElementById('adv-filters').classList.contains('open'));
@@ -3370,7 +3372,7 @@ function currentFilterDescription(){
   var af={};try{af=typeof getActiveFilters==='function'?getActiveFilters():{};}catch(e){af={};}
   var labels={gender:'الجنس',employmentStatus:'الحالة',division:'الشعبة',education:'التحصيل',grade:'الدرجة',step:'المرحلة'};
   Object.keys(af||{}).forEach(function(k){parts.push((labels[k]||k)+': '+af[k]);});
-  parts.unshift('الحالة الوظيفية: '+hr141ScopeLabel());return parts.join(' • ');
+  if(hr141Scope())parts.unshift('الحالة الوظيفية: '+hr141ScopeLabel());return parts.join(' • ');
 }
 var REPORT_COLUMN_DEFS=[
   {k:'num',l:'الاضبارة',defaultOn:true},{k:'employeeNo',l:'الرقم الوظيفي',defaultOn:true},{k:'name',l:'الاسم الكامل',defaultOn:true},{k:'gender',l:'الجنس',defaultOn:true},
@@ -3735,7 +3737,7 @@ function switchMain(m){
   var scopeEl=document.getElementById('search-scope');if(scopeEl)scopeEl.value=QUICK_SEARCH_FIELD;
   var sw=document.getElementById('s-wrap');
   if(sw)sw.className='s-wrap '+(isPerm?'perm-s':isCont?'cont-s':'admin-s');
-  document.getElementById('filter-employment-kind').value=m;filt=hr141Rows(hr141Scope()); buildLetters(); buildAdvancedFilters();
+  document.getElementById('filter-employment-kind').value='';filt=hr141Rows(hr141Scope()); buildLetters(); buildAdvancedFilters();
   countUp('sv-total',hr141Rows(hr141Scope()).length);
   countUp('sv-shown',filt.length);
   pg=1; render();
@@ -3789,6 +3791,13 @@ function doFilter(){
   if(subView==='reports'){try{buildReports();}catch(err){console.error('Reports refresh error',err);}}
 }
 
+function hr142ResetFilters(){
+  ['filter-division','filter-education','filter-grade','filter-step','filter-employment-kind','q','aqs-input'].forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});
+  activeLetter='';DIRECT_NUMERIC_MATCH=null;
+  ['aqs-results','direct-search-hit'].forEach(function(id){var e=document.getElementById(id);if(e){e.classList.remove('show');e.innerHTML='';}});
+  buildLetters();buildAdvancedFilters();doFilter();
+}
+
 // ── RENDER ─────────────────────────────────────────────────────────────────────
 function render(){
   var isPerm=mode==='perm';
@@ -3833,7 +3842,7 @@ function render(){
 /* HR_R15138_RESULTS_SUMMARY: exact total from the existing filtered array, independent of page size. */
 function hr138UpdateSummary(){
   var af=getActiveFilters(),parts=[],extra=[],q=document.getElementById('q'),label=document.getElementById('hr138-result-label'),sub=document.getElementById('hr138-result-extra'),total=document.getElementById('hr138-result-total');
-  if(af.division)parts.push(af.division);
+  if(af.division)parts.push(af.division);if(hr141Scope())parts.push(hr141ScopeLabel());
   if(af.education)parts.push('التحصيل: '+af.education);
   if(af.grade)parts.push('الدرجة: '+af.grade);
   if(af.step)parts.push('المرحلة: '+af.step);
@@ -3841,7 +3850,7 @@ function hr138UpdateSummary(){
   if(activeLetter)extra.push('الحرف: '+activeLetter);
   if(label)label.textContent=parts.length?parts[0]:(extra.length?'نتائج البحث':'قائمة الموظفين');
   if(sub)sub.textContent=parts.slice(1).concat(parts.length?extra:extra.filter(function(x){return x!=='نتائج البحث'})).join(' • ');
-  if(total)total.textContent=String(filt.length);var hc=hr141Counts(filt);var hp=document.getElementById('hr141-perm-count'),ht=document.getElementById('hr141-cont-count');if(hp)hp.textContent=hc.perm;if(ht)ht.textContent=hc.cont;
+  if(total)total.textContent=String(filt.length);var countBox=document.getElementById('hr141-counts');if(countBox)countBox.hidden=!hr142Filtering();var hc=hr141Counts(filt);var hp=document.getElementById('hr141-perm-count'),ht=document.getElementById('hr141-cont-count');if(hp)hp.textContent=hc.perm;if(ht)ht.textContent=hc.cont;
   ['filter-division','filter-education','filter-grade','filter-step'].forEach(function(id){var e=document.getElementById(id);if(e)e.toggleAttribute('data-hr138-selected',!!e.value);});
 }
 function buildPg(pages){
@@ -4033,7 +4042,7 @@ if(r702FilterClose)r702FilterClose.addEventListener('click',function(){
 var r701FilterReset=document.getElementById('filter-reset-btn');
 if(r701FilterReset)r701FilterReset.addEventListener('click',function(){
   ['filter-division','filter-education','filter-grade','filter-step'].forEach(function(id){var e=document.getElementById(id);if(e)e.value='';});
-  document.getElementById('filter-employment-kind').value='all';activeLetter='';buildLetters();buildAdvancedFilters();doFilter();showToast('تم مسح جميع الفلاتر');
+  hr142ResetFilters();showToast('تم مسح جميع الفلاتر');
 });
 ['filter-division','filter-education','filter-grade','filter-step'].forEach(function(id){var e=document.getElementById(id);if(e)e.addEventListener('change',function(){doFilter();});});
 
@@ -4284,7 +4293,7 @@ printCurrentReport=function(){
 switchMain=function(m){
   mode=m;activeLetter='';subView='list';bridgeRefreshSensitiveUI();document.body.classList.remove('subview-updates','subview-quality','subview-reports','subview-alerts','subview-system');document.body.classList.add('subview-list');REPORT_STATE.type='current';REPORT_STATE.title='';REPORT_STATE.columns=null;REPORT_STATE.includeSensitive=false;REPORT_STATE.segmentValue='';document.getElementById('q').value='';var aqsReset=document.getElementById('aqs-input');if(aqsReset)aqsReset.value='';DIRECT_NUMERIC_MATCH=null;var dh=document.getElementById('direct-search-hit');if(dh){dh.classList.remove('show');dh.innerHTML='';}
   var isPerm=m==='perm',isCont=m==='cont',isAdmin=m==='admin',hdr=document.getElementById('main-header');hdr.className='header '+(isAdmin?'mode-admin':isPerm?'mode-perm':'mode-cont');document.getElementById('hdr-logo').innerHTML=isAdmin?'<i class="fas fa-shield-alt"></i>':isPerm?'<i class="fas fa-seedling"></i>':'<i class="fas fa-file-contract"></i>';document.getElementById('hdr-title').textContent=isAdmin?'لوحة التحكم - الإدارة':'سجل الموظفين';document.getElementById('hdr-num').textContent=isAdmin?BASE.perm.length+BASE.cont.length:BASE[m].length;document.getElementById('mtab-perm').className='main-tab'+(isPerm?' perm-active':'');document.getElementById('mtab-cont').className='main-tab'+(isCont?' cont-active':'');document.getElementById('mtab-admin').className='main-tab'+(isAdmin?' admin-active':'');
-  var subA=isAdmin?'admin-sub-active':isPerm?'perm-sub-active':'cont-sub-active';['list','updates','reports','alerts'].forEach(function(v){var el=document.getElementById('stab-'+v);if(el)el.className='sub-tab'+(v==='list'?' '+subA:'');});document.getElementById('search-sec').style.display=isAdmin?'none':'';document.getElementById('sub-tabs').style.display=isAdmin?'none':'';document.getElementById('pg').style.display=isAdmin?'none':'';['list','updates','reports','alerts'].forEach(function(v){var el=document.getElementById('view-'+v);if(el)el.style.display=(!isAdmin&&v==='list')?'block':'none';});document.getElementById('view-admin').style.display=isAdmin?'block':'none';if(isAdmin){renderAdminList();updateAdminCounts();refreshSafetyUI();return;}['filter-division','filter-education','filter-grade','filter-step'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});var scopeEl=document.getElementById('search-scope');if(scopeEl)scopeEl.value=QUICK_SEARCH_FIELD;var sw=document.getElementById('s-wrap');if(sw)sw.className='s-wrap '+(isPerm?'perm-s':isCont?'cont-s':'admin-s');document.getElementById('filter-employment-kind').value=m;filt=hr141Rows(hr141Scope());buildLetters();buildAdvancedFilters();countUp('sv-total',filt.length);countUp('sv-shown',filt.length);pg=1;render();updateAlertBadge();
+  var subA=isAdmin?'admin-sub-active':isPerm?'perm-sub-active':'cont-sub-active';['list','updates','reports','alerts'].forEach(function(v){var el=document.getElementById('stab-'+v);if(el)el.className='sub-tab'+(v==='list'?' '+subA:'');});document.getElementById('search-sec').style.display=isAdmin?'none':'';document.getElementById('sub-tabs').style.display=isAdmin?'none':'';document.getElementById('pg').style.display=isAdmin?'none':'';['list','updates','reports','alerts'].forEach(function(v){var el=document.getElementById('view-'+v);if(el)el.style.display=(!isAdmin&&v==='list')?'block':'none';});document.getElementById('view-admin').style.display=isAdmin?'block':'none';if(isAdmin){renderAdminList();updateAdminCounts();refreshSafetyUI();return;}['filter-division','filter-education','filter-grade','filter-step'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});var scopeEl=document.getElementById('search-scope');if(scopeEl)scopeEl.value=QUICK_SEARCH_FIELD;var sw=document.getElementById('s-wrap');if(sw)sw.className='s-wrap '+(isPerm?'perm-s':isCont?'cont-s':'admin-s');document.getElementById('filter-employment-kind').value='';filt=hr141Rows(hr141Scope());buildLetters();buildAdvancedFilters();countUp('sv-total',filt.length);countUp('sv-shown',filt.length);pg=1;render();updateAlertBadge();
 };
 switchSub=function(v){
   if(v==='quality'){UPDATE_SECTION_VIEW='gaps';v='updates';}var allowed=['list','updates','reports','alerts','system'];if(allowed.indexOf(v)<0)v='list';subView=v;document.body.classList.remove('subview-list','subview-updates','subview-quality','subview-reports','subview-alerts','subview-system');document.body.classList.add('subview-'+v);var isPerm=mode==='perm',isCont=mode==='cont',subA=isPerm?'perm-sub-active':isCont?'cont-sub-active':'admin-sub-active';allowed.forEach(function(x){var t=document.getElementById('stab-'+x);if(t)t.className='sub-tab'+(v===x?' '+subA:'');var view=document.getElementById('view-'+x);if(view)view.style.display=v===x?'block':'none';});document.getElementById('search-sec').style.display=v==='list'?'':'none';document.getElementById('pg').style.display=v==='list'?'':'none';if(v==='updates')buildUpdates();if(v==='reports'){try{buildReports();}catch(err){console.error('R7 reports error',err);var rp=document.getElementById('reports-page');if(rp)rp.innerHTML='<div class="history-empty"><i class="fas fa-triangle-exclamation"></i>تعذر فتح استوديو التقارير. أعد فتح التطبيق وحاول مرة أخرى.</div>';showToast('تعذر فتح التقارير','error');}}if(v==='alerts')buildAlerts();if(v==='system'){try{buildSystemCenter();}catch(err){console.error('R7.1.1 system center error',err);var sp=document.getElementById('system-page');if(sp)sp.innerHTML='<div class="history-empty"><i class="fas fa-triangle-exclamation"></i>تعذر تحميل معلومات حالة النظام. أعد فتح التطبيق، وإذا استمرت المشكلة استخدم أحدث إصدار.</div>';showToast('تعذر تحميل حالة النظام','error');}}var sc=document.getElementById('scroll');if(sc)sc.scrollTo({top:0,behavior:'smooth'});
@@ -4643,8 +4652,8 @@ render=function(){
   if(live)live.textContent='المعروض في هذه الصفحة: '+slice.length+' من '+tot+' • الصفحة '+pg+'/'+pages;
   var cardCls=isPerm?'perm-card':'cont-card',q=document.getElementById('q').value.trim(),html='';
   slice.forEach(function(e,i){
-    var kind=hr141Kind(e),cardCls=kind==='cont'?'cont-card':'perm-card';var idx=s+i+1,delay=(i%20)*0.022,dispName=q?highlightName(e.name||'',q):escapeHTML(e.name||'—'),safeId=String(e.id||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;'),changeCount=mobileR11ChangeCount(e),fileNo=e.num||'—';
-    html+='<article class="emp-card r14-emp-card '+cardCls+'" data-id="'+safeId+'" style="animation-delay:'+delay+'s"><div class="r14-card-inner"><div class="r14-serial">'+escapeHTML(idx)+'</div><div class="r14-person"><div class="r14-name">'+dispName+'<span class="hr141-kind '+kind+'">'+(kind==='cont'?'عقد':'دائمي')+'</span>'+(changeCount?'<span class="r14-modified"><i class="fas fa-star"></i>معدل</span>':'')+'</div><div class="r14-hint"><i class="fas fa-circle-info"></i><span>اضغط لعرض التفاصيل الكاملة داخل بطاقة الموظف</span></div></div><div class="r14-chip serial-chip"><span>التسلسل</span><b>'+escapeHTML(idx)+'</b></div><div class="r14-chip file"><span>الاضبارة</span><b>'+escapeHTML(fileNo)+'</b></div><div class="r14-open"><i class="fas fa-angle-left"></i></div></div></article>';
+    var kind=hr141Kind(e),cardCls=hr142Filtering()?(kind==='cont'?'cont-card':'perm-card'):(isPerm?'perm-card':'cont-card');var idx=s+i+1,delay=(i%20)*0.022,dispName=q?highlightName(e.name||'',q):escapeHTML(e.name||'—'),safeId=String(e.id||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;'),changeCount=mobileR11ChangeCount(e),fileNo=e.num||'—';
+    html+='<article class="emp-card r14-emp-card '+cardCls+'" data-id="'+safeId+'" style="animation-delay:'+delay+'s"><div class="r14-card-inner"><div class="r14-serial">'+escapeHTML(idx)+'</div><div class="r14-person"><div class="r14-name">'+dispName+(hr142Filtering()?'<span class="hr141-kind '+kind+'">'+(kind==='cont'?'عقد':'دائمي')+'</span>':'')+(changeCount?'<span class="r14-modified"><i class="fas fa-star"></i>معدل</span>':'')+'</div><div class="r14-hint"><i class="fas fa-circle-info"></i><span>اضغط لعرض التفاصيل الكاملة داخل بطاقة الموظف</span></div></div><div class="r14-chip serial-chip"><span>التسلسل</span><b>'+escapeHTML(idx)+'</b></div><div class="r14-chip file"><span>الاضبارة</span><b>'+escapeHTML(fileNo)+'</b></div><div class="r14-open"><i class="fas fa-angle-left"></i></div></div></article>';
   });
   var cards=document.getElementById('cards');cards.innerHTML=html;cards.querySelectorAll('.emp-card').forEach(function(el,i){el.addEventListener('click',function(){openModal(slice[i]);});});
   document.getElementById('nores').style.display=filt.length?'none':'flex';cards.style.display=filt.length?'':'none';buildPg(pages);mobileR14BuildHome();
@@ -5465,7 +5474,7 @@ setTimeout(function(){
   function r1424CleanPresent(v){var s=String(v===undefined||v===null?'':v).trim();return !!s&&s!=='—'&&s!=='غير متوفر'&&s!=='36';}
   function r1424Completeness(ds){if(!ds||!ds.length)return 100;var keys=mode==='cont'?['name','employmentStatus']:['employeeNo','name','division','employmentStatus','education','jobTitle','hireDate'];var pub=keys.filter(function(k){return bridgeFieldPublished(k);});if(!pub.length)return 100;var total=ds.length*pub.length,ok=0;ds.forEach(function(e){pub.forEach(function(k){if(r1424CleanPresent(e[k]))ok++;});});return Math.max(0,Math.min(100,Math.round(ok/total*100)));}
   function r1424LatestDate(){var s=latestUpdateSummary();var d=s&&s.updatedAt?new Date(s.updatedAt):null;return d&&!isNaN(d.getTime())?d.toLocaleDateString('en-GB'):'—';}
-  function r1424PresetCount(t){var base=t==='all'?hr141Rows(hr141Scope()):(BASE[mode]||[]),latest=latestUpdateSummary();if(t==='current')return (filt||[]).length;if(t==='all')return base.length;if(t==='division')return r7UniqueValues('division').length;if(t==='specialization')return r7UniqueValues('specialization').length;if(t==='modified')return (latest.modified||[]).filter(function(x){return realHistoryChanges(x.changes).length>0;}).length;if(t==='added')return (latest.added||[]).length;if(t==='quality')return base.filter(function(e){return employeeGapFields(e).length>0;}).length;if(t==='review')return base.filter(function(e){return bridgeIsReviewRecord(e);}).length;return 0;}
+  function r1424PresetCount(t){var base=BASE[mode]||[],latest=latestUpdateSummary();if(t==='current')return (filt||[]).length;if(t==='all')return base.length;if(t==='division')return r7UniqueValues('division').length;if(t==='specialization')return r7UniqueValues('specialization').length;if(t==='modified')return (latest.modified||[]).filter(function(x){return realHistoryChanges(x.changes).length>0;}).length;if(t==='added')return (latest.added||[]).length;if(t==='quality')return base.filter(function(e){return employeeGapFields(e).length>0;}).length;if(t==='review')return base.filter(function(e){return bridgeIsReviewRecord(e);}).length;return 0;}
   function r1424TypeIcon(t){return {current:'fa-filter',all:'fa-users',division:'fa-sitemap',specialization:'fa-seedling',modified:'fa-user-pen',added:'fa-user-plus',quality:'fa-shield-halved',review:'fa-triangle-exclamation'}[t]||'fa-file-lines';}
   function r1424Segment(){if(REPORT_STATE.type!=='division'&&REPORT_STATE.type!=='specialization')return '';var field=REPORT_STATE.type==='division'?'division':'specialization',vals=r7UniqueValues(field);if(!vals.length)return '<div class="r1424-segment"><label>التحديد</label><select disabled><option>لا توجد قيم متاحة</option></select></div>';if(!REPORT_STATE.segmentValue||vals.indexOf(REPORT_STATE.segmentValue)<0)REPORT_STATE.segmentValue=vals[0];return '<div class="r1424-segment"><label>'+(field==='division'?'اختر الشعبة / القسم':'اختر الاختصاص')+'</label><select id="report-segment-select">'+vals.map(function(v){return '<option value="'+escapeHTML(v)+'" '+(v===REPORT_STATE.segmentValue?'selected':'')+'>'+escapeHTML(v)+'</option>';}).join('')+'</select></div>';}
   function r1424ColumnHTML(){ensureReportState();return REPORT_COLUMN_DEFS.map(function(c){if(!bridgeFieldPublished(c.k))return '';if(c.sensitive&&!REPORT_STATE.includeSensitive)return '';var checked=REPORT_STATE.columns.indexOf(c.k)>=0;return '<label class="r1424-col '+(c.sensitive?'sensitive':'')+'"><input type="checkbox" data-report-col="'+c.k+'" '+(checked?'checked':'')+'><span>'+escapeHTML(c.l)+'</span></label>';}).join('');}
@@ -12303,7 +12312,7 @@ body.subview-career.r1583-content-open #r1507-chrome-toggle .r1507-dot{width:8px
 // R1563_CAREER_MATCH_INTEGRITY | CANONICAL_EXACT_ONLY title matching + explicit source diagnostics; no fuzzy inference.
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.141-UNIFIED-REPORTS-FILTERS';
+var RELEASE='MOBILE-R1.5.142-RECORDS-FILTER-ISOLATION';
 var PAGE_ID='view-career';
 var MAP_URL='assets/job-title-progression.json';
 var JOB_URL='assets/job-titles.json';
@@ -12690,7 +12699,7 @@ body.subview-notes #r1502-dashboard{display:none!important}
 (function(){
 'use strict';
 
-var RELEASE='MOBILE-R1.5.141-UNIFIED-REPORTS-FILTERS';
+var RELEASE='MOBILE-R1.5.142-RECORDS-FILTER-ISOLATION';
 var PAGE_ID='view-notes';
 var DB_NAME='hr_mobile_personal_notes';
 var DB_VERSION=1;
@@ -13253,13 +13262,13 @@ window.r1571MyNotes={
 <script id="r1551-canonical-release">
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.141-UNIFIED-REPORTS-FILTERS';
+var RELEASE='MOBILE-R1.5.142-RECORDS-FILTER-ISOLATION';
 function setRelease(){try{APP_RELEASE=RELEASE}catch(e){window.APP_RELEASE=RELEASE}try{window.APP_RELEASE=RELEASE}catch(e){}try{var m=document.querySelector('meta[name="app-release"]');if(m)m.setAttribute('content',RELEASE)}catch(e){}try{R122_AUTO_STATUS='التحديث يدوي فقط';R122_AUTO_CHECK_MS=0}catch(e){}}
 function canonicalFromHtml(txt){txt=String(txt||'');var m=txt.match(/<meta\s+name=["']app-release["']\s+content=["']([^"']+)["'][^>]*>/i);if(!m)m=txt.match(/<meta\s+content=["']([^"']+)["']\s+name=["']app-release["'][^>]*>/i);return m&&m[1]?m[1]:''}
-async function fetchPublishedRelease(){if(navigator.onLine===false)return '';var u=new URL('index.html',location.href);u.searchParams.set('_release_check',Date.now().toString());u.searchParams.set('v','15141');var res=await fetch(u.toString(),{cache:'no-store',headers:{'Cache-Control':'no-cache, no-store, max-age=0','Pragma':'no-cache'}});if(!res.ok)throw new Error('HTTP '+res.status);return canonicalFromHtml(await res.text())}
+async function fetchPublishedRelease(){if(navigator.onLine===false)return '';var u=new URL('index.html',location.href);u.searchParams.set('_release_check',Date.now().toString());u.searchParams.set('v','15142');var res=await fetch(u.toString(),{cache:'no-store',headers:{'Cache-Control':'no-cache, no-store, max-age=0','Pragma':'no-cache'}});if(!res.ok)throw new Error('HTTP '+res.status);return canonicalFromHtml(await res.text())}
 async function checkUpdate(showMessage){setRelease();if(navigator.onLine===false){if(showMessage&&typeof showToast==='function')showToast('لا يمكن فحص تحديث النظام بدون إنترنت','warn');return false}try{if(showMessage&&typeof showToast==='function')showToast('جاري فحص تحديث النظام...');var remote=await fetchPublishedRelease();if(!remote)throw new Error('MISSING_PUBLISHED_RELEASE');var has=remote!==RELEASE;try{R71_REMOTE_RELEASE=remote||RELEASE;R71_UPDATE_STATE=has?'new':'current';R122_AUTO_STATUS=has?'تحديث متوفر يدويًا':'محدث'}catch(e){}if(showMessage&&typeof showToast==='function')showToast(has?'يوجد تحديث جديد، يمكنك ضغط حدث النظام الآن':'النظام محدث ولا يحتاج إجراء');return has}catch(e){try{R71_UPDATE_STATE='error';R122_AUTO_STATUS='تعذر الفحص'}catch(_){}if(showMessage&&typeof showToast==='function')showToast('تعذر فحص تحديث النظام حاليًا','warn');return false}}
-async function applyUpdate(){setRelease();if(navigator.onLine===false){if(typeof showToast==='function')showToast('تحديث النظام يحتاج إنترنت','warn');return}var run=async function(){if(typeof showToast==='function')showToast('جاري تنزيل أحدث واجهة...');try{if('caches' in window){var keys=await caches.keys();await Promise.all(keys.filter(function(k){return k.indexOf('employee-registry-')===0}).map(function(k){return caches.delete(k)}))}}catch(e){}try{if('serviceWorker' in navigator){var reg=await navigator.serviceWorker.register('service-worker.js?v=15141&_u='+Date.now(),{scope:'./',updateViaCache:'none'});try{await reg.update()}catch(e){}try{if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'})}catch(e){}}}catch(e){}var u=new URL('index.html',location.href);u.search='';u.searchParams.set('v','15141');u.searchParams.set('_manual_update',Date.now().toString());location.replace(u.toString())};if(typeof showConfirm==='function')showConfirm('تحديث النظام يدويًا','سيتم تنزيل أحدث واجهة مرة واحدة فقط. بيانات الموظفين وIndexedDB ومفتاح البيانات لن تُحذف.',run);else if(window.confirm('تحديث النظام يدويًا؟'))await run()}
-setRelease();try{r71FetchDeployedRelease=fetchPublishedRelease}catch(e){}try{r71CheckInterface=function(silent){if(silent)return Promise.resolve(false);return checkUpdate(true)}}catch(e){}try{r122CheckForAppUpdate=function(silent){if(silent){try{R122_AUTO_STATUS='التحديث يدوي فقط'}catch(e){}return Promise.resolve(false)}return checkUpdate(true)}}catch(e){}try{r122ApplyInterfaceUpdate=applyUpdate}catch(e){}try{r71ForceRefresh=applyUpdate}catch(e){}try{r71CheckAll=async function(){await checkUpdate(true)}}catch(e){}try{r122RefreshAppAndData=async function(){await checkUpdate(true);return false}}catch(e){}try{r122StartAutoUpdateWatchers=function(){try{R122_AUTO_WATCHERS_STARTED=true;R122_AUTO_STATUS='التحديث يدوي فقط'}catch(e){}return false}}catch(e){}try{r122RegisterServiceWorker=async function(){if(!('serviceWorker' in navigator)||location.protocol==='file:')return;try{return await navigator.serviceWorker.register('service-worker.js?v=15141',{scope:'./',updateViaCache:'none'})}catch(e){}}}catch(e){}
+async function applyUpdate(){setRelease();if(navigator.onLine===false){if(typeof showToast==='function')showToast('تحديث النظام يحتاج إنترنت','warn');return}var run=async function(){if(typeof showToast==='function')showToast('جاري تنزيل أحدث واجهة...');try{if('caches' in window){var keys=await caches.keys();await Promise.all(keys.filter(function(k){return k.indexOf('employee-registry-')===0}).map(function(k){return caches.delete(k)}))}}catch(e){}try{if('serviceWorker' in navigator){var reg=await navigator.serviceWorker.register('service-worker.js?v=15142&_u='+Date.now(),{scope:'./',updateViaCache:'none'});try{await reg.update()}catch(e){}try{if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'})}catch(e){}}}catch(e){}var u=new URL('index.html',location.href);u.search='';u.searchParams.set('v','15142');u.searchParams.set('_manual_update',Date.now().toString());location.replace(u.toString())};if(typeof showConfirm==='function')showConfirm('تحديث النظام يدويًا','سيتم تنزيل أحدث واجهة مرة واحدة فقط. بيانات الموظفين وIndexedDB ومفتاح البيانات لن تُحذف.',run);else if(window.confirm('تحديث النظام يدويًا؟'))await run()}
+setRelease();try{r71FetchDeployedRelease=fetchPublishedRelease}catch(e){}try{r71CheckInterface=function(silent){if(silent)return Promise.resolve(false);return checkUpdate(true)}}catch(e){}try{r122CheckForAppUpdate=function(silent){if(silent){try{R122_AUTO_STATUS='التحديث يدوي فقط'}catch(e){}return Promise.resolve(false)}return checkUpdate(true)}}catch(e){}try{r122ApplyInterfaceUpdate=applyUpdate}catch(e){}try{r71ForceRefresh=applyUpdate}catch(e){}try{r71CheckAll=async function(){await checkUpdate(true)}}catch(e){}try{r122RefreshAppAndData=async function(){await checkUpdate(true);return false}}catch(e){}try{r122StartAutoUpdateWatchers=function(){try{R122_AUTO_WATCHERS_STARTED=true;R122_AUTO_STATUS='التحديث يدوي فقط'}catch(e){}return false}}catch(e){}try{r122RegisterServiceWorker=async function(){if(!('serviceWorker' in navigator)||location.protocol==='file:')return;try{return await navigator.serviceWorker.register('service-worker.js?v=15142',{scope:'./',updateViaCache:'none'})}catch(e){}}}catch(e){}
 document.addEventListener('DOMContentLoaded',function(){setRelease();setTimeout(setRelease,250);setTimeout(setRelease,1200)});window.addEventListener('load',function(){setRelease();setTimeout(setRelease,500)});window.r1551CanonicalRelease={release:RELEASE,check:checkUpdate,apply:applyUpdate};
 })();
 </script>
@@ -13393,7 +13402,7 @@ body.light-mode #r1502-dashboard.r1579-dashboard .r1579-scope-card,body.light-mo
 // R1579_FIRST_TAP_ROUTER — explicit startup intent queue; no MutationObserver.
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.141-UNIFIED-REPORTS-FILTERS';
+var RELEASE='MOBILE-R1.5.142-RECORDS-FILTER-ISOLATION';
 var state={bootReady:false,pending:null,routing:false,userIntent:null,lastRoute:'',readyReason:''};
 var MODULES={
   employees:[
@@ -13659,7 +13668,7 @@ body.light-mode #r1502-dashboard.r1580-compact .r1580-stat b{color:#17325a!impor
 // R1580_VECTOR_ICON_SYSTEM — preserves the existing Font Awesome vector icon set.
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.141-UNIFIED-REPORTS-FILTERS';
+var RELEASE='MOBILE-R1.5.142-RECORDS-FILTER-ISOLATION';
 function $(s,r){return (r||document).querySelector(s)}
 function all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function numFromScope(key){var e=$('#r1502-dashboard [data-main="'+key+'"] .r1579-scope-count');var n=Number(String(e&&e.textContent||'').replace(/[^0-9]/g,''));return isFinite(n)?n:0}
@@ -13773,7 +13782,7 @@ window.r1580CompactProfessionalUI={release:RELEASE,enhance:enhance,install:insta
 // R1581_UNIFORM_CARD_TITLE_CLARITY
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.141-UNIFIED-REPORTS-FILTERS';
+var RELEASE='MOBILE-R1.5.142-RECORDS-FILTER-ISOLATION';
 var lastDataMode='perm';
 var routeBusy=false;
 function qs(s,r){return (r||document).querySelector(s)}
@@ -14046,7 +14055,7 @@ body.light-mode.r1582-ui #r1502-dashboard.r1580-compact .r1579-module-card .r157
 // R1582_PROFESSIONAL_SINGLE_SCROLL
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.141-UNIFIED-REPORTS-FILTERS';
+var RELEASE='MOBILE-R1.5.142-RECORDS-FILTER-ISOLATION';
 var resizeTimer=0;
 
 function q(s,r){return (r||document).querySelector(s)}
@@ -14238,7 +14247,7 @@ body.r1583-dashboard-home #r1502-dashboard.r1580-compact{
 // R1583_CONTENT_MODE_SWITCH
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.141-UNIFIED-REPORTS-FILTERS';
+var RELEASE='MOBILE-R1.5.142-RECORDS-FILTER-ISOLATION';
 var contentKey='';
 var adminWrapped=false;
 
@@ -14409,7 +14418,7 @@ body.r1583-content-open.chrome-collapsed #scroll{display:block!important}
 // R1584_CAPTURED_CONTENT_MODE_FIX
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.141-UNIFIED-REPORTS-FILTERS',pendingKey='',pendingTimer=0;
+var RELEASE='MOBILE-R1.5.142-RECORDS-FILTER-ISOLATION',pendingKey='',pendingTimer=0;
 function q(s,r){return (r||document).querySelector(s)}
 function forceChromeExpanded(){
  try{
@@ -14478,7 +14487,7 @@ body.r1583-content-open #r1507-chrome-toggle .r1507-dot{background:#37f0a5!impor
 // R1585_HOME_STABILITY
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.141-UNIFIED-REPORTS-FILTERS';
+var RELEASE='MOBILE-R1.5.142-RECORDS-FILTER-ISOLATION';
 function returnHome(){
  if(!document.body)return false;
  try{if(window.r1507ChromeSafeFloatingToggle&&typeof window.r1507ChromeSafeFloatingToggle.set==='function')window.r1507ChromeSafeFloatingToggle.set(false)}catch(e){}
@@ -14516,7 +14525,7 @@ body.r1583-content-open:not(.r1583-dashboard-home) #r1507-chrome-toggle{
 // R1586_HOME_NO_HIDE_SHOW
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.141-UNIFIED-REPORTS-FILTERS';
+var RELEASE='MOBILE-R1.5.142-RECORDS-FILTER-ISOLATION';
 function normalizeDashboardHome(){
   if(!document.body)return false;
   if(document.body.classList.contains('r1583-dashboard-home')&&!document.body.classList.contains('r1583-content-open')){
@@ -17108,6 +17117,7 @@ html.hr122-night-only:is(#hr139-priority,:root):is(#hr139-priority,:root):is(#hr
 <style id="hr141-records-style">
 #view-list #adv-filters .hr141-scope{grid-column:1/-1!important}
 #view-list .hr141-counts{display:flex!important;gap:8px;justify-content:center;padding:6px 10px;direction:rtl;font:400 12px HR133Zain,Zain,Tahoma,sans-serif}
+#view-list #hr141-counts[hidden]{display:none!important}
 #view-list .hr141-counts span{flex:1;text-align:center;padding:4px 6px;border:1px solid #34445b;border-radius:7px;color:#83d6b1;background:#101e2f}
 #view-list .hr141-counts span+span{color:#f0ca7a}
 #view-list .hr141-counts b{font:400 13px HR139Stencil,Stencil,Tahoma,sans-serif;margin-inline-start:5px}
@@ -17117,11 +17127,11 @@ html.hr122-night-only:is(#hr139-priority,:root):is(#hr139-priority,:root):is(#hr
 <script id="hr141-records-reports">
 (function(){
  var prevDataset=reportDataset,prevColumns=reportColumns,prevValue=reportValue,prevScope=reportScopeText;
- reportDataset=window.reportDataset=function(){if(REPORT_STATE.type==='all')return hr141Rows(hr141Scope());if(REPORT_STATE.type==='current')return (filt||[]).slice();return prevDataset();};
- reportScopeText=window.reportScopeText=function(){return REPORT_STATE.type==='all'?'جميع الموظفين - '+hr141ScopeLabel():prevScope();};
+ reportDataset=window.reportDataset=function(){if(REPORT_STATE.type==='all')return (BASE[mode]||[]).slice();if(REPORT_STATE.type==='current')return (filt||[]).slice();return prevDataset();};
+ reportScopeText=window.reportScopeText=function(){return REPORT_STATE.type==='all'?'جميع الموظفين - '+({perm:'الدائميون',cont:'العقود'}[mode]||''):prevScope();};
  reportColumns=window.reportColumns=function(){var cols=prevColumns();var ds=reportDataset(),k=hr141Counts(ds);if(k.cont&&!bridgeIsWindowsMaster())cols=cols.filter(function(c){return ['num','name','gender','employmentStatus'].includes(c.k);});if(cols.length&&k.perm&&k.cont&&!cols.some(function(c){return c.k==='employmentKind';})){cols=cols.slice();var i=cols.findIndex(function(c){return c.k==='name';});cols.splice(i<0?cols.length:i+1,0,{k:'employmentKind',l:'نوع التوظيف'});}return cols;};
  reportValue=window.reportValue=function(e,k){if(k==='employmentKind')return hr141Kind(e)==='cont'?'عقد':'دائمي';return prevValue(e,k);};
 })();
 </script>
 <style id="hr-r15140-report-preview">#reports-page .r1424-table :is(th,td){white-space:normal!important;overflow-wrap:anywhere!important;text-overflow:clip!important;max-height:none!important;height:auto!important;}#reports-page .r1424-table td{line-height:1.5!important;}</style>
-<script src="assets/hr-reports-r15140.js?v=15141" id="hr-r15140-report-engine"></script>
+<script src="assets/hr-reports-r15140.js?v=15142" id="hr-r15140-report-engine"></script>
