@@ -100,7 +100,7 @@ window.hr111BootPerf={mark:mark,report:report};
   return originalSet.apply(this,arguments);
  };
  window.hr106PrivacyGuard={
-  release:'MOBILE-R1.5.139-EMPLOYEE-PROFILE-PREMIUM',
+  release:'MOBILE-R1.5.140-PROFESSIONAL-REPORTS',
   isAllowed:function(){return permitted;},
   allowVerifiedSession:function(){permitted=true;},
   lock:function(){
@@ -197,13 +197,13 @@ window.hr111BootPerf={mark:mark,report:report};
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="app-release" content="MOBILE-R1.5.139-EMPLOYEE-PROFILE-PREMIUM">
+<meta name="app-release" content="MOBILE-R1.5.140-PROFESSIONAL-REPORTS">
 
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0b1437">
 <link rel="manifest" href="/employees/manifest.webmanifest">
-<title>سجل الموظفين – مديرية زراعة صلاح الدين • Mobile R1.5.139</title>
+<title>سجل الموظفين – مديرية زراعة صلاح الدين • Mobile R1.5.140</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;900&family=Tajawal:wght@400;500;700;800;900&family=Noto+Kufi+Arabic:wght@400;500;600;700;800;900&family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/employees/assets/fonts/hr-fonts.css?v=r1411">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -5595,7 +5595,7 @@ setTimeout(function(){
   function workflow(){return '<div class="r1435-workflow" role="tablist" aria-label="مراحل منشئ الكشف">'+[
     ['templates','fa-layer-group','القوالب'],['scope','fa-filter','النطاق'],['fields','fa-table-columns','الحقول'],['format','fa-palette','التنسيق'],['preview','fa-eye','المعاينة'],['output','fa-file-export','الإخراج']
   ].map(function(x){return '<button class="r1435-tab '+(activeTab===x[0]?'active':'')+'" data-r1435-tab="'+x[0]+'"><i class="fas '+x[1]+'"></i>'+x[2]+'</button>';}).join('')+'</div>';}
-  function formatPanel(){var p=window.R1435_REPORT_PREFS||defaults;return '<div class="r1435-builder-banner"><i class="fas fa-wand-magic-sparkles"></i><div><b>تنسيق الكشف قبل الإخراج</b><small>إعدادات مخصصة للهاتف مستوحاة من منشئ الكشوفات في Windows، مع الحفاظ على RTL وهوية النظام.</small></div></div><div class="r1435-format-grid"><div class="r1435-format-card"><h4>دقة PDF</h4><p>الدقة الأعلى تعطي نصوصًا وحدودًا أوضح عند التكبير والطباعة.</p><div class="r1435-choice"><button class="r1435-opt '+(p.quality==='balanced'?'active':'')+'" data-r1435-quality="balanced">متوازنة</button><button class="r1435-opt '+(p.quality==='high'?'active':'')+'" data-r1435-quality="high">عالية</button><button class="r1435-opt '+(p.quality==='ultra'?'active':'')+'" data-r1435-quality="ultra">فائقة</button></div></div><div class="r1435-format-card"><h4>كثافة الصفوف</h4><p>المتوازن أوضح للقراءة، والمدمج يعرض سجلات أكثر في كل صفحة.</p><div class="r1435-choice two"><button class="r1435-opt '+(p.density==='balanced'?'active':'')+'" data-r1435-density="balanced">متوازن</button><button class="r1435-opt '+(p.density==='compact'?'active':'')+'" data-r1435-density="compact">مدمج</button></div></div></div><div class="r1435-quality-note"><i class="fas fa-circle-check"></i>الوضع الافتراضي «عالية» يولّد PDF بدقة تقارب ضعفي النسخة السابقة مع ضغط محسّن، بينما «فائقة» مخصصة للطباعة أو التكبير الكبير.</div>'; }
+  function formatPanel(){var p=window.R1435_REPORT_PREFS||defaults;return '<div class="r1435-format-grid"><div class="r1435-format-card"><h4>PDF نصي</h4><p>حجم الورق A4 / A3 تلقائي</p></div><div class="r1435-format-card"><h4>كثافة الصفوف</h4><div class="r1435-choice two"><button class="r1435-opt '+(p.density==='balanced'?'active':'')+'" data-r1435-density="balanced">متوازن</button><button class="r1435-opt '+(p.density==='compact'?'active':'')+'" data-r1435-density="compact">مدمج</button></div></div></div>'; }
   function outputHead(){return '<div class="r1435-output-head"><i class="fas fa-box-archive"></i><div><b>مركز الإخراج</b><span>Excel فعلي، PDF رسمي عالي الدقة، وCSV متوافق مع العربية.</span></div></div>'; }
   function decorate(){
     var page=q('#reports-page'),suite=page&&q('.r1424-suite',page);if(!suite)return;
@@ -5862,7 +5862,7 @@ body.light-mode .r1438-follow-sheet{background:linear-gradient(180deg,#fff,#f4f7
   }
   var baseBuild=window.buildReports;window.buildReports=function(){var r=baseBuild.apply(this,arguments);setTimeout(polishPreview,0);return r;};
   window.printCurrentReport=buildPdf;printCurrentReport=buildPdf;
-  document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('#report-print-btn');if(!b)return;e.preventDefault();e.stopImmediatePropagation();if(window.r1443BuildPdf)window.r1443BuildPdf();else buildPdf();},true);
+  document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('#report-print-btn,#report-xls-btn');if(!b)return;e.preventDefault();e.stopImmediatePropagation();var fn=b.id==='report-xls-btn'?window.r15140ExportExcel:window.r15140ExportPDF;if(typeof fn==='function')fn();else showToast('تعذر تحميل محرك التقارير؛ أعد فتح النظام','error');},true);
   setTimeout(polishPreview,0);
 })();
 </script>
@@ -12293,7 +12293,7 @@ body.subview-career.r1583-content-open #r1507-chrome-toggle .r1507-dot{width:8px
 // R1563_CAREER_MATCH_INTEGRITY | CANONICAL_EXACT_ONLY title matching + explicit source diagnostics; no fuzzy inference.
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.139-EMPLOYEE-PROFILE-PREMIUM';
+var RELEASE='MOBILE-R1.5.140-PROFESSIONAL-REPORTS';
 var PAGE_ID='view-career';
 var MAP_URL='assets/job-title-progression.json';
 var JOB_URL='assets/job-titles.json';
@@ -12680,7 +12680,7 @@ body.subview-notes #r1502-dashboard{display:none!important}
 (function(){
 'use strict';
 
-var RELEASE='MOBILE-R1.5.139-EMPLOYEE-PROFILE-PREMIUM';
+var RELEASE='MOBILE-R1.5.140-PROFESSIONAL-REPORTS';
 var PAGE_ID='view-notes';
 var DB_NAME='hr_mobile_personal_notes';
 var DB_VERSION=1;
@@ -13243,13 +13243,13 @@ window.r1571MyNotes={
 <script id="r1551-canonical-release">
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.139-EMPLOYEE-PROFILE-PREMIUM';
+var RELEASE='MOBILE-R1.5.140-PROFESSIONAL-REPORTS';
 function setRelease(){try{APP_RELEASE=RELEASE}catch(e){window.APP_RELEASE=RELEASE}try{window.APP_RELEASE=RELEASE}catch(e){}try{var m=document.querySelector('meta[name="app-release"]');if(m)m.setAttribute('content',RELEASE)}catch(e){}try{R122_AUTO_STATUS='التحديث يدوي فقط';R122_AUTO_CHECK_MS=0}catch(e){}}
 function canonicalFromHtml(txt){txt=String(txt||'');var m=txt.match(/<meta\s+name=["']app-release["']\s+content=["']([^"']+)["'][^>]*>/i);if(!m)m=txt.match(/<meta\s+content=["']([^"']+)["']\s+name=["']app-release["'][^>]*>/i);return m&&m[1]?m[1]:''}
-async function fetchPublishedRelease(){if(navigator.onLine===false)return '';var u=new URL('index.html',location.href);u.searchParams.set('_release_check',Date.now().toString());u.searchParams.set('v','15139');var res=await fetch(u.toString(),{cache:'no-store',headers:{'Cache-Control':'no-cache, no-store, max-age=0','Pragma':'no-cache'}});if(!res.ok)throw new Error('HTTP '+res.status);return canonicalFromHtml(await res.text())}
+async function fetchPublishedRelease(){if(navigator.onLine===false)return '';var u=new URL('index.html',location.href);u.searchParams.set('_release_check',Date.now().toString());u.searchParams.set('v','15140');var res=await fetch(u.toString(),{cache:'no-store',headers:{'Cache-Control':'no-cache, no-store, max-age=0','Pragma':'no-cache'}});if(!res.ok)throw new Error('HTTP '+res.status);return canonicalFromHtml(await res.text())}
 async function checkUpdate(showMessage){setRelease();if(navigator.onLine===false){if(showMessage&&typeof showToast==='function')showToast('لا يمكن فحص تحديث النظام بدون إنترنت','warn');return false}try{if(showMessage&&typeof showToast==='function')showToast('جاري فحص تحديث النظام...');var remote=await fetchPublishedRelease();if(!remote)throw new Error('MISSING_PUBLISHED_RELEASE');var has=remote!==RELEASE;try{R71_REMOTE_RELEASE=remote||RELEASE;R71_UPDATE_STATE=has?'new':'current';R122_AUTO_STATUS=has?'تحديث متوفر يدويًا':'محدث'}catch(e){}if(showMessage&&typeof showToast==='function')showToast(has?'يوجد تحديث جديد، يمكنك ضغط حدث النظام الآن':'النظام محدث ولا يحتاج إجراء');return has}catch(e){try{R71_UPDATE_STATE='error';R122_AUTO_STATUS='تعذر الفحص'}catch(_){}if(showMessage&&typeof showToast==='function')showToast('تعذر فحص تحديث النظام حاليًا','warn');return false}}
-async function applyUpdate(){setRelease();if(navigator.onLine===false){if(typeof showToast==='function')showToast('تحديث النظام يحتاج إنترنت','warn');return}var run=async function(){if(typeof showToast==='function')showToast('جاري تنزيل أحدث واجهة...');try{if('caches' in window){var keys=await caches.keys();await Promise.all(keys.filter(function(k){return k.indexOf('employee-registry-')===0}).map(function(k){return caches.delete(k)}))}}catch(e){}try{if('serviceWorker' in navigator){var reg=await navigator.serviceWorker.register('service-worker.js?v=15139&_u='+Date.now(),{scope:'./',updateViaCache:'none'});try{await reg.update()}catch(e){}try{if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'})}catch(e){}}}catch(e){}var u=new URL('index.html',location.href);u.search='';u.searchParams.set('v','15139');u.searchParams.set('_manual_update',Date.now().toString());location.replace(u.toString())};if(typeof showConfirm==='function')showConfirm('تحديث النظام يدويًا','سيتم تنزيل أحدث واجهة مرة واحدة فقط. بيانات الموظفين وIndexedDB ومفتاح البيانات لن تُحذف.',run);else if(window.confirm('تحديث النظام يدويًا؟'))await run()}
-setRelease();try{r71FetchDeployedRelease=fetchPublishedRelease}catch(e){}try{r71CheckInterface=function(silent){if(silent)return Promise.resolve(false);return checkUpdate(true)}}catch(e){}try{r122CheckForAppUpdate=function(silent){if(silent){try{R122_AUTO_STATUS='التحديث يدوي فقط'}catch(e){}return Promise.resolve(false)}return checkUpdate(true)}}catch(e){}try{r122ApplyInterfaceUpdate=applyUpdate}catch(e){}try{r71ForceRefresh=applyUpdate}catch(e){}try{r71CheckAll=async function(){await checkUpdate(true)}}catch(e){}try{r122RefreshAppAndData=async function(){await checkUpdate(true);return false}}catch(e){}try{r122StartAutoUpdateWatchers=function(){try{R122_AUTO_WATCHERS_STARTED=true;R122_AUTO_STATUS='التحديث يدوي فقط'}catch(e){}return false}}catch(e){}try{r122RegisterServiceWorker=async function(){if(!('serviceWorker' in navigator)||location.protocol==='file:')return;try{return await navigator.serviceWorker.register('service-worker.js?v=15139',{scope:'./',updateViaCache:'none'})}catch(e){}}}catch(e){}
+async function applyUpdate(){setRelease();if(navigator.onLine===false){if(typeof showToast==='function')showToast('تحديث النظام يحتاج إنترنت','warn');return}var run=async function(){if(typeof showToast==='function')showToast('جاري تنزيل أحدث واجهة...');try{if('caches' in window){var keys=await caches.keys();await Promise.all(keys.filter(function(k){return k.indexOf('employee-registry-')===0}).map(function(k){return caches.delete(k)}))}}catch(e){}try{if('serviceWorker' in navigator){var reg=await navigator.serviceWorker.register('service-worker.js?v=15140&_u='+Date.now(),{scope:'./',updateViaCache:'none'});try{await reg.update()}catch(e){}try{if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'})}catch(e){}}}catch(e){}var u=new URL('index.html',location.href);u.search='';u.searchParams.set('v','15140');u.searchParams.set('_manual_update',Date.now().toString());location.replace(u.toString())};if(typeof showConfirm==='function')showConfirm('تحديث النظام يدويًا','سيتم تنزيل أحدث واجهة مرة واحدة فقط. بيانات الموظفين وIndexedDB ومفتاح البيانات لن تُحذف.',run);else if(window.confirm('تحديث النظام يدويًا؟'))await run()}
+setRelease();try{r71FetchDeployedRelease=fetchPublishedRelease}catch(e){}try{r71CheckInterface=function(silent){if(silent)return Promise.resolve(false);return checkUpdate(true)}}catch(e){}try{r122CheckForAppUpdate=function(silent){if(silent){try{R122_AUTO_STATUS='التحديث يدوي فقط'}catch(e){}return Promise.resolve(false)}return checkUpdate(true)}}catch(e){}try{r122ApplyInterfaceUpdate=applyUpdate}catch(e){}try{r71ForceRefresh=applyUpdate}catch(e){}try{r71CheckAll=async function(){await checkUpdate(true)}}catch(e){}try{r122RefreshAppAndData=async function(){await checkUpdate(true);return false}}catch(e){}try{r122StartAutoUpdateWatchers=function(){try{R122_AUTO_WATCHERS_STARTED=true;R122_AUTO_STATUS='التحديث يدوي فقط'}catch(e){}return false}}catch(e){}try{r122RegisterServiceWorker=async function(){if(!('serviceWorker' in navigator)||location.protocol==='file:')return;try{return await navigator.serviceWorker.register('service-worker.js?v=15140',{scope:'./',updateViaCache:'none'})}catch(e){}}}catch(e){}
 document.addEventListener('DOMContentLoaded',function(){setRelease();setTimeout(setRelease,250);setTimeout(setRelease,1200)});window.addEventListener('load',function(){setRelease();setTimeout(setRelease,500)});window.r1551CanonicalRelease={release:RELEASE,check:checkUpdate,apply:applyUpdate};
 })();
 </script>
@@ -13383,7 +13383,7 @@ body.light-mode #r1502-dashboard.r1579-dashboard .r1579-scope-card,body.light-mo
 // R1579_FIRST_TAP_ROUTER — explicit startup intent queue; no MutationObserver.
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.139-EMPLOYEE-PROFILE-PREMIUM';
+var RELEASE='MOBILE-R1.5.140-PROFESSIONAL-REPORTS';
 var state={bootReady:false,pending:null,routing:false,userIntent:null,lastRoute:'',readyReason:''};
 var MODULES={
   employees:[
@@ -13649,7 +13649,7 @@ body.light-mode #r1502-dashboard.r1580-compact .r1580-stat b{color:#17325a!impor
 // R1580_VECTOR_ICON_SYSTEM — preserves the existing Font Awesome vector icon set.
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.139-EMPLOYEE-PROFILE-PREMIUM';
+var RELEASE='MOBILE-R1.5.140-PROFESSIONAL-REPORTS';
 function $(s,r){return (r||document).querySelector(s)}
 function all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function numFromScope(key){var e=$('#r1502-dashboard [data-main="'+key+'"] .r1579-scope-count');var n=Number(String(e&&e.textContent||'').replace(/[^0-9]/g,''));return isFinite(n)?n:0}
@@ -13763,7 +13763,7 @@ window.r1580CompactProfessionalUI={release:RELEASE,enhance:enhance,install:insta
 // R1581_UNIFORM_CARD_TITLE_CLARITY
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.139-EMPLOYEE-PROFILE-PREMIUM';
+var RELEASE='MOBILE-R1.5.140-PROFESSIONAL-REPORTS';
 var lastDataMode='perm';
 var routeBusy=false;
 function qs(s,r){return (r||document).querySelector(s)}
@@ -14036,7 +14036,7 @@ body.light-mode.r1582-ui #r1502-dashboard.r1580-compact .r1579-module-card .r157
 // R1582_PROFESSIONAL_SINGLE_SCROLL
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.139-EMPLOYEE-PROFILE-PREMIUM';
+var RELEASE='MOBILE-R1.5.140-PROFESSIONAL-REPORTS';
 var resizeTimer=0;
 
 function q(s,r){return (r||document).querySelector(s)}
@@ -14228,7 +14228,7 @@ body.r1583-dashboard-home #r1502-dashboard.r1580-compact{
 // R1583_CONTENT_MODE_SWITCH
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.139-EMPLOYEE-PROFILE-PREMIUM';
+var RELEASE='MOBILE-R1.5.140-PROFESSIONAL-REPORTS';
 var contentKey='';
 var adminWrapped=false;
 
@@ -14399,7 +14399,7 @@ body.r1583-content-open.chrome-collapsed #scroll{display:block!important}
 // R1584_CAPTURED_CONTENT_MODE_FIX
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.139-EMPLOYEE-PROFILE-PREMIUM',pendingKey='',pendingTimer=0;
+var RELEASE='MOBILE-R1.5.140-PROFESSIONAL-REPORTS',pendingKey='',pendingTimer=0;
 function q(s,r){return (r||document).querySelector(s)}
 function forceChromeExpanded(){
  try{
@@ -14468,7 +14468,7 @@ body.r1583-content-open #r1507-chrome-toggle .r1507-dot{background:#37f0a5!impor
 // R1585_HOME_STABILITY
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.139-EMPLOYEE-PROFILE-PREMIUM';
+var RELEASE='MOBILE-R1.5.140-PROFESSIONAL-REPORTS';
 function returnHome(){
  if(!document.body)return false;
  try{if(window.r1507ChromeSafeFloatingToggle&&typeof window.r1507ChromeSafeFloatingToggle.set==='function')window.r1507ChromeSafeFloatingToggle.set(false)}catch(e){}
@@ -14506,7 +14506,7 @@ body.r1583-content-open:not(.r1583-dashboard-home) #r1507-chrome-toggle{
 // R1586_HOME_NO_HIDE_SHOW
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.139-EMPLOYEE-PROFILE-PREMIUM';
+var RELEASE='MOBILE-R1.5.140-PROFESSIONAL-REPORTS';
 function normalizeDashboardHome(){
   if(!document.body)return false;
   if(document.body.classList.contains('r1583-dashboard-home')&&!document.body.classList.contains('r1583-content-open')){
@@ -17094,3 +17094,6 @@ html.hr122-night-only:is(#hr139-priority,:root):is(#hr139-priority,:root):is(#hr
 @keyframes hr139-panel-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 }
 </style>
+
+<style id="hr-r15140-report-preview">#reports-page .r1424-table :is(th,td){white-space:normal!important;overflow-wrap:anywhere!important;text-overflow:clip!important;max-height:none!important;height:auto!important;}#reports-page .r1424-table td{line-height:1.5!important;}</style>
+<script src="assets/hr-reports-r15140.js?v=15140" id="hr-r15140-report-engine"></script>

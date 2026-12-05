@@ -78,3 +78,5 @@ Mobile R1.5.97 — Salary & Service Reference Center
 - لا منح تلقائي لأي مخصصات.
 - لا قرار ترفيع أو تقاعد.
 - خريطة التدرج ودليل 1316 وبيانات الملاك الجديد تبقى دون تغيير.
+
+R1.5.140 — Professional Reports: PDF text, wrapping, automatic A4/A3, XLSX typed cells, RTL, freeze, filters, print settings. Android update channel untouched.
