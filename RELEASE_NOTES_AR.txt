@@ -80,3 +80,6 @@ Mobile R1.5.97 — Salary & Service Reference Center
 - خريطة التدرج ودليل 1316 وبيانات الملاك الجديد تبقى دون تغيير.
 
 R1.5.140 — Professional Reports: PDF text, wrapping, automatic A4/A3, XLSX typed cells, RTL, freeze, filters, print settings. Android update channel untouched.
+
+R1.5.141 — Unified Reports & Records Filters
+تصفية السجلات حسب نوع التوظيف (دائمي، عقد، الاثنين)، مع عدادات فعلية وعلامة بجانب الاسم. التقارير الحالية تصدر جميع نتائج الفلترة وليس الصفحة الحالية فقط. تصميم PDF وExcel مبني على كشوف Windows، مع الحفاظ على الحقول المنشورة والصلاحيات.
