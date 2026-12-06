@@ -40,3 +40,5 @@ for(const original of ['perm','cont']){
  sandbox.hr142ResetFilters();
 }
 assert.ok(html.includes("dispName+(hr142Filtering()?"));console.log('RECORDS_FILTER_RESET_TEST_OK');
+
+const previewModel={...compact,rows:compact.rows.slice(0,10),counts:{perm:6,cont:4}};for(const paper of ['A4','A3'])for(const orientation of ['landscape','portrait']){let r=await pdf(previewModel,m,fonts,{paper,orientation,preview:true});assert.ok(r.pages.length);assert.ok(r.pages[0].some(o=>o.kind==='text'&&o.s.includes('مديرية')));assert.equal(orientation==='portrait',r.height>r.width);assert.ok(Buffer.from(r.bytes).includes(Buffer.from(`/MediaBox [0 0 ${r.width} ${r.height}]`)));}console.log('REPORT_PREVIEW_GEOMETRY_OK');
