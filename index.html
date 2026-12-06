@@ -100,7 +100,7 @@ window.hr111BootPerf={mark:mark,report:report};
   return originalSet.apply(this,arguments);
  };
  window.hr106PrivacyGuard={
-  release:'MOBILE-R1.5.144-PREMIUM-REDESIGN',
+  release:'MOBILE-R1.5.145-SMART-HR',
   isAllowed:function(){return permitted;},
   allowVerifiedSession:function(){permitted=true;},
   lock:function(){
@@ -197,7 +197,7 @@ window.hr111BootPerf={mark:mark,report:report};
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="app-release" content="MOBILE-R1.5.144-PREMIUM-REDESIGN">
+<meta name="app-release" content="MOBILE-R1.5.145-SMART-HR">
 
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -6742,53 +6742,8 @@ body.light-mode .r1490-push-card{background:#fff;border-color:rgba(15,23,42,.09)
 @media(max-width:390px){.r1490-push-grid{grid-template-columns:1fr}.r1490-push-actions{grid-template-columns:1fr}.r1490-push-head{align-items:flex-start}.r1490-push-badge{margin-right:0}.r1490-compact-ui .r1472-dashboard-pro .main-tab,.r1490-compact-ui .r1472-dashboard-pro .sub-tab{min-height:56px!important;padding:8px!important}}
 </style>
 <script id="r1490-median-native-push-bridge-script">
-// MOBILE R1.4.91: Median Push Token Callback Compatibility - tries Promise, direct return, function callback, and named native callback.
-(function(){
-  var RELEASE='MOBILE-R1.4.91-MEDIAN-PUSH-TOKEN-CALLBACK-COMPAT';
-  var TOPIC='hr_manager_notes_admin';
-  var STORE='hr_median_push_bridge_r1490';
-  var IDENT='hr_device_identity_r1475';
-  function $(id){return document.getElementById(id)}
-  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-  function now(){try{return new Date().toLocaleString('ar-IQ')}catch(e){return new Date().toISOString()}}
-  function read(k,fb){try{var x=JSON.parse(localStorage.getItem(k)||'');return x==null?fb:x}catch(e){return fb}}
-  function write(k,v){try{localStorage.setItem(k,JSON.stringify(v||{}))}catch(e){}}
-  function identity(){var x=read(IDENT,{});return x&&x.role?x:{role:'admin',name:'مسؤول النظام'}}
-  function bridge(){try{return window.median&&window.median.firebaseMessaging?window.median.firebaseMessaging:null}catch(e){return null}}
-  function methods(){var b=bridge(),out=[];if(!b)return out;for(var k in b){try{if(typeof b[k]==='function')out.push(k)}catch(e){}}return out.sort()}
-  function state(){var s=read(STORE,{});if(!s.release)s.release=RELEASE;if(!s.topic)s.topic=TOPIC;if(!s.lastRun)s.lastRun='لم يبدأ';if(typeof s.bridgeAvailable==='undefined')s.bridgeAvailable=!!bridge();s.methods=methods();return s}
-  function saveState(patch){var s=state();Object.keys(patch||{}).forEach(function(k){s[k]=patch[k]});s.release=RELEASE;s.topic=TOPIC;s.methods=methods();s.updatedAt=now();write(STORE,s);renderPanel();return s}
-  function simplifyResult(x){if(x==null)return '';if(typeof x==='string')return x;if(typeof x==='boolean')return x?'true':'false';try{return JSON.stringify(x)}catch(e){return String(x)}}
-  function extractToken(x){if(!x)return '';if(typeof x==='string')return x;if(x.token)return String(x.token);if(x.fcmToken)return String(x.fcmToken);if(x.registrationToken)return String(x.registrationToken);if(x.firebaseToken)return String(x.firebaseToken);if(x.result&&typeof x.result==='string')return x.result;return ''}
-  function makeNativeCallback(done){var name='__hrMedianPushCb_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);window[name]=function(value){try{delete window[name]}catch(e){window[name]=undefined}done(value)};return name}
-  function waitForBridge(timeoutMs){return new Promise(function(resolve,reject){var started=Date.now(),timer=null;function ready(){var b=bridge();if(b)return resolve(b);if(Date.now()-started>timeoutMs)return reject(new Error('انتهت مهلة انتظار جاهزية مكتبة Median'));timer=setTimeout(ready,180)}ready();window.median_library_ready=function(){if(timer)clearTimeout(timer);resolve(bridge())}})}
-  async function invokeCompat(names,args,timeoutMs,mode){var b=bridge()||await waitForBridge(5200);if(!b)throw new Error('median.firebaseMessaging غير موجود داخل WebView');var name=(names||[]).find(function(n){return typeof b[n]==='function'});if(!name)throw new Error('الدالة غير موجودة: '+names.join(' / ')+' | المتاح: '+methods().join(', '));var fn=b[name].bind(b),base=(args||[]).slice(),errors=[];var attempts=[
-      {label:name+'() direct',kind:'direct'},
-      {label:name+'(callback)',kind:'callback'},
-      {label:name+'(success,error)',kind:'pair'},
-      {label:name+'({callbackName})',kind:'objectName'},
-      {label:name+'({callbacks})',kind:'objectFunctions'}
-    ];
-    for(var i=0;i<attempts.length;i++){var a=attempts[i];try{var val=await new Promise(function(resolve,reject){var cbName='',errName='',done=false,timer=setTimeout(function(){if(done)return;done=true;try{if(cbName)delete window[cbName];if(errName)delete window[errName]}catch(e){}reject(new Error('انتهت مهلة '+a.label));},timeoutMs||5200);function finish(ok,v){if(done)return;done=true;clearTimeout(timer);try{if(cbName)delete window[cbName];if(errName)delete window[errName]}catch(e){}ok?resolve(v):reject(v instanceof Error?v:new Error(String(v||('فشل '+a.label))))}function watch(out){if(out&&typeof out.then==='function')out.then(function(v){finish(true,v)},function(e){finish(false,e)});else if(out!==undefined)finish(true,out)}try{var out;if(a.kind==='direct'){out=fn.apply(b,base);watch(out);return}
-          if(a.kind==='callback'){out=fn.apply(b,base.concat([function(v){finish(true,v)}]));watch(out);return}
-          if(a.kind==='pair'){out=fn.apply(b,base.concat([function(v){finish(true,v)},function(e){finish(false,e)}]));watch(out);return}
-          if(a.kind==='objectName'){cbName=makeNativeCallback(function(v){finish(true,v)});errName=makeNativeCallback(function(v){finish(false,v)});var payload={callback:cbName,callbackName:cbName,success:cbName,successCallback:cbName,onSuccess:cbName,error:errName,errorCallback:errName,onError:errName};if(base.length){payload.topic=base[0];payload.name=base[0]}out=fn(payload);watch(out);return}
-          var payload2={callback:function(v){finish(true,v)},success:function(v){finish(true,v)},successCallback:function(v){finish(true,v)},onSuccess:function(v){finish(true,v)},error:function(e){finish(false,e)},errorCallback:function(e){finish(false,e)},onError:function(e){finish(false,e)}};if(base.length){payload2.topic=base[0];payload2.name=base[0]}out=fn(payload2);watch(out)}catch(e){finish(false,e)}});return {method:name+' via '+a.label,value:val}}catch(e){errors.push(e.message||String(e))}}
-    throw new Error('فشل '+name+' بعد عدة طرق: '+errors.join(' | '))}
-  async function requestPermission(){var tried=[];try{var r=await invokeCompat(['requestPermission','requestNotificationsPermission','requestAuthorization','enableNotifications'],[],4200,'permission');tried.push(r.method);return {ok:true,method:r.method,value:simplifyResult(r.value)}}catch(e){tried.push(e.message||String(e))}try{if(window.Notification&&Notification.requestPermission){var p=await Notification.requestPermission();return {ok:p==='granted',method:'Notification.requestPermission',value:p}}}catch(e2){tried.push(e2.message||String(e2))}return {ok:false,method:'none',value:tried.join(' | ')}}
-  async function warmRegister(){try{return await invokeCompat(['register','registerForPushNotifications','registerDevice','requestToken'],[],4800,'register')}catch(e){return {method:'register skipped',value:e.message||String(e)}}}
-  async function getToken(){var reg=await warmRegister();var r=await invokeCompat(['getToken','getFCMToken','getFirebaseToken','getRegistrationToken','requestToken','registerForPushNotifications','registerDevice','register'],[],6200,'token');var token=extractToken(r.value)||extractToken(reg.value);if(!token)throw new Error('تم استدعاء '+r.method+' لكن لم يرجع Token واضح: '+simplifyResult(r.value)+' | register: '+simplifyResult(reg.value));return {method:r.method+' بعد '+reg.method,token:token}}
-  async function subscribe(topic){var r=await invokeCompat(['subscribeToTopic','subscribeTopic','subscribe','joinTopic'],[topic],5200,'topic');return {method:r.method,value:simplifyResult(r.value)}}
-  async function init(manual){var id=identity();saveState({lastRun:now(),bridgeAvailable:!!bridge(),role:id.role||'admin',lastError:'',running:true});if(!bridge()){saveState({running:false,token:'',tokenMethod:'',subscribed:false,subscribeMethod:'',lastError:'median.firebaseMessaging غير موجود. فعّل Firebase Messaging داخل إعدادات Median ثم أعد بناء التطبيق.'});return false}try{var perm=await requestPermission();var token=await getToken();var patch={running:false,permission:perm.value||'native',permissionMethod:perm.method,token:token.token,tokenMethod:token.method,lastError:''};if((id.role||'admin')==='manager'){patch.subscribed=false;patch.subscribeMethod='skipped-manager-device';patch.subscriptionStatus='هذا الجهاز مدير موارد؛ لا يشترك بموضوع مسؤول النظام'}else{var sub=await subscribe(TOPIC);patch.subscribed=true;patch.subscribeMethod=sub.method;patch.subscriptionStatus=sub.value||'subscribed'}saveState(patch);try{if(manual&&typeof showToast==='function')showToast('تم تجهيز إشعارات Median Native','ok')}catch(e){}return true}catch(e){saveState({running:false,lastError:e&&e.message?e.message:String(e),subscribed:false});try{if(manual&&typeof showToast==='function')showToast('تعذر تجهيز إشعارات Median','warn')}catch(x){}return false}}
-  function shortToken(t){t=String(t||'');return t.length>26?t.slice(0,10)+'…'+t.slice(-10):t}
-  function pill(s){if(s.running)return '<span class="r1490-push-badge warn"><i class="fas fa-spinner fa-spin"></i> جاري التسجيل</span>';if(!s.bridgeAvailable)return '<span class="r1490-push-badge bad"><i class="fas fa-circle-xmark"></i> Bridge غير موجود</span>';if(s.token&&s.subscribed)return '<span class="r1490-push-badge ok"><i class="fas fa-circle-check"></i> Native جاهز</span>';if(s.token)return '<span class="r1490-push-badge warn"><i class="fas fa-key"></i> Token فقط</span>';return '<span class="r1490-push-badge warn"><i class="fas fa-bell"></i> يحتاج تسجيل</span>'}
-  function renderPanel(){var page=$('system-page');if(!page)return;var old=$('r1490-push-diagnostics');if(old)old.remove();var s=state(),methodList=(s.methods&&s.methods.length?s.methods.join(', '):'لا توجد دوال ظاهرة'),html='<section class="r1490-push-card" id="r1490-push-diagnostics"><div class="r1490-push-head"><div class="r1490-push-ico"><i class="fas fa-bell"></i></div><div><div class="r1490-push-title">تشخيص إشعارات Median Native Firebase</div><div class="r1490-push-sub">هذا الفحص لا يعتمد على Web Push، بل يفحص الجسر الأصلي داخل تطبيق Median.</div></div>'+pill(s)+'</div><div class="r1490-push-grid"><div class="r1490-push-row"><div class="r1490-push-label">median.firebaseMessaging</div><div class="r1490-push-value '+(s.bridgeAvailable?'ok':'bad')+'">'+(s.bridgeAvailable?'موجود':'غير موجود')+'</div></div><div class="r1490-push-row"><div class="r1490-push-label">Token</div><div class="r1490-push-value '+(s.token?'ok':'warn')+' r1490-push-token">'+(s.token?esc(shortToken(s.token)):'غير موجود')+'</div></div><div class="r1490-push-row"><div class="r1490-push-label">Topic</div><div class="r1490-push-value '+(s.subscribed?'ok':'warn')+'">'+esc(TOPIC)+'<br>'+(s.subscribed?'تم الاشتراك':esc(s.subscriptionStatus||'لم يتم الاشتراك'))+'</div></div><div class="r1490-push-row"><div class="r1490-push-label">آخر خطأ</div><div class="r1490-push-value '+(s.lastError?'bad':'ok')+'">'+esc(s.lastError||'لا يوجد')+'</div></div><div class="r1490-push-row"><div class="r1490-push-label">دالة Token</div><div class="r1490-push-value">'+esc(s.tokenMethod||'—')+'</div></div><div class="r1490-push-row"><div class="r1490-push-label">دالة الاشتراك</div><div class="r1490-push-value">'+esc(s.subscribeMethod||'—')+'</div></div><div class="r1490-push-row"><div class="r1490-push-label">دوال Firebase المتاحة</div><div class="r1490-push-value">'+esc(methodList)+'</div></div></div><div class="r1490-push-actions"><button class="r1490-push-btn" type="button" id="r1490-register-push"><i class="fas fa-plug-circle-bolt"></i> تسجيل Firebase Native</button><button class="r1490-push-btn secondary" type="button" id="r1490-copy-token"><i class="fas fa-copy"></i> نسخ Token</button></div><div class="r1490-push-note"><i class="fas fa-circle-info"></i> إذا بقيت النتيجة «Token غير موجود»، راقب آخر خطأ وأسماء الدوال المتاحة. قد تحتاج إعداد Firebase Messaging داخل Median ثم إعادة بناء تطبيق Median.</div></section>';page.insertAdjacentHTML('beforeend',html);var b=$('r1490-register-push'),c=$('r1490-copy-token');if(b)b.onclick=function(){init(true)};if(c)c.onclick=function(){var t=state().token||'';if(!t){try{showToast('لا يوجد Token لنسخه','warn')}catch(e){}return}try{navigator.clipboard.writeText(t);showToast('تم نسخ Token','ok')}catch(e){showToast('تعذر نسخ Token','warn')}}}
-  function install(){try{document.body.classList.add('r1490-compact-ui')}catch(e){}var base=window.buildSystemCenter;if(typeof base==='function'&&!base.__r1490Wrapped){var wrapped=function(){var out=base.apply(this,arguments);setTimeout(renderPanel,0);return out};wrapped.__r1490Wrapped=true;window.buildSystemCenter=wrapped}setTimeout(renderPanel,300)}
-  var oldReady=window.median_library_ready;window.median_library_ready=function(){try{if(typeof oldReady==='function')oldReady()}catch(e){}install();setTimeout(function(){init(false)},250)};
-  document.addEventListener('DOMContentLoaded',function(){install();setTimeout(function(){init(false)},1400);setTimeout(function(){if(!state().token)init(false)},5200)});
-  window.addEventListener('pageshow',function(){install();setTimeout(renderPanel,250)});
-  window.r1490MedianPushBridge={init:init,renderPanel:renderPanel,state:state,topic:TOPIC,methods:methods};
-})();
+/* Legacy Median diagnostics retired; native notification controls remain in Android tools. */
+document.addEventListener("DOMContentLoaded",function(){document.body.classList.add("r1490-compact-ui")});
 </script>
 
 <!-- Legacy R1.4.76 verified visible label retained: ملاحظات المدير والحركات الإدارية -->
@@ -12308,7 +12263,7 @@ body.subview-career.r1583-content-open #r1507-chrome-toggle .r1507-dot{width:8px
 // R1563_CAREER_MATCH_INTEGRITY | CANONICAL_EXACT_ONLY title matching + explicit source diagnostics; no fuzzy inference.
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.144-PREMIUM-REDESIGN';
+var RELEASE='MOBILE-R1.5.145-SMART-HR';
 var PAGE_ID='view-career';
 var MAP_URL='assets/job-title-progression.json';
 var JOB_URL='assets/job-titles.json';
@@ -12695,7 +12650,7 @@ body.subview-notes #r1502-dashboard{display:none!important}
 (function(){
 'use strict';
 
-var RELEASE='MOBILE-R1.5.144-PREMIUM-REDESIGN';
+var RELEASE='MOBILE-R1.5.145-SMART-HR';
 var PAGE_ID='view-notes';
 var DB_NAME='hr_mobile_personal_notes';
 var DB_VERSION=1;
@@ -13258,13 +13213,13 @@ window.r1571MyNotes={
 <script id="r1551-canonical-release">
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.144-PREMIUM-REDESIGN';
+var RELEASE='MOBILE-R1.5.145-SMART-HR';
 function setRelease(){try{APP_RELEASE=RELEASE}catch(e){window.APP_RELEASE=RELEASE}try{window.APP_RELEASE=RELEASE}catch(e){}try{var m=document.querySelector('meta[name="app-release"]');if(m)m.setAttribute('content',RELEASE)}catch(e){}try{R122_AUTO_STATUS='التحديث يدوي فقط';R122_AUTO_CHECK_MS=0}catch(e){}}
 function canonicalFromHtml(txt){txt=String(txt||'');var m=txt.match(/<meta\s+name=["']app-release["']\s+content=["']([^"']+)["'][^>]*>/i);if(!m)m=txt.match(/<meta\s+content=["']([^"']+)["']\s+name=["']app-release["'][^>]*>/i);return m&&m[1]?m[1]:''}
-async function fetchPublishedRelease(){if(navigator.onLine===false)return '';var u=new URL('index.html',location.href);u.searchParams.set('_release_check',Date.now().toString());u.searchParams.set('v','15143');var res=await fetch(u.toString(),{cache:'no-store',headers:{'Cache-Control':'no-cache, no-store, max-age=0','Pragma':'no-cache'}});if(!res.ok)throw new Error('HTTP '+res.status);return canonicalFromHtml(await res.text())}
+async function fetchPublishedRelease(){if(navigator.onLine===false)return '';var u=new URL('index.html',location.href);u.searchParams.set('_release_check',Date.now().toString());u.searchParams.set('v','15145');var res=await fetch(u.toString(),{cache:'no-store',headers:{'Cache-Control':'no-cache, no-store, max-age=0','Pragma':'no-cache'}});if(!res.ok)throw new Error('HTTP '+res.status);return canonicalFromHtml(await res.text())}
 async function checkUpdate(showMessage){setRelease();if(navigator.onLine===false){if(showMessage&&typeof showToast==='function')showToast('لا يمكن فحص تحديث النظام بدون إنترنت','warn');return false}try{if(showMessage&&typeof showToast==='function')showToast('جاري فحص تحديث النظام...');var remote=await fetchPublishedRelease();if(!remote)throw new Error('MISSING_PUBLISHED_RELEASE');var has=remote!==RELEASE;try{R71_REMOTE_RELEASE=remote||RELEASE;R71_UPDATE_STATE=has?'new':'current';R122_AUTO_STATUS=has?'تحديث متوفر يدويًا':'محدث'}catch(e){}if(showMessage&&typeof showToast==='function')showToast(has?'يوجد تحديث جديد، يمكنك ضغط حدث النظام الآن':'النظام محدث ولا يحتاج إجراء');return has}catch(e){try{R71_UPDATE_STATE='error';R122_AUTO_STATUS='تعذر الفحص'}catch(_){}if(showMessage&&typeof showToast==='function')showToast('تعذر فحص تحديث النظام حاليًا','warn');return false}}
-async function applyUpdate(){setRelease();if(navigator.onLine===false){if(typeof showToast==='function')showToast('تحديث النظام يحتاج إنترنت','warn');return}var run=async function(){if(typeof showToast==='function')showToast('جاري تنزيل أحدث واجهة...');try{if('caches' in window){var keys=await caches.keys();await Promise.all(keys.filter(function(k){return k.indexOf('employee-registry-')===0}).map(function(k){return caches.delete(k)}))}}catch(e){}try{if('serviceWorker' in navigator){var reg=await navigator.serviceWorker.register('service-worker.js?v=15144&_u='+Date.now(),{scope:'./',updateViaCache:'none'});try{await reg.update()}catch(e){}try{if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'})}catch(e){}}}catch(e){}var u=new URL('index.html',location.href);u.search='';u.searchParams.set('v','15143');u.searchParams.set('_manual_update',Date.now().toString());location.replace(u.toString())};if(typeof showConfirm==='function')showConfirm('تحديث النظام يدويًا','سيتم تنزيل أحدث واجهة مرة واحدة فقط. بيانات الموظفين وIndexedDB ومفتاح البيانات لن تُحذف.',run);else if(window.confirm('تحديث النظام يدويًا؟'))await run()}
-setRelease();try{r71FetchDeployedRelease=fetchPublishedRelease}catch(e){}try{r71CheckInterface=function(silent){if(silent)return Promise.resolve(false);return checkUpdate(true)}}catch(e){}try{r122CheckForAppUpdate=function(silent){if(silent){try{R122_AUTO_STATUS='التحديث يدوي فقط'}catch(e){}return Promise.resolve(false)}return checkUpdate(true)}}catch(e){}try{r122ApplyInterfaceUpdate=applyUpdate}catch(e){}try{r71ForceRefresh=applyUpdate}catch(e){}try{r71CheckAll=async function(){await checkUpdate(true)}}catch(e){}try{r122RefreshAppAndData=async function(){await checkUpdate(true);return false}}catch(e){}try{r122StartAutoUpdateWatchers=function(){try{R122_AUTO_WATCHERS_STARTED=true;R122_AUTO_STATUS='التحديث يدوي فقط'}catch(e){}return false}}catch(e){}try{r122RegisterServiceWorker=async function(){if(!('serviceWorker' in navigator)||location.protocol==='file:')return;try{return await navigator.serviceWorker.register('service-worker.js?v=15144',{scope:'./',updateViaCache:'none'})}catch(e){}}}catch(e){}
+async function applyUpdate(){setRelease();if(navigator.onLine===false){if(typeof showToast==='function')showToast('تحديث النظام يحتاج إنترنت','warn');return}var run=async function(){if(typeof showToast==='function')showToast('جاري تنزيل أحدث واجهة...');try{if('caches' in window){var keys=await caches.keys();await Promise.all(keys.filter(function(k){return k.indexOf('employee-registry-')===0}).map(function(k){return caches.delete(k)}))}}catch(e){}try{if('serviceWorker' in navigator){var reg=await navigator.serviceWorker.register('service-worker.js?v=15145&_u='+Date.now(),{scope:'./',updateViaCache:'none'});try{await reg.update()}catch(e){}try{if(reg.waiting)reg.waiting.postMessage({type:'SKIP_WAITING'})}catch(e){}}}catch(e){}var u=new URL('index.html',location.href);u.search='';u.searchParams.set('v','15145');u.searchParams.set('_manual_update',Date.now().toString());location.replace(u.toString())};if(typeof showConfirm==='function')showConfirm('تحديث النظام يدويًا','سيتم تنزيل أحدث واجهة مرة واحدة فقط. بيانات الموظفين وIndexedDB ومفتاح البيانات لن تُحذف.',run);else if(window.confirm('تحديث النظام يدويًا؟'))await run()}
+setRelease();try{r71FetchDeployedRelease=fetchPublishedRelease}catch(e){}try{r71CheckInterface=function(silent){if(silent)return Promise.resolve(false);return checkUpdate(true)}}catch(e){}try{r122CheckForAppUpdate=function(silent){if(silent){try{R122_AUTO_STATUS='التحديث يدوي فقط'}catch(e){}return Promise.resolve(false)}return checkUpdate(true)}}catch(e){}try{r122ApplyInterfaceUpdate=applyUpdate}catch(e){}try{r71ForceRefresh=applyUpdate}catch(e){}try{r71CheckAll=async function(){await checkUpdate(true)}}catch(e){}try{r122RefreshAppAndData=async function(){await checkUpdate(true);return false}}catch(e){}try{r122StartAutoUpdateWatchers=function(){try{R122_AUTO_WATCHERS_STARTED=true;R122_AUTO_STATUS='التحديث يدوي فقط'}catch(e){}return false}}catch(e){}try{r122RegisterServiceWorker=async function(){if(!('serviceWorker' in navigator)||location.protocol==='file:')return;try{return await navigator.serviceWorker.register('service-worker.js?v=15145',{scope:'./',updateViaCache:'none'})}catch(e){}}}catch(e){}
 document.addEventListener('DOMContentLoaded',function(){setRelease();setTimeout(setRelease,250);setTimeout(setRelease,1200)});window.addEventListener('load',function(){setRelease();setTimeout(setRelease,500)});window.r1551CanonicalRelease={release:RELEASE,check:checkUpdate,apply:applyUpdate};
 })();
 </script>
@@ -13398,7 +13353,7 @@ body.light-mode #r1502-dashboard.r1579-dashboard .r1579-scope-card,body.light-mo
 // R1579_FIRST_TAP_ROUTER — explicit startup intent queue; no MutationObserver.
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.144-PREMIUM-REDESIGN';
+var RELEASE='MOBILE-R1.5.145-SMART-HR';
 var state={bootReady:false,pending:null,routing:false,userIntent:null,lastRoute:'',readyReason:''};
 var MODULES={
   employees:[
@@ -13664,7 +13619,7 @@ body.light-mode #r1502-dashboard.r1580-compact .r1580-stat b{color:#17325a!impor
 // R1580_VECTOR_ICON_SYSTEM — preserves the existing Font Awesome vector icon set.
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.144-PREMIUM-REDESIGN';
+var RELEASE='MOBILE-R1.5.145-SMART-HR';
 function $(s,r){return (r||document).querySelector(s)}
 function all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function numFromScope(key){var e=$('#r1502-dashboard [data-main="'+key+'"] .r1579-scope-count');var n=Number(String(e&&e.textContent||'').replace(/[^0-9]/g,''));return isFinite(n)?n:0}
@@ -13778,7 +13733,7 @@ window.r1580CompactProfessionalUI={release:RELEASE,enhance:enhance,install:insta
 // R1581_UNIFORM_CARD_TITLE_CLARITY
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.144-PREMIUM-REDESIGN';
+var RELEASE='MOBILE-R1.5.145-SMART-HR';
 var lastDataMode='perm';
 var routeBusy=false;
 function qs(s,r){return (r||document).querySelector(s)}
@@ -14051,7 +14006,7 @@ body.light-mode.r1582-ui #r1502-dashboard.r1580-compact .r1579-module-card .r157
 // R1582_PROFESSIONAL_SINGLE_SCROLL
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.144-PREMIUM-REDESIGN';
+var RELEASE='MOBILE-R1.5.145-SMART-HR';
 var resizeTimer=0;
 
 function q(s,r){return (r||document).querySelector(s)}
@@ -14243,7 +14198,7 @@ body.r1583-dashboard-home #r1502-dashboard.r1580-compact{
 // R1583_CONTENT_MODE_SWITCH
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.144-PREMIUM-REDESIGN';
+var RELEASE='MOBILE-R1.5.145-SMART-HR';
 var contentKey='';
 var adminWrapped=false;
 
@@ -14414,7 +14369,7 @@ body.r1583-content-open.chrome-collapsed #scroll{display:block!important}
 // R1584_CAPTURED_CONTENT_MODE_FIX
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.144-PREMIUM-REDESIGN',pendingKey='',pendingTimer=0;
+var RELEASE='MOBILE-R1.5.145-SMART-HR',pendingKey='',pendingTimer=0;
 function q(s,r){return (r||document).querySelector(s)}
 function forceChromeExpanded(){
  try{
@@ -14483,7 +14438,7 @@ body.r1583-content-open #r1507-chrome-toggle .r1507-dot{background:#37f0a5!impor
 // R1585_HOME_STABILITY
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.144-PREMIUM-REDESIGN';
+var RELEASE='MOBILE-R1.5.145-SMART-HR';
 function returnHome(){
  if(!document.body)return false;
  try{if(window.r1507ChromeSafeFloatingToggle&&typeof window.r1507ChromeSafeFloatingToggle.set==='function')window.r1507ChromeSafeFloatingToggle.set(false)}catch(e){}
@@ -14521,7 +14476,7 @@ body.r1583-content-open:not(.r1583-dashboard-home) #r1507-chrome-toggle{
 // R1586_HOME_NO_HIDE_SHOW
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.144-PREMIUM-REDESIGN';
+var RELEASE='MOBILE-R1.5.145-SMART-HR';
 function normalizeDashboardHome(){
   if(!document.body)return false;
   if(document.body.classList.contains('r1583-dashboard-home')&&!document.body.classList.contains('r1583-content-open')){
@@ -17261,3 +17216,46 @@ html.hr122-night-only body :is(#main-header,#r1502-dashboard,#system-page) i.fa-
 html.hr122-night-only body :is(#main-header,#r1502-dashboard,#system-page) i.fa-user-shield::before{content:""!important;display:inline-block!important;width:1.12em!important;height:1.12em!important;background:transparent var(--hr125-shield-checkmark-24) center/contain no-repeat!important;filter:none!important;vertical-align:middle!important;}
 }}
 </style>
+
+<style id="hr145-smart-hr-style">
+/* HR_R15145_SMART_HR_UI */
+html.hr122-night-only body #system-page .hr145-system,.hr145-sheet{direction:rtl;color:#e4edf8;font:16px var(--hr-body-font, sans-serif);display:grid;gap:9px;padding:10px;box-sizing:border-box;background:#101d2b;}
+.hr145-health{text-align:center;padding:12px;border-radius:10px;background:#153532;color:#82d8b6;font:18px var(--hr-title-font,sans-serif)}.hr145-grid,.hr145-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hr145-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.hr145-tile{background:#182b3d;border:1px solid #293e53;padding:11px 5px;border-radius:10px;text-align:center;display:grid;gap:5px;min-width:0}.hr145-tile i{color:#87b8e2;font-size:20px}.hr145-tile b{font:16px var(--hr-title-font,sans-serif);color:#e2c58b;overflow-wrap:anywhere}.hr145-kpis b{font:24px var(--hr-number-font,sans-serif)}.hr145-tile span,.hr145-message{color:#aabed2;font-size:13px}.hr145-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 2px;font-size:14px}.hr145-row b{font-weight:normal;overflow-wrap:anywhere;min-width:0;text-align:left;color:#bcd2e9}.hr145-actions{display:grid;gap:7px}.hr145-btn,.hr145-select,.hr145-home-button,.hr145-link{font:15px var(--hr-body-font,sans-serif)!important;min-height:38px;border:1px solid #344e65!important;border-radius:9px!important;background:#1a3046!important;color:#e6edf6!important;box-shadow:none!important;filter:none!important;padding:8px!important;box-sizing:border-box;cursor:pointer}.hr145-btn i,.hr145-home-button i{margin-left:7px;color:#8ac8e6}.hr145-btn:disabled{opacity:.5}.hr145-primary{background:#285782!important}.hr145-detail{padding:9px;border:1px solid #293e53;border-radius:9px;background:#142435}.hr145-detail summary{cursor:pointer;color:#e2c58b;font:15px var(--hr-title-font,sans-serif)}.hr145-home-button{width:100%;margin:4px 0 8px;min-height:43px}.hr145-overlay{position:fixed;inset:0;background:#07111de8;display:flex;justify-content:center;align-items:flex-end;z-index:10040;padding:8px;box-sizing:border-box}.hr145-sheet{width:min(100%,620px);max-height:92dvh;overflow:auto;border-radius:13px;border:1px solid #344b61;overscroll-behavior:contain}.hr145-stats-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.hr145-stats-head h2{font:19px var(--hr-title-font,sans-serif);color:#e2c58b;margin:0}.hr145-stat-list{display:grid;gap:7px}.hr145-stat-card{border:1px solid #293e53;background:#152638;border-radius:9px;padding:8px}.hr145-stat-card .hr145-row b{text-align:right}.hr145-track{display:flex;height:9px;background:#243649;border-radius:4px;overflow:hidden}.hr145-perm{background:#65c6a5}.hr145-cont{background:#d8b36d}.hr145-link{min-height:30px!important;padding:4px 9px!important;font-size:13px!important}.hr145-select{width:100%;min-width:0;direction:rtl} #system-page #r1490-push-diagnostics{display:none!important}
+
+</style>
+<script id="hr145-smart-hr-script">
+/* HR_R15145_SMART_HR: read-only aggregation, no storage or new data source. */
+(function(root){'use strict';
+const fields={division:'الشعب والأقسام',education:'التحصيل الدراسي',grade:'الدرجة الوظيفية',jobTitle:'العنوان الوظيفي',service:'سنوات الخدمة',gender:'الجنس'};
+function label(value){const s=String(value??'').trim();return !s||['—','-','–','36','غير متوفر','غير محدد'].includes(s)?'غير محدد':s;}
+function service(e,now){const m=String(e.hireDate||'').match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);if(!m)return 'غير محدد';const y=+m[1],mo=+m[2],d=+m[3],date=new Date(Date.UTC(y,mo-1,d));if(y<1900||date.getUTCFullYear()!==y||date.getUTCMonth()!==mo-1||date.getUTCDate()!==d||date>now)return 'غير محدد';let years=now.getUTCFullYear()-y;if(now.getUTCMonth()<mo-1||(now.getUTCMonth()===mo-1&&now.getUTCDate()<d))years--;return years<5?'أقل من 5':years<10?'5 – 9':years<15?'10 – 14':years<20?'15 – 19':'20 فأكثر';}
+function aggregate(base,scope,field,now=new Date()){const map=new Map(),counts={perm:0,cont:0,total:0};if(!Object.hasOwn(fields,field))throw Error('invalid field');for(const kind of ['perm','cont']){if(scope!=='all'&&scope!==kind)continue;for(const e of base[kind]||[]){const k=field==='service'?service(e,now):label(e[field]);let r=map.get(k);if(!r){r={name:k,perm:0,cont:0,total:0};map.set(k,r);}r[kind]++;r.total++;counts[kind]++;counts.total++;}}return {counts,rows:[...map.values()]};}
+function sortRows(rows,sort,q=''){return rows.filter(r=>r.name.includes(q.trim())).slice().sort((a,b)=>sort==='name'?a.name.localeCompare(b.name,'ar'):(b[sort]||0)-(a[sort]||0)||a.name.localeCompare(b.name,'ar'));}
+root.HR145Stats={aggregate,sortRows,fields};
+if(typeof document==='undefined')return;
+const $=id=>document.getElementById(id),el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
+function allowed(){try{return !!($('hr105-auth')?.hidden&&root.hr105VerifiedAccount()&&root.hr106PrivacyGuard.isAllowed()&&root.hr106DataLoginReady());}catch(_){return false;}}
+function icon(n){return el('i','fas '+n);}
+function button(text,fn,cls='hr145-btn',ico){const b=el('button',cls);b.type='button';if(ico)b.append(icon(ico));b.append(document.createTextNode(text));b.addEventListener('click',fn);return b;}
+function row(l,v){const n=el('div','hr145-row');n.append(el('span','',l),el('b','',v||'—'));return n;}
+function details(title,items){const d=el('details','hr145-detail');d.append(el('summary','',title),...items);return d;}
+let systemBusy=false,lastCheck='',lastSync='',systemMessage='';
+function system(){const p=$('system-page');if(!p)return;p.replaceChildren();if(!allowed())return;const online=navigator.onLine!==false,release=String(APP_RELEASE||'').match(/R\d+\.\d+\.\d+/)?.[0]||'—';const wrap=el('section','hr145-system');const state=el('div','hr145-health',!online?'غير متصل — لا توجد نسخة محلية':R71_UPDATE_STATE==='new'?'يتوفر تحديث جديد':R71_UPDATE_STATE==='error'?'تعذر فحص التحديث':'النظام متصل');wrap.append(state);const grid=el('div','hr145-grid');for(const [l,v,ico] of [['الشبكة',online?'متصل':'غير متصل','fa-wifi'],['إصدار النظام',release,'fa-mobile-screen'],['الإشعارات','من أدوات التطبيق','fa-bell'],['النسخة المحلية','غير جاهزة','fa-database']]){const tile=el('div','hr145-tile');tile.append(icon(ico),el('b','',v),el('span','',l));grid.append(tile);}wrap.append(grid,row('إصدار البيانات',String(DATA_VERSION||'—')));if(systemMessage)wrap.append(el('div','hr145-message',systemMessage));const act=el('div','hr145-actions');function action(text,ico,fn){const b=button(text,async()=>{if(systemBusy||!allowed()||!navigator.onLine)return;systemBusy=true;systemMessage='جاري التنفيذ…';system();try{await fn();}catch(_){systemMessage='تعذر إكمال العملية';}finally{systemBusy=false;system();}},'hr145-btn',ico);b.disabled=systemBusy||!online;act.append(b);}
+action('تحديث البيانات','fa-database',async()=>{await loadCentralData(true);if(!allowed())return;try{updateAdminCounts();if(mode!=='admin')doFilter();}catch(_){}lastSync=new Date().toLocaleString('ar-IQ');systemMessage='اكتمل طلب تحديث البيانات؛ تحقق من الإصدار أعلاه';});
+action('فحص التحديث','fa-magnifying-glass',async()=>{await root.r1551CanonicalRelease.check(true);lastCheck=new Date().toLocaleString('ar-IQ');systemMessage=R71_UPDATE_STATE==='new'?'يتوفر تحديث جديد':R71_UPDATE_STATE==='current'?'الواجهة محدثة':'تعذر التحقق من الإصدار المنشور';});
+const upd=button('حدّث النظام الآن',()=>{if(allowed()&&!systemBusy&&navigator.onLine)root.r1551CanonicalRelease.apply();},'hr145-btn hr145-primary','fa-cloud-arrow-down');upd.disabled=systemBusy||!online;act.append(upd);wrap.append(act);
+wrap.append(details('تفاصيل الإصدارات والمزامنة',[row('الإصدار المنشور',R71_REMOTE_RELEASE||'لم يفحص'),row('آخر فحص في الجلسة',lastCheck||'لم يفحص'),row('آخر طلب تحديث بيانات',lastSync||'لم يسجل'),row('Windows Master',String(DATA_PUBLICATION.sourceAppVersion||DATA_META.sourceAppVersion||'—')),row('عقد الربط',String(DATA_PUBLICATION.contractVersion||DATA_META.contractVersion||'—'))]),details('التشخيص المتقدم',[row('إشعارات Android','راجع أدوات التطبيق ← الإشعارات'),row('فحص Median','متقاعد؛ ليس جسر التطبيق الحالي'),row('Service Worker',navigator.serviceWorker?.controller?'مفعّل':'غير متحقق'),row('العمل دون إنترنت','بيانات الموظفين غير محفوظة محلياً'),row('سياسة البيانات',bridgeProfileLabel()),row('الحقول الحساسة',bridgeSensitiveIncluded()?'مشمولة وفق الصلاحية':'محجوبة')]));p.append(wrap);try{updateSystemTabDot();}catch(_){} }
+let overlay=null,guardTimer=0,statsState={scope:'all',field:'division',sort:'total',query:''};
+function close(){if(overlay){overlay.remove();overlay=null;}clearInterval(guardTimer);guardTimer=0;}
+function select(options,value,fn){const s=el('select','hr145-select');for(const [k,v] of options){const o=el('option','',v);o.value=k;s.append(o);}s.value=value;s.onchange=()=>fn(s.value);return s;}
+function jump(r){if(!allowed()||statsState.field!=='division'||r.name==='غير محدد')return;const scope=statsState.scope;close();try{if(mode==='admin')switchMain('perm');if(!root.r1579FirstTapRouter.requestModule('list'))throw Error();hr142ResetFilters();$('filter-employment-kind').value=scope;buildAdvancedFilters();const d=$('filter-division');if(!Array.from(d.options).some(o=>o.value===r.name))throw Error();d.value=r.name;buildLetters();doFilter();}catch(_){showToast('تعذر فتح قائمة الشعبة؛ استخدم فلتر الشعبة','warn');}}
+function model(rows,field){const counts=rows.reduce((a,r)=>({perm:a.perm+r.perm,cont:a.cont+r.cont,total:a.total+r.total}),{perm:0,cont:0,total:0});return {columns:[{k:field==='division'?'division':'category',l:fields[field]},{k:'countPerm',l:'دائمي'},{k:'countCont',l:'عقد'},{k:'countTotal',l:'الإجمالي'}],rows:rows.map(r=>[r.name,String(r.perm),String(r.cont),String(r.total)]),counts,aggregate:true,title:'إحصائية '+fields[field],scope:'عدد الموظفين: '+counts.total+' | '+({all:'الدائميون والعقود',perm:'الدائميون',cont:'العقود'}[statsState.scope]),version:String(DATA_VERSION||'—'),created:new Date().toLocaleString('en-GB',{timeZone:'Asia/Baghdad'}),groups:[]};}
+function renderStats(){if(!overlay||!allowed()){close();return;}const sh=overlay.firstElementChild;sh.replaceChildren();const head=el('div','hr145-stats-head');head.append(el('h2','','إحصائيات الموظفين'),button('إغلاق',close));sh.append(head);const controls=el('div','hr145-grid');controls.append(select([['all','الدائميون والعقود'],['perm','دائمي'],['cont','عقد']],statsState.scope,v=>{statsState.scope=v;renderStats();}),select(Object.entries(fields).filter(([k])=>k==='service'?bridgeFieldPublished('hireDate'):bridgeFieldPublished(k)),statsState.field,v=>{statsState.field=v;statsState.query='';renderStats();}));sh.append(controls);if(statsState.field!=='service'&&!bridgeFieldPublished(statsState.field)||statsState.field==='service'&&!bridgeFieldPublished('hireDate')){sh.append(el('p','','هذه الإحصائية غير متاحة وفق الصلاحيات'));return;}
+const ag=aggregate(BASE,statsState.scope,statsState.field);const kpi=el('div','hr145-kpis');for(const [l,k] of [['الإجمالي','total'],['دائمي','perm'],['عقد','cont']]){const x=el('div','hr145-tile');x.append(el('b','',String(ag.counts[k])),el('span','',l));kpi.append(x);}sh.append(kpi);const filter=el('div','hr145-grid');const q=el('input','hr145-select');q.type='search';q.placeholder='بحث في التصنيفات';q.value=statsState.query;filter.append(q,select([['total','حسب الإجمالي'],['perm','حسب الدائميين'],['cont','حسب العقود'],['name','حسب الاسم']],statsState.sort,v=>{statsState.sort=v;renderStats();}));sh.append(filter);const list=el('div','hr145-stat-list'),foot=el('div','hr145-message'),exports=el('div','hr145-grid');sh.append(foot,exports,list);function populate(){const rows=sortRows(ag.rows,statsState.sort,statsState.query);list.replaceChildren();exports.replaceChildren();foot.textContent=rows.length+' تصنيف | إصدار البيانات '+String(DATA_VERSION||'—');for(const ext of ['pdf','xlsx']){const b=button(ext==='pdf'?'PDF':'Excel',()=>{if(!allowed()||!rows.length)return;root.HRReports140?.exportAggregate(ext,model(rows,statsState.field));});b.disabled=!rows.length;exports.append(b);}const max=Math.max(1,...rows.map(r=>r.total));for(const r of rows){const card=el('div','hr145-stat-card');const title=el('div','hr145-row');title.append(el('b','',r.name),el('strong','',String(r.total)));card.append(title);const track=el('div','hr145-track');const a=el('span','hr145-perm'),b=el('span','hr145-cont');a.style.width=100*r.perm/max+'%';b.style.width=100*r.cont/max+'%';track.append(a,b);card.append(track,row('دائمي / عقد',r.perm+' / '+r.cont));if(statsState.field==='division'&&r.name!=='غير محدد')card.append(button('عرض الموظفين',()=>jump(r),'hr145-link'));list.append(card);}if(!rows.length)list.append(el('p','','لا توجد نتائج'));}q.oninput=()=>{statsState.query=q.value;populate();};populate();}
+function open(){if(!allowed())return;close();statsState={scope:'all',field:'division',sort:'total',query:''};overlay=el('div','hr145-overlay');overlay.setAttribute('role','dialog');overlay.setAttribute('aria-label','إحصائيات الموظفين');overlay.append(el('div','hr145-sheet'));overlay.onclick=e=>{if(e.target===overlay)close();};document.body.append(overlay);guardTimer=setInterval(()=>{if(!allowed())close();},300);renderStats();}
+root.r1437OpenAdminDashboard=open;root.hr145CloseStats=()=>{if(!overlay)return false;close();return true;};root.addEventListener('pagehide',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay)close();});
+function install(){try{buildSystemCenter=system;root.buildSystemCenter=system;}catch(_){}const host=$('r1502-dashboard');if(host&&!$('hr145-open-stats')){const b=button('إحصائيات الموظفين ومقارنة الشعب',open,'hr145-home-button','fa-chart-pie');b.id='hr145-open-stats';const scope=host.querySelector('.r1579-scope-wrap');if(scope)scope.after(b);}}
+install();document.addEventListener('DOMContentLoaded',install);root.addEventListener('load',install);let scheduled=false;new MutationObserver(()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;install();});}).observe(document.body,{childList:true,subtree:true});root.addEventListener('online',()=>{if(subView==='system')system();});root.addEventListener('offline',()=>{if(subView==='system')system();});
+})(globalThis);
+
+</script>
