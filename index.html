@@ -100,7 +100,7 @@ window.hr111BootPerf={mark:mark,report:report};
   return originalSet.apply(this,arguments);
  };
  window.hr106PrivacyGuard={
-  release:'MOBILE-R1.5.146-ADVANCED-STATS',
+  release:'MOBILE-R1.5.147-FOCUSED-STATS',
   isAllowed:function(){return permitted;},
   allowVerifiedSession:function(){permitted=true;},
   lock:function(){
@@ -197,7 +197,7 @@ window.hr111BootPerf={mark:mark,report:report};
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="app-release" content="MOBILE-R1.5.146-ADVANCED-STATS">
+<meta name="app-release" content="MOBILE-R1.5.147-FOCUSED-STATS">
 
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12270,7 +12270,7 @@ body.subview-career.r1583-content-open #r1507-chrome-toggle .r1507-dot{width:8px
 // R1563_CAREER_MATCH_INTEGRITY | CANONICAL_EXACT_ONLY title matching + explicit source diagnostics; no fuzzy inference.
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.146-ADVANCED-STATS';
+var RELEASE='MOBILE-R1.5.147-FOCUSED-STATS';
 var PAGE_ID='view-career';
 var MAP_URL='assets/job-title-progression.json';
 var JOB_URL='assets/job-titles.json';
@@ -12657,7 +12657,7 @@ body.subview-notes #r1502-dashboard{display:none!important}
 (function(){
 'use strict';
 
-var RELEASE='MOBILE-R1.5.146-ADVANCED-STATS';
+var RELEASE='MOBILE-R1.5.147-FOCUSED-STATS';
 var PAGE_ID='view-notes';
 var DB_NAME='hr_mobile_personal_notes';
 var DB_VERSION=1;
@@ -13220,7 +13220,7 @@ window.r1571MyNotes={
 <script id="r1551-canonical-release">
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.146-ADVANCED-STATS';
+var RELEASE='MOBILE-R1.5.147-FOCUSED-STATS';
 function setRelease(){try{APP_RELEASE=RELEASE}catch(e){window.APP_RELEASE=RELEASE}try{window.APP_RELEASE=RELEASE}catch(e){}try{var m=document.querySelector('meta[name="app-release"]');if(m)m.setAttribute('content',RELEASE)}catch(e){}try{R122_AUTO_STATUS='التحديث يدوي فقط';R122_AUTO_CHECK_MS=0}catch(e){}}
 function canonicalFromHtml(txt){txt=String(txt||'');var m=txt.match(/<meta\s+name=["']app-release["']\s+content=["']([^"']+)["'][^>]*>/i);if(!m)m=txt.match(/<meta\s+content=["']([^"']+)["']\s+name=["']app-release["'][^>]*>/i);return m&&m[1]?m[1]:''}
 async function fetchPublishedRelease(){if(navigator.onLine===false)return '';var u=new URL('index.html',location.href);u.searchParams.set('_release_check',Date.now().toString());u.searchParams.set('v','15145');var res=await fetch(u.toString(),{cache:'no-store',headers:{'Cache-Control':'no-cache, no-store, max-age=0','Pragma':'no-cache'}});if(!res.ok)throw new Error('HTTP '+res.status);return canonicalFromHtml(await res.text())}
@@ -13360,7 +13360,7 @@ body.light-mode #r1502-dashboard.r1579-dashboard .r1579-scope-card,body.light-mo
 // R1579_FIRST_TAP_ROUTER — explicit startup intent queue; no MutationObserver.
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.146-ADVANCED-STATS';
+var RELEASE='MOBILE-R1.5.147-FOCUSED-STATS';
 var state={bootReady:false,pending:null,routing:false,userIntent:null,lastRoute:'',readyReason:''};
 var MODULES={
   employees:[
@@ -13626,7 +13626,7 @@ body.light-mode #r1502-dashboard.r1580-compact .r1580-stat b{color:#17325a!impor
 // R1580_VECTOR_ICON_SYSTEM — preserves the existing Font Awesome vector icon set.
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.146-ADVANCED-STATS';
+var RELEASE='MOBILE-R1.5.147-FOCUSED-STATS';
 function $(s,r){return (r||document).querySelector(s)}
 function all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function numFromScope(key){var e=$('#r1502-dashboard [data-main="'+key+'"] .r1579-scope-count');var n=Number(String(e&&e.textContent||'').replace(/[^0-9]/g,''));return isFinite(n)?n:0}
@@ -13740,7 +13740,7 @@ window.r1580CompactProfessionalUI={release:RELEASE,enhance:enhance,install:insta
 // R1581_UNIFORM_CARD_TITLE_CLARITY
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.146-ADVANCED-STATS';
+var RELEASE='MOBILE-R1.5.147-FOCUSED-STATS';
 var lastDataMode='perm';
 var routeBusy=false;
 function qs(s,r){return (r||document).querySelector(s)}
@@ -14013,7 +14013,7 @@ body.light-mode.r1582-ui #r1502-dashboard.r1580-compact .r1579-module-card .r157
 // R1582_PROFESSIONAL_SINGLE_SCROLL
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.146-ADVANCED-STATS';
+var RELEASE='MOBILE-R1.5.147-FOCUSED-STATS';
 var resizeTimer=0;
 
 function q(s,r){return (r||document).querySelector(s)}
@@ -14205,7 +14205,7 @@ body.r1583-dashboard-home #r1502-dashboard.r1580-compact{
 // R1583_CONTENT_MODE_SWITCH
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.146-ADVANCED-STATS';
+var RELEASE='MOBILE-R1.5.147-FOCUSED-STATS';
 var contentKey='';
 var adminWrapped=false;
 
@@ -14376,7 +14376,7 @@ body.r1583-content-open.chrome-collapsed #scroll{display:block!important}
 // R1584_CAPTURED_CONTENT_MODE_FIX
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.146-ADVANCED-STATS',pendingKey='',pendingTimer=0;
+var RELEASE='MOBILE-R1.5.147-FOCUSED-STATS',pendingKey='',pendingTimer=0;
 function q(s,r){return (r||document).querySelector(s)}
 function forceChromeExpanded(){
  try{
@@ -14445,7 +14445,7 @@ body.r1583-content-open #r1507-chrome-toggle .r1507-dot{background:#37f0a5!impor
 // R1585_HOME_STABILITY
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.146-ADVANCED-STATS';
+var RELEASE='MOBILE-R1.5.147-FOCUSED-STATS';
 function returnHome(){
  if(!document.body)return false;
  try{if(window.r1507ChromeSafeFloatingToggle&&typeof window.r1507ChromeSafeFloatingToggle.set==='function')window.r1507ChromeSafeFloatingToggle.set(false)}catch(e){}
@@ -14483,7 +14483,7 @@ body.r1583-content-open:not(.r1583-dashboard-home) #r1507-chrome-toggle{
 // R1586_HOME_NO_HIDE_SHOW
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.146-ADVANCED-STATS';
+var RELEASE='MOBILE-R1.5.147-FOCUSED-STATS';
 function normalizeDashboardHome(){
   if(!document.body)return false;
   if(document.body.classList.contains('r1583-dashboard-home')&&!document.body.classList.contains('r1583-content-open')){
@@ -17231,12 +17231,15 @@ html.hr122-night-only body #system-page .hr145-system,.hr145-sheet{direction:rtl
 
 </style>
 <style id="hr146-statistics-style">
-/* HR_R15146_ADVANCED_SMART_STATISTICS */
-html.hr122-night-only body .hr145-overlay{padding:0!important;align-items:stretch!important;background:#081421!important;}
-html.hr122-night-only body .hr146-sheet{display:block!important;max-height:100dvh!important;width:min(100%,680px)!important;padding:12px 12px 20px!important;border:0!important;border-radius:0!important;background:#0d1927!important;color:#edf3f9!important;font:400 16px/1.45 HR133Zain, sans-serif!important;overflow:auto!important;}
-.hr146-sheet *{box-sizing:border-box;min-width:0}.hr146-sheet .hr146-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}.hr146-sheet h2{margin:0!important;color:#e0c58d!important;font:400 21px/1.35 HR133Sultan,HR133Zain,sans-serif!important}.hr146-sheet .hr146-close{border:0!important;border-radius:8px!important;padding:7px 13px!important;background:#1b2c3e!important;color:#d7e4f3!important;min-height:38px;font:400 15px HR133Zain,sans-serif!important;box-shadow:none!important}
-.hr146-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:9px}.hr146-control{display:grid;gap:4px;color:#acbed0;font-size:14px}.hr146-sheet .hr145-select{font:400 15px/1.3 HR133Zain,sans-serif!important;background:#142537!important;border:1px solid #2c4055!important;color:#edf3f9!important;border-radius:9px!important;min-height:43px!important;max-width:100%!important;box-shadow:none!important;outline-offset:2px}.hr146-search{margin:0 0 12px!important;width:100%!important}.hr146-summary{background:#142537;border:1px solid #2b4155;border-radius:12px;padding:12px;margin-bottom:10px}.hr146-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}.hr146-kpi{display:grid;text-align:center;gap:2px}.hr146-kpi span{font-size:14px;color:#b6c8d9}.hr146-number{font:400 18px/1.2 HR133Digits,HR133Zain,sans-serif!important;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}.hr146-kpi .hr146-number{font-size:27px!important}.hr146-total{color:#e0c58d}.hr146-perm{color:#78d6b6}.hr146-cont{color:#e4be78}.hr146-track{height:8px;background:#283b4e;border-radius:10px;display:flex;overflow:hidden;direction:rtl;gap:0}.hr146-track span{height:100%;flex:none}.hr146-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;color:#a9bdd0;font-size:12px;margin-top:8px}.hr146-exports{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}.hr146-sheet .hr146-export{font:400 16px HR133Zain,sans-serif!important;background:#182b3d!important;border:1px solid #2c4055!important;box-shadow:none!important;min-height:42px!important}.hr146-sheet .hr146-export.pdf i{color:#f28e95!important}.hr146-sheet .hr146-export.xlsx i{color:#6dd6af!important}.hr146-list{display:grid;gap:8px}.hr146-unit{background:#152638;border:1px solid #2a4054;border-radius:11px;overflow:hidden}.hr146-unit-title{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;cursor:pointer;color:#e1c88e;list-style:none}.hr146-unit-title::-webkit-details-marker{display:none}.hr146-unit-title:before{content:'›';font:22px Arial;color:#91a8bf;flex:none}.hr146-unit-detail[open] .hr146-unit-title:before{transform:rotate(90deg)}.hr146-unit-intro{display:grid;gap:8px;flex:1}.hr146-unit-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.hr146-unit-title strong{flex:1;font:400 16px/1.4 HR133Sultan,HR133Zain,sans-serif!important;overflow-wrap:anywhere}.hr146-unit-body{padding:0 12px 12px;display:grid;gap:9px}.hr146-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.hr146-mini>span{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:space-between;font-size:13px}.hr146-mini .hr146-number{font-size:15px!important}.hr146-category{padding:9px 0;border-top:1px solid #2a4054;display:grid;gap:7px}.hr146-category strong{font:400 16px HR133Zain,sans-serif!important;color:#e5eef6;overflow-wrap:anywhere}.hr146-sheet .hr146-jump{width:100%;background:#1a3046!important;border:0!important;min-height:38px!important;color:#dbe9f7!important;font:400 15px HR133Zain,sans-serif!important}.hr146-note,.hr146-empty{margin:4px 0;color:#b5c8db;font-size:14px}.hr146-empty{text-align:center;padding:16px}
-@media(max-width:340px){.hr146-controls{grid-template-columns:1fr}.hr146-kpi .hr146-number{font-size:22px!important}}
+/* HR_R15146_ADVANCED_SMART_STATISTICS; HR_R15147_FOCUSED_STATS */
+html.hr122-night-only body .hr145-overlay{padding:0!important;align-items:stretch!important;background:#0d1927!important;}
+html.hr122-night-only body .hr146-sheet{display:block!important;direction:rtl!important;max-height:100dvh!important;width:min(100%,680px)!important;padding:12px 12px 24px!important;border:0!important;border-radius:0!important;background:#0d1927!important;color:#edf3f9!important;font:400 16px/1.45 HR133Zain,sans-serif!important;overflow:auto!important;}
+.hr146-sheet *{box-sizing:border-box;min-width:0}.hr146-sheet .hr146-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}.hr146-sheet h2{margin:0!important;color:#dec38b!important;font:400 20px/1.4 HR133Sultan,HR133Zain,sans-serif!important}.hr146-sheet .hr146-close{border:0!important;border-radius:8px!important;padding:7px 13px!important;background:#1b2c3e!important;color:#d7e4f3!important;min-height:38px;font:400 15px HR133Zain,sans-serif!important;box-shadow:none!important}
+.hr146-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}.hr146-control{display:grid;gap:3px;color:#b1bfcc;font:400 14px HR133Zain,sans-serif!important}.hr146-sheet .hr145-select{font:400 15px/1.3 HR133Zain,sans-serif!important;background:#142537!important;border:1px solid #2c4055!important;color:#edf3f9!important;border-radius:8px!important;min-height:42px!important;max-width:100%!important;box-shadow:none!important;outline-offset:2px}.hr146-search{margin:0 0 10px!important;width:100%!important}
+.hr146-summary{background:#142537;border:1px solid #293b4e;border-radius:10px;padding:10px;margin-bottom:12px}.hr146-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.hr146-kpi{display:grid;text-align:center;gap:3px;color:#e8eef4}.hr146-kpi+.hr146-kpi{border-inline-start:1px solid #2b3b4b}.hr146-kpi span{font:400 13px HR133Zain,sans-serif!important;color:#aebdcc!important}.hr146-sheet .hr146-number{font:400 17px/1.3 HR133Digits,HR133Zain,sans-serif!important;direction:ltr!important;unicode-bidi:isolate!important;font-variant-numeric:tabular-nums;text-align:center;color:#e8eef4!important;white-space:nowrap;display:block}.hr146-sheet .hr146-kpi .hr146-number{font-size:25px!important}.hr146-sheet .hr146-kpi:first-child .hr146-number{color:#dec38b!important}.hr146-meta{color:#9cabb9;font:400 12px HR133Zain,sans-serif!important;margin-top:8px;text-align:center}
+.hr146-list{display:grid;gap:10px}.hr146-unit{background:#142537;border:1px solid #293b4e;border-radius:10px;overflow:hidden}.hr146-unit-title{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;cursor:pointer;list-style:none;direction:rtl}.hr146-unit-title::-webkit-details-marker{display:none}.hr146-unit-title::after{content:'⌄';font:18px Arial;color:#a5b6c8;flex:none}.hr146-unit-detail[open] .hr146-unit-title::after{transform:rotate(180deg)}.hr146-unit-title.hr147-static-title::after{display:none}.hr146-unit-intro{display:grid;gap:6px;flex:1}.hr146-unit-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.hr146-unit-title strong{flex:1;text-align:right;font:400 17px/1.4 HR133Sultan,HR133Zain,sans-serif!important;color:#dec38b!important;overflow-wrap:anywhere}.hr146-sheet .hr146-unit-heading .hr146-number{color:#dec38b!important;font-size:22px!important}.hr147-unit-counts{display:flex;align-items:center;gap:16px;color:#b7c5d2;font:400 13px HR133Zain,sans-serif!important}.hr147-unit-counts span{display:inline-flex;align-items:center;gap:5px}.hr146-sheet .hr147-unit-counts .hr146-number{font-size:15px!important}.hr146-unit-body{padding:0 12px 8px}.hr147-table{display:grid;direction:rtl;gap:0;width:100%;border-top:1px solid #2a4054}.hr147-row{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(42px,16%));gap:4px;align-items:center;padding:8px 0;border-bottom:1px solid #26394a;direction:rtl}.hr147-row:last-child{border-bottom:0}.hr147-row>span:first-child{text-align:right;overflow-wrap:anywhere;color:#e5edf4;font:400 15px/1.45 HR133Zain,sans-serif!important}.hr147-row.hr147-column-head>span{font:400 12px/1.3 HR133Zain,sans-serif!important;color:#aebdcc;text-align:center}.hr147-row.hr147-column-head>span:first-child{text-align:right;color:#aebdcc;font-size:12px!important}.hr146-sheet .hr147-row .hr146-number{font-size:15px!important}.hr146-sheet .hr147-row .hr146-number:last-child{color:#dec38b!important}
+.hr147-actions{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:6px;padding:8px 10px 10px;border-top:1px solid #293b4e}.hr146-sheet .hr147-action{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-height:42px!important;background:#192c40!important;color:#e3ebf3!important;border:1px solid #304458!important;border-radius:7px!important;box-shadow:none!important;filter:none!important;font:400 14px/1.2 HR133Zain,sans-serif!important;padding:5px 3px!important;white-space:nowrap!important}.hr146-sheet .hr147-action i{margin:0!important;display:inline-block!important;width:18px!important;height:18px!important;background:transparent!important;box-shadow:none!important}.hr146-sheet .hr147-action i::before{content:''!important;display:block!important;width:18px!important;height:18px!important;background:transparent var(--hr125-document-24) center/contain no-repeat!important;filter:none!important}.hr146-sheet .hr147-action.view i::before{background-image:var(--hr125-people-list-24)!important}.hr146-sheet .hr147-action.pdf i::before{background-image:var(--hr125-document-text-24)!important}.hr146-sheet .hr147-action.xlsx i::before{background-image:var(--hr125-document-24)!important}.hr146-sheet .hr147-action:disabled{opacity:.45!important;cursor:default}.hr146-note,.hr146-empty{margin:4px 0;color:#aebdcc;font:400 13px HR133Zain,sans-serif!important}.hr146-empty{text-align:center;padding:12px}
+@media(max-width:340px){.hr146-controls{grid-template-columns:1fr}.hr146-sheet .hr146-kpi .hr146-number{font-size:22px!important}.hr147-row{grid-template-columns:minmax(0,1fr) repeat(3,minmax(37px,16%));gap:2px}.hr146-sheet .hr147-action{font-size:13px!important}}
 </style>
 <script id="hr145-smart-hr-script">
 /* HR_R15145_SMART_HR: read-only aggregation, no storage or new data source. */
@@ -17259,8 +17262,16 @@ function grouped(base,scope,field,now=new Date()){
 }
 function totals(rows){return rows.reduce((a,r)=>({perm:a.perm+r.perm,cont:a.cont+r.cont,total:a.total+r.total}),{perm:0,cont:0,total:0});}
 function visibleGroups(groups,unit,q,sort){return sortRows(groups.filter(g=>!unit||g.name===unit),sort,q);}
-function groupedModel(groups,field,scope,version,created){const counts=totals(groups);const summary=field==='division';return {columns:[{k:'division',l:'الشعبة / القسم'},...(!summary?[{k:'category',l:fields[field]}]:[]),{k:'countPerm',l:'دائمي'},{k:'countCont',l:'عقد'},{k:'countTotal',l:'الإجمالي'}],rows:groups.flatMap(g=>summary?[[g.name,String(g.perm),String(g.cont),String(g.total)]]:sortRows(g.categories,'total').map(r=>[g.name,r.name,String(r.perm),String(r.cont),String(r.total)])),counts,aggregate:true,title:summary?'مقارنة الشعب والأقسام':'توزيع '+fields[field]+' حسب الشعب والأقسام',scope:({all:'الدائميون والعقود',perm:'الدائميون',cont:'العقود'}[scope])+' | الوحدات التنظيمية: '+groups.length+' | عدد الموظفين: '+counts.total,version,created,groups:[]};}
-root.HR145Stats={aggregate,sortRows,fields};root.HR146Stats={grouped,totals,visibleGroups,groupedModel};
+// HR_R15147_CATEGORY_ORDER: semantic rank, not frequency. Original labels remain unchanged.
+function rankText(v){return String(v??'').normalize('NFKC').replace(/[\u064b-\u065f\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim();}
+function categoryRank(name,field){const t=rankText(name);if(t==='غير محدد'||t==='غير متوفر'||!t)return 10000;
+ if(field==='education'){if(/دكتوراه|دكتوراة|دكتور/.test(t))return 0;if(/ماجستير|ماستر/.test(t))return 1;if(/دبلوم.*(عال|علي)|دبلوم.*فوق/.test(t))return 2;if(/بكالور|بكلور|ليسانس|بكلوري/.test(t))return 3;if(/دبلوم|معهد/.test(t))return 4;if(/اعدادي|ثانوي|سادس/.test(t))return 5;if(/متوسط/.test(t))return 6;if(/ابتدائي|ابتداي/.test(t))return 7;if(/لا يقرا|لا يكتب|^امي/.test(t))return 9;if(/يقرا|يكتب|محو الامي/.test(t))return 8;return 999;}
+ if(field==='service'){return ({'20 فاكثر':0,'15 – 19':1,'10 – 14':2,'5 – 9':3,'اقل من 5':4})[t]??999;}
+ if(field==='grade'){const d=t.replace(/[٠-٩]/g,x=>String(x.charCodeAt(0)-1632)).replace(/[۰-۹]/g,x=>String(x.charCodeAt(0)-1776));const m=d.match(/\d+/);if(m)return +m[0];const ord=['خاص','اول','ثاني','ثالث','رابع','خامس','سادس','سابع','ثامن','تاسع','عاشر'];const j=ord.findIndex(v=>d.includes(v));return j<0?999:j;}
+ return 0;}
+function orderCategories(rows,field){return rows.slice().sort((a,b)=>categoryRank(a.name,field)-categoryRank(b.name,field)||a.name.localeCompare(b.name,'ar',{numeric:true}));}
+function groupedModel(groups,field,scope,version,created){const counts=totals(groups);const summary=field==='division';return {columns:[{k:'division',l:'الشعبة / القسم'},...(!summary?[{k:'category',l:fields[field]}]:[]),{k:'countPerm',l:'دائمي'},{k:'countCont',l:'عقد'},{k:'countTotal',l:'الإجمالي'}],rows:groups.flatMap(g=>summary?[[g.name,String(g.perm),String(g.cont),String(g.total)]]:orderCategories(g.categories,field).map(r=>[g.name,r.name,String(r.perm),String(r.cont),String(r.total)])),counts,aggregate:true,title:groups.length===1?(summary?'إحصائية ':'توزيع '+fields[field]+' — ')+groups[0].name:summary?'مقارنة الشعب والأقسام':'توزيع '+fields[field]+' حسب الشعب والأقسام',scope:({all:'الدائميون والعقود',perm:'الدائميون',cont:'العقود'}[scope])+' | الوحدات التنظيمية: '+groups.length+' | عدد الموظفين: '+counts.total,version,created,groups:[]};}
+root.HR145Stats={aggregate,sortRows,fields};root.HR146Stats={grouped,totals,visibleGroups,groupedModel};root.HR147Stats={orderCategories,categoryRank};
 if(typeof document==='undefined')return;
 const $=id=>document.getElementById(id),el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
 function allowed(){try{return !!($('hr105-auth')?.hidden&&root.hr105VerifiedAccount()&&root.hr106PrivacyGuard.isAllowed()&&root.hr106DataLoginReady());}catch(_){return false;}}
@@ -17277,7 +17288,7 @@ wrap.append(details('تفاصيل الإصدارات والمزامنة',[row('�
 let overlay=null,guardTimer=0,statsState={scope:'all',field:'division',sort:'total',query:'',unit:''};
 function close(){if(overlay){overlay.remove();overlay=null;}clearInterval(guardTimer);guardTimer=0;}
 function select(options,value,fn){const s=el('select','hr145-select');for(const [k,v] of options){const o=el('option','',v);o.value=k;s.append(o);}s.value=value;s.onchange=()=>fn(s.value);return s;}
-function jump(r){if(!allowed()||r.name==='غير محدد')return;const scope=statsState.scope;close();try{if(mode==='admin')switchMain('perm');if(!root.r1579FirstTapRouter.requestModule('list'))throw Error();hr142ResetFilters();$('filter-employment-kind').value=scope;buildAdvancedFilters();const d=$('filter-division');if(!Array.from(d.options).some(o=>o.value===r.name))throw Error();d.value=r.name;buildLetters();doFilter();}catch(_){showToast('تعذر فتح قائمة الشعبة؛ استخدم فلتر الشعبة','warn');}}
+function jump(r){if(!allowed()||r.name==='غير محدد')return;const scope=statsState.scope;try{if(!root.r1579FirstTapRouter?.isReady()||typeof root.r1583DashboardHomeIsolation?.content!=='function')throw Error();root.r1584DashboardContentRouting?.cancelPending?.();if(mode==='admin')switchMain(scope==='cont'?'cont':'perm');if(!root.r1579FirstTapRouter.requestModule('list'))throw Error();if(!allowed()||subView!=='list')throw Error();hr142ResetFilters();$('filter-employment-kind').value=scope;buildAdvancedFilters();const d=$('filter-division');if(!Array.from(d.options).some(o=>o.value===r.name))throw Error();d.value=r.name;buildLetters();doFilter();root.r1583DashboardHomeIsolation.content('list');close();const sc=$('scroll');if(sc)sc.scrollTop=0;}catch(_){showToast('تعذر فتح قائمة الشعبة؛ أعد المحاولة','warn');}}
 /* HR_R15146_GROUPED_STATS: reuse current authenticated BASE only. */
 function renderStats(){
  if(!overlay||!allowed()){close();return;}const sh=overlay.firstElementChild;sh.classList.add('hr146-sheet');sh.replaceChildren();
@@ -17290,18 +17301,16 @@ function renderStats(){
  const units=grouped(BASE,'all','division');
  controls.append(control('الحالة الوظيفية',[['all','الدائميون والعقود'],['perm','دائمي'],['cont','عقد']],statsState.scope,v=>{statsState.scope=v;renderStats();}),control('نوع الإحصائية',available,statsState.field,v=>{statsState.field=v;renderStats();}),control('الشعبة / القسم',[['','جميع الشعب والأقسام'],...sortRows(units,'name').map(g=>[g.name,g.name])],statsState.unit,v=>{statsState.unit=v;statsState.query='';renderStats();}),control('الترتيب',[['total','حسب الإجمالي'],['perm','حسب الدائميين'],['cont','حسب العقود'],['name','حسب الاسم']],statsState.sort,v=>{statsState.sort=v;renderStats();}));sh.append(controls);
  const q=el('input','hr145-select hr146-search');q.type='search';q.placeholder='البحث عن شعبة أو قسم';q.setAttribute('aria-label','البحث عن شعبة أو قسم');q.value=statsState.query;sh.append(q);
- const summary=el('div','hr146-summary'),exports=el('div','hr146-exports'),list=el('div','hr146-list');sh.append(summary,exports,list);
+ const summary=el('div','hr146-summary'),list=el('div','hr146-list');sh.append(summary,list);
  const num=n=>el('b','hr146-number',String(n));
- function track(p,c,max){const t=el('div','hr146-track');t.setAttribute('aria-hidden','true');const a=el('span','hr145-perm'),b=el('span','hr145-cont');a.style.width=100*p/Math.max(1,max)+'%';b.style.width=100*c/Math.max(1,max)+'%';t.append(a,b);return t;}
- function mini(r){const m=el('div','hr146-mini');for(const [l,k] of [['دائمي','perm'],['عقد','cont'],['الإجمالي','total']]){const x=el('span','hr146-'+k);x.append(el('span','',l),num(r[k]));m.append(x);}return m;}
- function populate(){if(!allowed()){close();return;}const groups=visibleGroups(allGroups,statsState.unit,statsState.query,statsState.sort),counts=totals(groups);summary.replaceChildren();exports.replaceChildren();list.replaceChildren();
-  const kpis=el('div','hr146-kpis');for(const [l,k] of [['الإجمالي','total'],['دائمي','perm'],['عقد','cont']]){const card=el('div','hr146-kpi hr146-'+k);card.append(num(counts[k]),el('span','',l));kpis.append(card);}summary.append(kpis,track(counts.perm,counts.cont,counts.total));
-  const meta=el('div','hr146-meta');meta.append(el('span','',groups.length+' شعبة / قسم'),el('span','','إصدار البيانات: '+String(DATA_VERSION||'—')));summary.append(meta);
-  for(const ext of ['pdf','xlsx']){const b=button(ext==='pdf'?'PDF':'Excel',()=>{if(!allowed()||!groups.length)return;root.HRReports140?.exportAggregate(ext,groupedModel(groups,statsState.field,statsState.scope,String(DATA_VERSION||'—'),new Date().toLocaleString('en-GB',{timeZone:'Asia/Baghdad'})));},'hr145-btn hr146-export '+ext,ext==='pdf'?'fa-file-pdf':'fa-file-excel');b.disabled=!groups.length;exports.append(b);}
-  if(statsState.field==='service')list.append(el('p','hr146-note','سنوات الخدمة محسوبة من تاريخ التعيين، ولا تشمل تعديلات الخدمة غير المتاحة.'));
-  const max=Math.max(1,...groups.map(g=>g.total));for(const g of groups){const card=el('article','hr146-unit');const d=el('details','hr146-unit-detail');d.open=!!statsState.unit;const title=el('summary','hr146-unit-title');const line=el('div','hr146-unit-heading');line.append(el('strong','',g.name),num(g.total));const intro=el('div','hr146-unit-intro');intro.append(line,mini(g),track(g.perm,g.cont,max));title.append(intro);d.append(title);const body=el('div','hr146-unit-body');
-   if(statsState.field!=='division'){const cats=el('div','hr146-categories');for(const r of sortRows(g.categories,'total')){const line=el('div','hr146-category');line.append(el('strong','',r.name),mini(r),track(r.perm,r.cont,g.total));cats.append(line);}body.append(cats);}
-   if(g.name!=='غير محدد')body.append(button('عرض موظفي الشعبة',()=>jump(g),'hr145-link hr146-jump','fa-users'));d.append(body);card.append(d);list.append(card);
+ function exportUnit(ext,g){if(!allowed())return;const fresh=grouped(BASE,statsState.scope,statsState.field).find(u=>u.name===g.name);if(!fresh)return;root.HRReports140?.exportAggregate(ext,groupedModel([fresh],statsState.field,statsState.scope,String(DATA_VERSION||'—'),new Date().toLocaleString('en-GB',{timeZone:'Asia/Baghdad'})));}
+ function populate(){if(!allowed()){close();return;}const groups=visibleGroups(allGroups,statsState.unit,statsState.query,statsState.sort),counts=totals(groups);summary.replaceChildren();list.replaceChildren();summary.style.display=groups.length===1?'none':'';
+  const kpis=el('div','hr146-kpis');for(const [l,k] of [['الإجمالي','total'],['دائمي','perm'],['عقد','cont']]){const card=el('div','hr146-kpi');card.append(num(counts[k]),el('span','',l));kpis.append(card);}summary.append(kpis,el('div','hr146-meta',groups.length+' شعبة / قسم'));
+  if(statsState.field==='service')list.append(el('p','hr146-note','الخدمة محسوبة من تاريخ التعيين.'));
+  for(const g of groups){const card=el('article','hr146-unit');const d=el('details','hr146-unit-detail');d.open=!!statsState.unit;const title=el('summary','hr146-unit-title');const line=el('div','hr146-unit-heading');line.append(el('strong','',g.name),num(g.total));const intro=el('div','hr146-unit-intro');const counts=el('div','hr147-unit-counts');for(const [l,k] of [['دائمي','perm'],['عقد','cont']]){const x=el('span');x.append(el('span','',l),num(g[k]));counts.append(x);}intro.append(line,counts);title.append(intro);d.append(title);
+   if(statsState.field!=='division'){const body=el('div','hr146-unit-body'),table=el('div','hr147-table');table.setAttribute('role','table');const header=el('div','hr147-row hr147-column-head');header.setAttribute('role','row');for(const l of [fields[statsState.field],'دائمي','عقد','الإجمالي']){const cell=el('span','',l);cell.setAttribute('role','columnheader');header.append(cell);}table.append(header);for(const r of orderCategories(g.categories,statsState.field)){const line=el('div','hr147-row');line.setAttribute('role','row');line.append(el('span','',r.name),num(r.perm),num(r.cont),num(r.total));for(const cell of line.children)cell.setAttribute('role','cell');table.append(line);}body.append(table);d.append(body);}
+   else{d.open=true;title.addEventListener('click',e=>e.preventDefault());title.style.cursor='default';title.classList.add('hr147-static-title');}
+   card.append(d);const footer=el('div','hr147-actions');const view=button('عرض الأسماء',()=>jump(g),'hr145-btn hr147-action view','fa-users');view.disabled=g.name==='غير محدد';if(view.disabled)view.title='لا توجد شعبة محددة لهذا التجميع';footer.append(view,button('PDF',()=>exportUnit('pdf',g),'hr145-btn hr147-action pdf','fa-file-pdf'),button('Excel',()=>exportUnit('xlsx',g),'hr145-btn hr147-action xlsx','fa-file-excel'));card.append(footer);list.append(card);
   }if(!groups.length)list.append(el('p','hr146-empty','لا توجد نتائج'));
  }
  q.oninput=()=>{statsState.query=q.value;populate();};populate();
