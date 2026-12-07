@@ -3,7 +3,7 @@ import fs from 'node:fs';
 
 const fail=m=>{console.error('VERIFY_MOBILE_R1 FAIL:',m);process.exit(1)};
 const read=p=>fs.readFileSync(p,'utf8');
-const E='MOBILE-R1.5.145-SMART-HR';
+const E='MOBILE-R1.5.146-ADVANCED-STATS';
 const CAREER='MOBILE-R1.5.88-REFERENCE-BACKED-CAREER-PROGRESSION-CONSOLIDATION';
 const countOf=(h,n)=>h.split(n).length-1;
 const key=(d,t)=>d+'|||'+String(t||'').trim();
@@ -19,7 +19,7 @@ const m=JSON.parse(read('manifest.webmanifest'));
 const v=read('VERSION.txt').trim();
 
 if(v!==E||!i.includes('<meta name="app-release" content="'+E+'">'))fail('release mismatch');
-if(!String(m.name||'').includes('R1.5.145')||!String(m.short_name||'').includes('R1.5.145'))fail('manifest release mismatch');
+if(!String(m.name||'').includes('R1.5.146')||!String(m.short_name||'').includes('R1.5.146'))fail('manifest release mismatch');
 
 for(const x of [
  'R1579_DASHBOARD_VISUAL_SYSTEM_FIRST_TAP_NAVIGATION_FIX_RELEASE',
@@ -166,3 +166,7 @@ if(!i.includes('HR_R15144_PREMIUM_REDESIGN')||!i.includes('@layer hr144'))fail('
 console.log('VERIFY_R15144_PREMIUM_REDESIGN OK');
 
 const statsScript=i.match(/<script id="hr145-smart-hr-script">([\s\S]*?)<\/script>/);if(!statsScript)fail('stats script missing');new Function(statsScript[1])();const stats=globalThis.HR145Stats;const base={perm:[{division:' أ '},{division:'أ'},{division:'__proto__'},{division:''}],cont:[{division:'أ'},{division:'ب'},{division:'36'}]};const before=JSON.stringify(base);const a=stats.aggregate(base,'all','division');if(a.counts.total!==7||a.counts.perm!==4||a.counts.cont!==3||a.rows.length!==4||a.rows.find(r=>r.name==='أ').total!==3||a.rows.find(r=>r.name==='غير محدد').total!==2||JSON.stringify(base)!==before)fail('aggregate invariant');if(stats.aggregate(base,'cont','division').counts.total!==3||stats.sortRows(a.rows,'total','أ').length!==1)fail('scope/search invariant');if(!engine.includes('exportAggregate')||!engine.includes('countTotal'))fail('aggregate export missing');console.log('VERIFY_R15145_STATS_AGGREGATION_OK');
+
+// Grouped statistics regression: synthetic data only.
+const g=globalThis.HR146Stats;const fixture={perm:[{division:' أ ',education:'بكالوريوس',grade:3,jobTitle:'مهندس',hireDate:'2020-12-08',gender:'ذكر'},{division:'أ',education:'دبلوم',grade:4,jobTitle:'مهندس',hireDate:'2020-12-07',gender:'أنثى'},{division:'ب',education:'بكالوريوس',grade:0,jobTitle:'كاتب',hireDate:'2030-01-01',gender:'ذكر'}],cont:[{division:'أ',education:'بكالوريوس',grade:'',jobTitle:'كاتب',hireDate:'2021-02-30',gender:'أنثى'},{division:'',education:'',grade:'',jobTitle:'',hireDate:'',gender:''}]};const original=JSON.stringify(fixture);const now=new Date('2026-12-07T10:00:00Z');for(const field of Object.keys(stats.fields)){const groups=g.grouped(fixture,'all',field,now),count=g.totals(groups);if(count.total!==5||count.perm!==3||count.cont!==2||groups.length!==3||groups.some(u=>g.totals(u.categories).total!==u.total))fail('grouped counts '+field);const model=g.groupedModel(groups,field,'all','test','2026/12/07');if(model.counts.total!==5||model.rows.reduce((s,r)=>s+Number(r.at(-1)),0)!==5||model.rows.some(r=>r.length!==model.columns.length))fail('grouped export '+field);}
+const selected=g.visibleGroups(g.grouped(fixture,'all','education',now),'أ','','total');if(selected.length!==1||selected[0].total!==3||selected[0].categories.find(r=>r.name==='بكالوريوس').total!==2||g.totals(g.grouped(fixture,'cont','gender',now)).total!==2||g.visibleGroups(g.grouped(fixture,'all','grade',now),'','ب','name').length!==1||JSON.stringify(fixture)!==original)fail('grouped selection');const serviceRows=g.grouped(fixture,'all','service',now);if(serviceRows.find(u=>u.name==='أ').categories.find(r=>r.name==='غير محدد').total!==1||!i.includes('HR_R15146_SINGLE_LOADER')||!i.includes('id="hr110-auth-loader"'))fail('service/loader invariant');console.log('VERIFY_R15146_GROUPED_STATS_OK');
