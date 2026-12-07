@@ -1,8 +1,8 @@
 {
-    "versionCode":  7,
-    "versionName":  "1.2.4-secure",
-    "file":  "HR-ANDROID-V1.2.4-SECURE.apk",
-    "sha256":  "01d4da24b92946b660f279a194d2d82278c2408ad83e5f628e21bea80f7e95c3",
-    "sizeBytes":  6800604,
-    "notes":  "مركز أدوات مختصر، أيقونات ملونة أصلية، وتحكم بتصوير الشاشة."
+    "versionCode":  10,
+    "versionName":  "1.2.7-secure",
+    "file":  "HR-ANDROID-V1.2.7-SECURE.apk",
+    "sha256":  "67f6fecdbca53d97f38d16db69b7dbe7daf4c2cea62f55413f3493cf30d7e6b1",
+    "sizeBytes":  6808796,
+    "notes":  "إلغاء شاشة التحميل الإضافية مع الإبقاء على حماية التطبيق."
 }
