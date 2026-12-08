@@ -3,7 +3,7 @@ import fs from 'node:fs';
 
 const fail=m=>{console.error('VERIFY_MOBILE_R1 FAIL:',m);process.exit(1)};
 const read=p=>fs.readFileSync(p,'utf8');
-const E='MOBILE-R1.5.151-SMART-ALLOWANCES-PRO';
+const E='MOBILE-R1.5.152-FOCUSED-SEARCH';
 const CAREER='MOBILE-R1.5.88-REFERENCE-BACKED-CAREER-PROGRESSION-CONSOLIDATION';
 const countOf=(h,n)=>h.split(n).length-1;
 const key=(d,t)=>d+'|||'+String(t||'').trim();
@@ -19,7 +19,7 @@ const m=JSON.parse(read('manifest.webmanifest'));
 const v=read('VERSION.txt').trim();
 
 if(v!==E||!i.includes('<meta name="app-release" content="'+E+'">'))fail('release mismatch');
-if(!String(m.name||'').includes('R1.5.151')||!String(m.short_name||'').includes('R1.5.151'))fail('manifest release mismatch');
+if(!String(m.name||'').includes('R1.5.152')||!String(m.short_name||'').includes('R1.5.152'))fail('manifest release mismatch');
 
 for(const x of [
  'R1579_DASHBOARD_VISUAL_SYSTEM_FIRST_TAP_NAVIGATION_FIX_RELEASE',
@@ -207,3 +207,5 @@ if(a151.length!==1||h151.calendar(a151,'2027-01').counts[15]!==1||h151.calendar(
 for(const key of ['overview','allowance','due','thanks','credit','quality'])for(const detail of [true,false]){const m=h151.report(a151,key,detail,'أ','test');if(m.rows.length!==1||m.counts.total!==1||m.rows[0].length!==m.columns.length||detail&&(m.columns[0].k!=='name'||m.columns[1].k!=='employmentKind'))fail('allowance report '+key);}
 if(!i.includes('HR_R15151_SMART_ALLOWANCES_PRO')||!i.includes('hr151-person-tabs')||!i.includes('hr151-timeline')||!engine.includes('exportAllowance151')||!engine.includes('sessionGuard()'))fail('allowance UI/guard');
 console.log('VERIFY_R15151_SMART_ALLOWANCES_PRO_OK');
+
+const s152=globalThis.HR152Search;const sr152=[{name:'أحمد عبد الله علي',employeeNo:'001',division:'أ',due:'2027-01-01'},{name:'محمد حسين',employeeNo:'002',division:'ب',due:''}];for(const [q,n] of [['احمد',1],['عبدالله',1],['علي احمد',1],['٩٩٩',0],['٠٠١',1],['محمد',1],['غائب',0],['',2]])if(s152.search(sr152,q).length!==n)fail('search '+q);if(s152.search(sr152,'001','ب').length||a150[1].includes("['stats','الإحصائيات'")||a150[1].includes('function exportUnit(')||!a150[1].includes('function compactRow('))fail('focused allowance UI');console.log('VERIFY_R15152_FOCUSED_SEARCH_OK');
