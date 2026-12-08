@@ -3,7 +3,7 @@ import fs from 'node:fs';
 
 const fail=m=>{console.error('VERIFY_MOBILE_R1 FAIL:',m);process.exit(1)};
 const read=p=>fs.readFileSync(p,'utf8');
-const E='MOBILE-R1.5.150-ALLOWANCES-CENTER';
+const E='MOBILE-R1.5.151-SMART-ALLOWANCES-PRO';
 const CAREER='MOBILE-R1.5.88-REFERENCE-BACKED-CAREER-PROGRESSION-CONSOLIDATION';
 const countOf=(h,n)=>h.split(n).length-1;
 const key=(d,t)=>d+'|||'+String(t||'').trim();
@@ -19,7 +19,7 @@ const m=JSON.parse(read('manifest.webmanifest'));
 const v=read('VERSION.txt').trim();
 
 if(v!==E||!i.includes('<meta name="app-release" content="'+E+'">'))fail('release mismatch');
-if(!String(m.name||'').includes('R1.5.150')||!String(m.short_name||'').includes('R1.5.150'))fail('manifest release mismatch');
+if(!String(m.name||'').includes('R1.5.151')||!String(m.short_name||'').includes('R1.5.151'))fail('manifest release mismatch');
 
 for(const x of [
  'R1579_DASHBOARD_VISUAL_SYSTEM_FIRST_TAP_NAVIGATION_FIX_RELEASE',
@@ -198,3 +198,12 @@ console.log('VERIFY_R15149_COMPACT_ACTIONS_OK');
 const a150=i.match(/<script id="hr150-allowances-script">([\s\S]*?)<\/script>/);if(!a150)fail('allowances center missing');new Function(a150[1])();const h150=globalThis.HR150Allowances;const b150={perm:[{employeeNo:'001',name:'موظف مثال',division:'أ'},{employeeNo:'002',name:'ثاني'},{employeeNo:'003',name:'مكرر'},{employeeNo:'003',name:'مكرر آخر'}],cont:[{employeeNo:'004',name:'عقد'}]};const z150={schema:'hr-allowances-preview.v1',records:[{employeeNo:'001',officialName:'موظف مثال',salary:10,allowance:2,newSalary:12,due:'2027-01-01'},{employeeNo:'002',officialName:'خطأ'},{employeeNo:'003',officialName:'مكرر'},{employeeNo:'004',officialName:'عقد'}]};const r150=h150.validate(z150,b150);if(r150.rows.length!==1||r150.rejected!==3||r150.rows[0].employeeNo!=='001'||h150.filter(r150.rows,'001','أ','2027-01').length!==1||h150.date('2026-02-30')!==''||!i.includes('hr150AllowanceRoleAllowed')||!i.includes("bridgeFieldPublished('salary')"))fail('allowances identity/privacy invariant');z150.records.push({...z150.records[0]});if(h150.validate(z150,b150).rows.length!==0)fail('duplicate imported ID must be rejected');console.log('VERIFY_R15150_ALLOWANCES_CENTER_OK');
 
 const book150=h150.parseThanks('12976في2023/9/4\n3316 في 18/ 2/ 2025 ولديه خدمة مدورة حسب الامر 1978 في 30/ 1/ 2025');if(book150.books.length!==2||book150.books[0].number!=='3316'||book150.notes.length!==1||!book150.notes[0].includes('1978')||h150.parseThanks('لا يوجد').state!=='none'||h150.parseThanks('').state!=='missing'||h150.parseThanks('123 في 31/2/2025').books.length!==0)fail('thanks parsing invariant');console.log('VERIFY_R15150_PREMIUM_LAYOUT_OK');
+
+const h151=globalThis.HR151Allowances;
+for(const [raw,m,d,state] of [['لايوجد',0,0,'none'],['شهرين و23 يوم',2,23,'recorded'],['تسعة اشهر وتسعة وعشرون يوما',9,29,'recorded'],['ثلاثة اشهر وخمسة وعشرون يوما',3,25,'recorded'],['3شهر و20 يوما',3,20,'recorded'],['',null,null,'missing'],['صفاء',null,null,'review']]){const c=h151.credit(raw,null);if(c.months!==m||c.days!==d||c.state!==state)fail('credit parser '+raw);}
+if(h151.creditLabel(h151.credit('لا يوجد',null))!=='لا يوجد')fail('zero credit');
+const a151=h150.validate({schema:'hr-allowances-preview.v1',records:[{employeeNo:'001',officialName:'موظف مثال',salary:100,allowance:10,newSalary:110,due:'2027-01-15',creditRaw:'شهرين و23 يوم',thanks:'123 في 15/1/2026'}]},b150).rows;
+if(a151.length!==1||h151.calendar(a151,'2027-01').counts[15]!==1||h151.calendar(a151,'2027-02').days!==28||h151.groups(a151,'credit')[0].rows.length!==1)fail('calendar/group');
+for(const key of ['overview','allowance','due','thanks','credit','quality'])for(const detail of [true,false]){const m=h151.report(a151,key,detail,'أ','test');if(m.rows.length!==1||m.counts.total!==1||m.rows[0].length!==m.columns.length||detail&&(m.columns[0].k!=='name'||m.columns[1].k!=='employmentKind'))fail('allowance report '+key);}
+if(!i.includes('HR_R15151_SMART_ALLOWANCES_PRO')||!i.includes('hr151-person-tabs')||!i.includes('hr151-timeline')||!engine.includes('exportAllowance151')||!engine.includes('sessionGuard()'))fail('allowance UI/guard');
+console.log('VERIFY_R15151_SMART_ALLOWANCES_PRO_OK');
