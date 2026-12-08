@@ -1,8 +1,8 @@
 {
-    "versionCode":  10,
-    "versionName":  "1.2.7-secure",
-    "file":  "HR-ANDROID-V1.2.7-SECURE.apk",
-    "sha256":  "67f6fecdbca53d97f38d16db69b7dbe7daf4c2cea62f55413f3493cf30d7e6b1",
+    "versionCode":  11,
+    "versionName":  "1.2.8-secure",
+    "file":  "HR-ANDROID-V1.2.8-SECURE.apk",
+    "sha256":  "b6807c42420d8633bd155c6dc4d939c5e251b6162708876bd59b62bd256cda69",
     "sizeBytes":  6808796,
-    "notes":  "إلغاء شاشة التحميل الإضافية مع الإبقاء على حماية التطبيق."
+    "notes":  "منتقي JSON محلي مقيد لمعاينة العلاوات، دون تعديل صلاحيات الوصول للملفات."
 }
