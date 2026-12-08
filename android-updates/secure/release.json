@@ -1,8 +1,8 @@
 {
-    "versionCode":  11,
-    "versionName":  "1.2.8-secure",
-    "file":  "HR-ANDROID-V1.2.8-SECURE.apk",
-    "sha256":  "b6807c42420d8633bd155c6dc4d939c5e251b6162708876bd59b62bd256cda69",
-    "sizeBytes":  6808796,
-    "notes":  "منتقي JSON محلي مقيد لمعاينة العلاوات، دون تعديل صلاحيات الوصول للملفات."
+    "versionCode":  12,
+    "versionName":  "1.2.9-secure",
+    "file":  "HR-ANDROID-V1.2.9-SECURE.apk",
+    "sha256":  "58acc223a05f840edbc7fd29dbd31419249ba77e0f9dc7fd74493d07a14bd0b1",
+    "sizeBytes":  6812892,
+    "notes":  "إشعار واحد مختصر للإصدار الجديد وسجل الإصدارات داخل أدوات التطبيق."
 }
