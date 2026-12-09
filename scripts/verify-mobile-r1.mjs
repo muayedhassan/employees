@@ -3,7 +3,7 @@ import fs from 'node:fs';
 
 const fail=m=>{console.error('VERIFY_MOBILE_R1 FAIL:',m);process.exit(1)};
 const read=p=>fs.readFileSync(p,'utf8');
-const E='MOBILE-R1.5.154-SALARY-CAREER-LINK';
+const E='MOBILE-R1.5.155-CENTRAL-ALLOWANCES';
 const CAREER='MOBILE-R1.5.88-REFERENCE-BACKED-CAREER-PROGRESSION-CONSOLIDATION';
 const countOf=(h,n)=>h.split(n).length-1;
 const key=(d,t)=>d+'|||'+String(t||'').trim();
@@ -19,7 +19,7 @@ const m=JSON.parse(read('manifest.webmanifest'));
 const v=read('VERSION.txt').trim();
 
 if(v!==E||!i.includes('<meta name="app-release" content="'+E+'">'))fail('release mismatch');
-if(!String(m.name||'').includes('R1.5.154')||!String(m.short_name||'').includes('R1.5.154'))fail('manifest release mismatch');
+if(!String(m.name||'').includes('R1.5.155')||!String(m.short_name||'').includes('R1.5.155'))fail('manifest release mismatch');
 
 for(const x of [
  'R1579_DASHBOARD_VISUAL_SYSTEM_FIRST_TAP_NAVIGATION_FIX_RELEASE',
@@ -220,3 +220,6 @@ if(!a150[1].includes('root.hr150ClearPreviewForLock=close')||!a150[1].includes('
 console.log('VERIFY_R15153_SECURE_ALLOWANCE_LINK_OK');
 
 const c154=globalThis.HR154Career;for(const row of salary.salaryScale.rows)for(let ix=0;ix<row.stages.length;ix++){const a=c154.salaryPosition(row.stages[ix]);if(a.state!=='exact'||a.grade!==row.grade||a.stage!==ix+1)fail('salary matrix mismatch');}if(c154.salaryPosition(null).state!=='missing'||c154.salaryPosition(123456).state!=='outside')fail('salary no guessing');const annual154=c154.career({salary:296000,newSalary:302000,allowance:6000,jobTitle:'معاون مبرمج',education:'بكالوريوس',recordedGrade:'7'});if(annual154.state!=='annual'||annual154.afterTitle!=='معاون مبرمج'||annual154.next.title!=='مبرمج'||annual154.current.stage!==1||annual154.after.stage!==2)fail('annual career');if(c154.career({salary:296000,newSalary:362000,jobTitle:'معاون مبرمج',education:'',recordedGrade:'7'}).afterTitle||c154.nextTitle('عنوان غير موجود',7).state!=='unmapped'||c154.career({salary:296000,newSalary:362000,jobTitle:'معاون مبرمج',education:'بكالوريوس',recordedGrade:'6'}).next.state!=='recorded-grade-mismatch')fail('career guard');console.log('VERIFY_R15154_SALARY_CAREER_LINK_OK');
+
+// R1.5.155 central response contract: fail closed on version, counts, role and origin.
+const h155=globalThis.HR155Central, ver155='DATA-2026.12.09-123456';const env155={ok:true,role:'SYSTEM_ADMIN',version:'ALLOW-'+'a'.repeat(64),publishedAt:'2026-12-09T00:00:00Z',employeeVersion:ver155,payload:{schema:'hr-allowances-preview.v1',status:'secure-central-read',records:[{}]},quality:{total:1,accepted:1,duplicate:0,missingId:0,unmatched:0,nameConflict:0,spelling:0}};if(h155.envelope(env155,ver155)!==env155||!h155.bridgeOrigin('https://script.google.com')||!h155.bridgeOrigin('https://example.googleusercontent.com')||h155.bridgeOrigin('https://script.google.com.evil.test')||h155.bridgeOrigin('http://script.google.com'))fail('central contract/origin');const ancestor={};ancestor.parent=ancestor;const child={parent:ancestor},other={};other.parent=other;if(!h155.bridgeChild(child,ancestor)||h155.bridgeChild(other,ancestor))fail('bridge source binding');for(const value of [{...env155,role:'OTHER'},{...env155,employeeVersion:'other'},{...env155,quality:{...env155.quality,total:2}},{...env155,payload:{...env155.payload,records:[]}}]){let denied=false;try{h155.envelope(value,ver155)}catch(_){denied=true}if(!denied)fail('central rejection');}if(!a150[1].includes('mode=allowances&embed=1&nonce=')||!a150[1].includes('root.r1551CareerProgression.open(emp)')||!a150[1].includes('cancel155()')||!a150[1].includes('hr155-allowances-active'))fail('central navigation integration');console.log('VERIFY_R15155_CENTRAL_ALLOWANCES_OK');
