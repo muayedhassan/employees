@@ -100,7 +100,7 @@ window.hr111BootPerf={mark:mark,report:report};
   return originalSet.apply(this,arguments);
  };
  window.hr106PrivacyGuard={
-  release:'MOBILE-R1.5.152-FOCUSED-SEARCH',
+  release:'MOBILE-R1.5.153-SECURE-ALLOWANCE-LINK',
   isAllowed:function(){return permitted;},
   allowVerifiedSession:function(){permitted=true;},
   lock:function(){
@@ -198,7 +198,7 @@ window.hr111BootPerf={mark:mark,report:report};
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="app-release" content="MOBILE-R1.5.152-FOCUSED-SEARCH">
+<meta name="app-release" content="MOBILE-R1.5.153-SECURE-ALLOWANCE-LINK">
 
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12272,7 +12272,7 @@ body.subview-career.r1583-content-open #r1507-chrome-toggle .r1507-dot{width:8px
 // R1563_CAREER_MATCH_INTEGRITY | CANONICAL_EXACT_ONLY title matching + explicit source diagnostics; no fuzzy inference.
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.152-FOCUSED-SEARCH';
+var RELEASE='MOBILE-R1.5.153-SECURE-ALLOWANCE-LINK';
 var PAGE_ID='view-career';
 var MAP_URL='assets/job-title-progression.json';
 var JOB_URL='assets/job-titles.json';
@@ -12659,7 +12659,7 @@ body.subview-notes #r1502-dashboard{display:none!important}
 (function(){
 'use strict';
 
-var RELEASE='MOBILE-R1.5.152-FOCUSED-SEARCH';
+var RELEASE='MOBILE-R1.5.153-SECURE-ALLOWANCE-LINK';
 var PAGE_ID='view-notes';
 var DB_NAME='hr_mobile_personal_notes';
 var DB_VERSION=1;
@@ -13222,7 +13222,7 @@ window.r1571MyNotes={
 <script id="r1551-canonical-release">
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.152-FOCUSED-SEARCH';
+var RELEASE='MOBILE-R1.5.153-SECURE-ALLOWANCE-LINK';
 function setRelease(){try{APP_RELEASE=RELEASE}catch(e){window.APP_RELEASE=RELEASE}try{window.APP_RELEASE=RELEASE}catch(e){}try{var m=document.querySelector('meta[name="app-release"]');if(m)m.setAttribute('content',RELEASE)}catch(e){}try{R122_AUTO_STATUS='التحديث يدوي فقط';R122_AUTO_CHECK_MS=0}catch(e){}}
 function canonicalFromHtml(txt){txt=String(txt||'');var m=txt.match(/<meta\s+name=["']app-release["']\s+content=["']([^"']+)["'][^>]*>/i);if(!m)m=txt.match(/<meta\s+content=["']([^"']+)["']\s+name=["']app-release["'][^>]*>/i);return m&&m[1]?m[1]:''}
 async function fetchPublishedRelease(){if(navigator.onLine===false)return '';var u=new URL('index.html',location.href);u.searchParams.set('_release_check',Date.now().toString());u.searchParams.set('v','15145');var res=await fetch(u.toString(),{cache:'no-store',headers:{'Cache-Control':'no-cache, no-store, max-age=0','Pragma':'no-cache'}});if(!res.ok)throw new Error('HTTP '+res.status);return canonicalFromHtml(await res.text())}
@@ -13362,7 +13362,7 @@ body.light-mode #r1502-dashboard.r1579-dashboard .r1579-scope-card,body.light-mo
 // R1579_FIRST_TAP_ROUTER — explicit startup intent queue; no MutationObserver.
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.152-FOCUSED-SEARCH';
+var RELEASE='MOBILE-R1.5.153-SECURE-ALLOWANCE-LINK';
 var state={bootReady:false,pending:null,routing:false,userIntent:null,lastRoute:'',readyReason:''};
 var MODULES={
   employees:[
@@ -13628,7 +13628,7 @@ body.light-mode #r1502-dashboard.r1580-compact .r1580-stat b{color:#17325a!impor
 // R1580_VECTOR_ICON_SYSTEM — preserves the existing Font Awesome vector icon set.
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.152-FOCUSED-SEARCH';
+var RELEASE='MOBILE-R1.5.153-SECURE-ALLOWANCE-LINK';
 function $(s,r){return (r||document).querySelector(s)}
 function all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function numFromScope(key){var e=$('#r1502-dashboard [data-main="'+key+'"] .r1579-scope-count');var n=Number(String(e&&e.textContent||'').replace(/[^0-9]/g,''));return isFinite(n)?n:0}
@@ -13742,7 +13742,7 @@ window.r1580CompactProfessionalUI={release:RELEASE,enhance:enhance,install:insta
 // R1581_UNIFORM_CARD_TITLE_CLARITY
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.152-FOCUSED-SEARCH';
+var RELEASE='MOBILE-R1.5.153-SECURE-ALLOWANCE-LINK';
 var lastDataMode='perm';
 var routeBusy=false;
 function qs(s,r){return (r||document).querySelector(s)}
@@ -14015,7 +14015,7 @@ body.light-mode.r1582-ui #r1502-dashboard.r1580-compact .r1579-module-card .r157
 // R1582_PROFESSIONAL_SINGLE_SCROLL
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.152-FOCUSED-SEARCH';
+var RELEASE='MOBILE-R1.5.153-SECURE-ALLOWANCE-LINK';
 var resizeTimer=0;
 
 function q(s,r){return (r||document).querySelector(s)}
@@ -14207,7 +14207,7 @@ body.r1583-dashboard-home #r1502-dashboard.r1580-compact{
 // R1583_CONTENT_MODE_SWITCH
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.152-FOCUSED-SEARCH';
+var RELEASE='MOBILE-R1.5.153-SECURE-ALLOWANCE-LINK';
 var contentKey='';
 var adminWrapped=false;
 
@@ -14378,7 +14378,7 @@ body.r1583-content-open.chrome-collapsed #scroll{display:block!important}
 // R1584_CAPTURED_CONTENT_MODE_FIX
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.152-FOCUSED-SEARCH',pendingKey='',pendingTimer=0;
+var RELEASE='MOBILE-R1.5.153-SECURE-ALLOWANCE-LINK',pendingKey='',pendingTimer=0;
 function q(s,r){return (r||document).querySelector(s)}
 function forceChromeExpanded(){
  try{
@@ -14447,7 +14447,7 @@ body.r1583-content-open #r1507-chrome-toggle .r1507-dot{background:#37f0a5!impor
 // R1585_HOME_STABILITY
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.152-FOCUSED-SEARCH';
+var RELEASE='MOBILE-R1.5.153-SECURE-ALLOWANCE-LINK';
 function returnHome(){
  if(!document.body)return false;
  try{if(window.r1507ChromeSafeFloatingToggle&&typeof window.r1507ChromeSafeFloatingToggle.set==='function')window.r1507ChromeSafeFloatingToggle.set(false)}catch(e){}
@@ -14485,7 +14485,7 @@ body.r1583-content-open:not(.r1583-dashboard-home) #r1507-chrome-toggle{
 // R1586_HOME_NO_HIDE_SHOW
 (function(){
 'use strict';
-var RELEASE='MOBILE-R1.5.152-FOCUSED-SEARCH';
+var RELEASE='MOBILE-R1.5.153-SECURE-ALLOWANCE-LINK';
 function normalizeDashboardHome(){
   if(!document.body)return false;
   if(document.body.classList.contains('r1583-dashboard-home')&&!document.body.classList.contains('r1583-content-open')){
@@ -17501,22 +17501,25 @@ function report151(rows,key,detail,unit,created){const sorted=ordered(rows,key),
  return {title,scope:'الشعبة: '+unit+' | السجلات المطابقة من المعاينة المحلية',version:'R1.5.151',created,aggregate:!detail,columns,rows:values,counts:{total:sorted.length,perm:sorted.length,cont:0},groups:[]};}
 function calendar151(rows,ym){if(!/^\d{4}-\d{2}$/.test(ym))return {start:0,days:0,counts:{}};const [y,m]=ym.split('-').map(Number);if(m<1||m>12)return {start:0,days:0,counts:{}};const start=(new Date(Date.UTC(y,m-1,1)).getUTCDay()+1)%7,days=new Date(Date.UTC(y,m,0)).getUTCDate(),counts={};for(const r of rows)if(r.due.startsWith(ym+'-')){const d=Number(r.due.slice(-2));counts[d]=(counts[d]||0)+1;}return {start,days,counts};}
 
+/* HR_R15153_SECURE_ALLOWANCE_LINK — unique ID, conservative spelling checks. */
+function nameLinkKey(v){return name(v).replace(/[أإآٱ]/g,'ا').replace(/\s+/g,'');}
+function nameLinkStatus(a,b){const x=name(a),y=name(b);if(!x||!y)return 'review';if(x===y)return 'exact';const k=nameLinkKey(x);return k&&k===nameLinkKey(y)?'spelling':'review';}
 function validate(payload,base){
  if(!payload||payload.schema!=='hr-allowances-preview.v1'||!Array.isArray(payload.records)||payload.records.length>10000)throw Error('صيغة الملف غير معتمدة');
  const all=[...(base.perm||[]).map(e=>({e,kind:'perm'})),...(base.cont||[]).map(e=>({e,kind:'cont'}))],by=new Map(),seen=new Map();
  for(const item of all){const k=id(item.e.employeeNo);if(k){const a=by.get(k)||[];a.push(item);by.set(k,a);}}
  for(const r of payload.records){const k=id(r?.employeeNo);seen.set(k,(seen.get(k)||0)+1);}
- const rows=[];let rejected=0;
- for(const r of payload.records){const k=id(r?.employeeNo),c=by.get(k)||[];if(!/^\d{1,30}$/.test(k)||seen.get(k)!==1||c.length!==1||c[0].kind!=='perm'||!name(r?.officialName)||name(c[0].e.name)!==name(r.officialName)){rejected++;continue;}
- const e=c[0].e;rows.push({employeeNo:k,name:text(e.name),division:text(e.division)||'غير محدد',jobTitle:text(e.jobTitle),salary:money(r.salary),allowance:money(r.allowance),newSalary:money(r.newSalary),due:date(r.due),creditMonths:money(r.creditMonths),credit:credit(r.creditRaw,money(r.creditMonths)),thanks:text(r.thanks).slice(0,12000),parsed:parseThanks(text(r.thanks).slice(0,12000))});}
- return {rows,rejected,total:payload.records.length,duplicateCount:[...seen].filter(([k,n])=>k&&n>1).length,blankCount:seen.get('')||0};
+ const rows=[],nameNotices=[];let rejected=0;
+ for(const r of payload.records){const k=id(r?.employeeNo),c=by.get(k)||[];if(!/^\d{1,30}$/.test(k)||seen.get(k)!==1||c.length!==1||c[0].kind!=='perm'){rejected++;continue;}
+ const e=c[0].e,status=nameLinkStatus(e.name,r?.officialName);if(status!=='exact')nameNotices.push({employeeNo:k,currentName:text(e.name),fileName:text(r?.officialName),status});if(status==='review'){rejected++;continue;}rows.push({employeeNo:k,name:text(e.name),division:text(e.division)||'غير محدد',jobTitle:text(e.jobTitle),salary:money(r.salary),allowance:money(r.allowance),newSalary:money(r.newSalary),due:date(r.due),creditMonths:money(r.creditMonths),credit:credit(r.creditRaw,money(r.creditMonths)),thanks:text(r.thanks).slice(0,12000),parsed:parseThanks(text(r.thanks).slice(0,12000))});}
+ return {rows,rejected,nameNotices,total:payload.records.length,duplicateCount:[...seen].filter(([k,n])=>k&&n>1).length,blankCount:seen.get('')||0};
 }
 /* HR_R15152_FAST_SEARCH — in-memory index, separate numeric and text modes. */
 const searchNorm=v=>name(digits(v)).replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase();
 const searchIndex=new WeakMap();
 function searchRows(rows,q,unit='',month=''){let entries=searchIndex.get(rows);if(!entries){entries=rows.map(r=>{const n=searchNorm(r.name);return {r,n,compact:n.replace(/\s/g,''),id:digits(r.employeeNo)};});searchIndex.set(rows,entries);}const n=searchNorm(q),numeric=/^\d+$/.test(n),tokens=n.split(' ').filter(Boolean),compact=n.replace(/\s/g,'');const out=[];for(const e of entries){if(unit&&e.r.division!==unit||month&&!e.r.due.startsWith(month))continue;let rank=0;if(n){if(numeric){if(e.id===n)rank=4;else if(e.id.startsWith(n))rank=3;else if(e.id.includes(n))rank=1;else continue;}else if(e.n===n||e.compact===compact)rank=4;else if(e.n.startsWith(n)||e.compact.startsWith(compact))rank=3;else if(e.n.includes(n)||e.compact.includes(compact))rank=2;else if(tokens.every(x=>e.n.includes(x)))rank=1;else continue;}out.push({r:e.r,rank});}if(n)out.sort((a,b)=>b.rank-a.rank||a.r.name.localeCompare(b.r.name,'ar'));return out.map(e=>e.r);}
 function filter(rows,q,unit,month){return searchRows(rows,q,unit,month);}
-root.HR150Allowances={validate,filter,date,parseThanks};root.HR152Search={search:searchRows};root.HR151Allowances={credit,creditLabel,calendar:calendar151,groups:groups151,report:report151,ordered,metric,missingFields};if(typeof document==='undefined')return;
+root.HR150Allowances={validate,filter,date,parseThanks};root.HR153Link={nameLinkStatus};root.HR152Search={search:searchRows};root.HR151Allowances={credit,creditLabel,calendar:calendar151,groups:groups151,report:report151,ordered,metric,missingFields};if(typeof document==='undefined')return;
 let overlay=null,guard=0,session=null,seq=0;
 const allowed=()=>{try{return !!(document.getElementById('hr105-auth')?.hidden&&root.hr150AllowanceRoleAllowed()&&root.hr105VerifiedAccount()&&root.hr106PrivacyGuard.isAllowed()&&root.hr106DataLoginReady()&&bridgeFieldPublished('name')&&bridgeFieldPublished('employeeNo'));}catch(_){return false;}};
 const financial=()=>{try{return allowed()&&bridgeFieldPublished('salary');}catch(_){return false;}};
@@ -17535,12 +17538,18 @@ function icon(kind){if(['calendar','people','award','clock','book','check','shie
  else {add('path',{d:'M20 4 35 10v10c0 9-7 14-15 17C12 34 5 29 5 20V10Z',fill:'#e5c380'});add('path',{d:'m13 20 5 5 10-12',fill:'none',stroke:'#80602c','stroke-width':3.5,'stroke-linecap':'round','stroke-linejoin':'round'});}
  return s;}
 function btn(label,fn,kind,cls=''){const b=el('button','hr150-btn '+cls);b.type='button';if(kind)b.append(icon(kind));b.append(el('span','',label));b.onclick=fn;return b;}
-function close(){seq++;session=null;root.hr150ReceiveLocalFile=null;root.hr150ClearPreviewForLock=null;clearInterval(guard);guard=0;if(overlay){overlay.replaceChildren();overlay.remove();overlay=null;}}
-function open(){if(!allowed())return;close();overlay=el('div','hr145-overlay hr150-overlay');overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','مركز العلاوات');const sheet=el('section','hr145-sheet hr150-sheet');overlay.append(sheet);document.body.append(overlay);overlay.onclick=e=>{if(e.target===overlay)close();};guard=setInterval(()=>{if(!allowed())close();else if(session&&(session.financial!==financial()||session.divisionAllowed!==bridgeFieldPublished('division'))){close();}},250);
- const header=el('header','hr150-head'),title=el('div','hr150-head-title');title.append(icon('money'),el('h2','','مركز العلاوات السنوية'));header.append(title,btn('إغلاق',close,null,'hr150-close'));sheet.append(header);
- const notice=el('div','hr150-notice');notice.append(icon('shield'),el('span','','معاينة محلية آمنة — لا رفع أو تعديل للبيانات'));sheet.append(notice);
+// Keep the validated, permission-filtered rows in memory only while the same authenticated session is active.
+function currentIdentity(){try{return root.firebase.app('HRUnifiedR15105').auth().currentUser?.uid||'';}catch(_){return '';}}
+function reusable(){return !!(session&&allowed()&&session.uid&&session.uid===currentIdentity()&&session.permRef===BASE.perm&&session.contRef===BASE.cont&&session.financial===financial()&&session.divisionAllowed===bridgeFieldPublished('division'));}
+function dismiss(){seq++;root.hr150ReceiveLocalFile=null;root.hr150ClearPreviewForLock=close;if(overlay){overlay.replaceChildren();overlay.remove();overlay=null;}}
+function close(){dismiss();session=null;clearInterval(guard);guard=0;}
+function watch(){if(!guard)guard=setInterval(()=>{if(!allowed()||(session&&!reusable()))close();},250);}
+root.hr150ClearPreviewForLock=close;
+function open(){if(!allowed())return close();if(session&&!reusable())close();else dismiss();overlay=el('div','hr145-overlay hr150-overlay');overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label','مركز العلاوات');const sheet=el('section','hr145-sheet hr150-sheet');overlay.append(sheet);document.body.append(overlay);overlay.onclick=e=>{if(e.target===overlay)dismiss();};watch();
+ const header=el('header','hr150-head'),title=el('div','hr150-head-title');title.append(icon('money'),el('h2','','مركز العلاوات السنوية'));header.append(title,btn('إغلاق',dismiss,null,'hr150-close'));sheet.append(header);
+ const notice=el('div','hr150-notice');notice.append(icon('shield'),el('span','','بيانات الجلسة فقط — تُمسح عند القفل أو الخروج'));sheet.append(notice);
  const file=el('input','hr150-file');file.type='file';file.accept='.json,application/json';file.setAttribute('aria-label','اختيار ملف العلاوات الخاص');file.hidden=true;
- const actions=el('div','hr150-top-actions');const picker=btn('فتح ملف العلاوات',()=>{if(!allowed())return;if(root.HrAllowancesPicker&&typeof root.HrAllowancesPicker.postMessage==='function'){root.HrAllowancesPicker.postMessage('pick-allowances-json');}else{file.click();}},'file','hr150-primary');actions.append(picker,btn('مسح المعاينة',()=>{if(!allowed())return close();session=null;seq++;file.value='';resetView();render();},null));sheet.append(file,actions);
+ const actions=el('div','hr150-top-actions');const picker=btn('فتح ملف العلاوات',()=>{if(!allowed())return;if(root.HrAllowancesPicker&&typeof root.HrAllowancesPicker.postMessage==='function'){root.HrAllowancesPicker.postMessage('pick-allowances-json');}else{file.click();}},'file','hr150-primary');actions.append(picker,btn('مسح البيانات',()=>{if(!allowed())return close();session=null;seq++;file.value='';resetView();render();},null));sheet.append(file,actions);
  const content=el('div','hr150-content');sheet.append(content);
  let q='',unit='',month='',day='',limit=30,tab='home',creditFilter='',calMonth='',bookMode='table',expanded=new Map(),scrollPositions=new Map();
  function render(){if(!allowed())return close();content.replaceChildren();if(!session){const empty=el('div','hr150-empty');empty.append(icon('calendar'),el('h3','','مركز العلاوات السنوية'),el('p','','افتح ملف العلاوات الخاص لعرض البيانات المطابقة.'));const features=el('div','hr150-feature-grid');for(const [k,t] of [['money','العلاوات'],['calendar','الاستحقاقات'],['award','كتب الشكر'],['clock','القدم']]){const x=el('div','hr150-feature');x.append(icon(k),el('span','',t));features.append(x);}empty.append(features);content.append(empty);return;}
@@ -17567,20 +17576,21 @@ function open(){if(!allowed())return;close();overlay=el('div','hr145-overlay hr1
  function dueBox(r){const section=el('div','hr151-pane');section.append(dateRow(r));const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Baghdad',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));const today=parts.year+'-'+parts.month+'-'+parts.day;const diff=r.due?Math.round((Date.parse(r.due)-Date.parse(today))/86400000):null;section.append(el('div','hr150-due-status',diff===null?'غير مسجل':diff===0?'تاريخ اليوم':diff>0?'متبقي '+diff+' يوم':'تاريخ سابق بـ '+Math.abs(diff)+' يوم — يحتاج تحققاً من التنفيذ'));return section;}
  function employeeCard(r,defaultTab){const card=el('article','hr150-card hr151-person');const body=el('div','hr151-pane');const choices=[['overview','العلاوة','money'],['due','الاستحقاق','calendar'],...(showMoney?[['thanks','كتب الشكر','award'],['credit','القدم','clock']]:[])];let active=expanded.get(r.employeeNo)||defaultTab;if(!choices.some(x=>x[0]===active))active='due';const switcher=el('div','hr151-person-tabs');function draw(){body.replaceChildren();for(const b of switcher.children)b.setAttribute('aria-pressed',String(b.dataset.pane===active));if(active==='overview'&&showMoney)body.append(salaryBox(r));else if(active==='due'||!showMoney)body.append(dueBox(r));else if(active==='thanks'){const h=el('div','hr150-book-heading');h.append(icon('award'),el('strong','','كتب الشكر'),el('b','hr150-num',String(r.parsed.books.length)));body.append(h,bookTable(r.parsed));}else body.append(creditBox(r));}for(const [k,t,i] of choices){if(k==='overview'&&!showMoney)continue;const b=btn(t,()=>{active=k;expanded.set(r.employeeNo,k);draw();},i,'hr151-person-tab');b.dataset.pane=k;switcher.append(b);}card.append(switcher,body);draw();return card;}
  function calendarBox(filtered){const box=el('section','hr151-calendar');if(!calMonth)calMonth=month||months[0]||new Date().toISOString().slice(0,7);const h=el('div','hr151-calendar-head');function shift(n){const [y,m]=calMonth.split('-').map(Number);calMonth=new Date(Date.UTC(y,m-1+n,1)).toISOString().slice(0,7);day='';month=calMonth;render();}h.append(btn('‹',()=>shift(-1),null),el('strong','',new Intl.DateTimeFormat('ar-IQ',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(calMonth+'-01T00:00:00Z'))),btn('›',()=>shift(1),null));box.append(h);const grid=el('div','hr151-calendar-grid');for(const t of ['س','ح','ن','ث','ر','خ','ج'])grid.append(el('span','hr151-day-label',t));const c=calendar151(filtered,calMonth);for(let i=0;i<c.start;i++)grid.append(el('span',''));for(let d=1;d<=c.days;d++){const iso=calMonth+'-'+String(d).padStart(2,'0'),b=btn(String(d),()=>{day=day===iso?'':iso;limit=30;populate();if(day){const first=list.querySelector('.hr151-person');if(first)first.scrollIntoView({block:'nearest',behavior:'auto'});}},null,'hr151-day');b.setAttribute('aria-pressed',String(day===iso));if(c.counts[d]){b.classList.add('has-due');b.append(el('small','hr150-num',String(c.counts[d])));}b.setAttribute('aria-label',iso+'، '+(c.counts[d]||0)+' استحقاق');grid.append(b);}box.append(grid);if(day)box.append(btn('إلغاء تحديد اليوم',()=>{day='';populate();},null));return box;}
- function qualityBox(){const d=el('div','hr151-quality');const counts=[['سجلات الملف المفتوح',total],['مرتبطة',rows.length],['مستبعدة عند التحقق',rejected],['أرقام مكررة في الملف المفتوح',session.duplicateCount||0],['أرقام فارغة في الملف المفتوح',session.blankCount||0],['تواريخ غير مسجلة أو غير صالحة',rows.filter(r=>!r.due).length],...(showMoney?[['قدم يحتاج تدقيقاً أو غير مسجل',rows.filter(r=>['missing','review'].includes(r.credit.state)).length]]:[])];for(const [k,v] of counts){const r=el('div','hr151-category-row');r.append(el('span','',k),el('b','hr150-num',String(v)));d.append(r);}d.append(el('p','hr150-note','وقت فتح الملف: '+session.loadedAt+' — الإحصاء يخص الملف المفتوح، لا ملف Excel الكامل.'));return disclosure('جودة البيانات','shield',d);}
+ function qualityBox(){const d=el('div','hr151-quality');const counts=[['سجلات الملف المفتوح',total],['مرتبطة',rows.length],['مستبعدة عند التحقق',rejected],['اختلافات إملائية مقبولة',session.nameNotices.filter(n=>n.status==='spelling').length],['اختلافات اسم تحتاج تدقيقاً',session.nameNotices.filter(n=>n.status==='review').length],['أرقام مكررة في الملف المفتوح',session.duplicateCount||0],['أرقام فارغة في الملف المفتوح',session.blankCount||0],['تواريخ غير مسجلة أو غير صالحة',rows.filter(r=>!r.due).length],...(showMoney?[['قدم يحتاج تدقيقاً أو غير مسجل',rows.filter(r=>['missing','review'].includes(r.credit.state)).length]]:[])];for(const [k,v] of counts){const r=el('div','hr151-category-row');r.append(el('span','',k),el('b','hr150-num',String(v)));d.append(r);}if(session.nameNotices.length){const checks=el('div','hr150-aux');for(const n of session.nameNotices){const item=el('div','hr150-card');item.append(el('b','hr150-num',n.employeeNo),el('span','','الاسم الرسمي: '+n.currentName),el('span','','الاسم في الملف: '+(n.fileName||'غير مسجل')),el('small','hr150-note',n.status==='spelling'?'اختلاف إملائي بسيط — مرتبط':'اختلاف جوهري — موقوف عن الربط'));checks.append(item);}d.append(disclosure('تدقيق اختلافات الأسماء','shield',checks));}d.append(el('p','hr150-note','وقت فتح الملف: '+session.loadedAt+' — الإحصاء يخص الملف المفتوح، لا ملف Excel الكامل.'));return disclosure('جودة البيانات','shield',d);}
  function compactRow(r,mode){const wrap=el('article','hr152-result'),head=el('button','hr152-result-head');head.type='button';const label=el('div','hr152-result-label');label.append(el('strong','',r.name));const meta=el('div','hr152-result-meta');const no=el('b','hr150-num',r.employeeNo);no.dir='ltr';meta.append(no,el('span','',r.division));label.append(meta);const arrow=el('span','hr152-chevron','‹');arrow.setAttribute('aria-hidden','true');head.append(icon('people'),label,arrow);head.setAttribute('aria-expanded','false');const detail=el('div','hr152-result-detail');detail.hidden=true;head.onclick=()=>{if(!allowed()||!session)return close();const was=head.getAttribute('aria-expanded')==='true';for(const h of list.querySelectorAll('.hr152-result-head[aria-expanded=true]')){h.setAttribute('aria-expanded','false');h.nextElementSibling.hidden=true;h.nextElementSibling.replaceChildren();}if(!was){head.setAttribute('aria-expanded','true');detail.hidden=false;detail.append(employeeCard(r,!showMoney?'due':mode));}};wrap.append(head,detail);return wrap;}
  function populate(){if(!allowed()||!session||session.financial!==financial())return close();list.replaceChildren();clear.hidden=!q;let filtered=filter(rows,q,unit,month);if(tab==='credit'&&creditFilter)filtered=filtered.filter(r=>r.credit.state===creditFilter);if(tab==='due'){const base=filter(rows,q,unit,'');if(!q.trim())list.append(calendarBox(base));if(day)filtered=base.filter(r=>r.due===day);else if(month)filtered=base.filter(r=>r.due.startsWith(month));else filtered=base;}
  if(tab==='thanks'){const b=btn(bookMode==='table'?'عرض زمني':'عرض الجدول',()=>{bookMode=bookMode==='table'?'timeline':'table';populate();},'book');list.append(b);}const mode=tab==='home'?'overview':tab;const label=q.trim()?'نتائج البحث':(navItems.find(x=>x[0]===mode)?.[1]||'العلاوات')+(tab==='due'&&day?' — '+displayDate(day):'');results.replaceChildren(el('strong','',label),el('span','hr150-count',filtered.length+' موظف'));
  if(!q.trim())filtered=ordered(filtered,!showMoney?'due':mode);const frag=document.createDocumentFragment();for(const r of filtered.slice(0,limit))frag.append(compactRow(r,mode));list.append(frag);if(!filtered.length)list.append(el('p','hr150-note','لا توجد نتائج مطابقة'));if(filtered.length>limit)list.append(btn('عرض المزيد',()=>{limit+=30;populate();},null));}
  let frame=0;search.oninput=()=>{q=search.value;limit=30;if(frame)cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{frame=0;if(search.isConnected&&session)populate();});};populate();}
  function resetView(){q='';unit='';month='';day='';calMonth='';creditFilter='';limit=30;tab='home';expanded.clear();scrollPositions.clear();}
- function receive(data){const result=validate(data,BASE),f=financial(),divisionAllowed=bridgeFieldPublished('division');if(!divisionAllowed)for(const r of result.rows)r.division='غير محدد';if(!f)for(const r of result.rows){r.salary=r.allowance=r.newSalary=null;r.thanks='';r.credit=credit('',null);r.parsed=parseThanks('');}session={...result,financial:f,divisionAllowed,loadedAt:new Date().toLocaleString('en-GB',{timeZone:'Asia/Baghdad'})};resetView();render();sheet.scrollTop=0;}
+ function receive(data){if(!allowed()||!currentIdentity())return close();const result=validate(data,BASE),f=financial(),divisionAllowed=bridgeFieldPublished('division');if(!divisionAllowed)for(const r of result.rows)r.division='غير محدد';if(!f)for(const r of result.rows){r.salary=r.allowance=r.newSalary=null;r.thanks='';r.credit=credit('',null);r.parsed=parseThanks('');}session={...result,uid:currentIdentity(),permRef:BASE.perm,contRef:BASE.cont,financial:f,divisionAllowed,loadedAt:new Date().toLocaleString('en-GB',{timeZone:'Asia/Baghdad'})};resetView();render();sheet.scrollTop=0;}
  function skeleton(){content.replaceChildren();const s=el('div','hr151-skeleton');s.setAttribute('role','status');s.append(el('p','','جاري التحقق من الملف'));for(let i=0;i<3;i++)s.append(el('div',''));content.append(s);}
+ // Native file selection may lock Android while the picker is open. Clear existing data, retain only the empty picker UI.
  root.hr150ClearPreviewForLock=()=>{session=null;seq++;resetView();render();};
  root.hr150ReceiveLocalFile=raw=>{if(!allowed()||!overlay)return;seq++;session=null;try{if(typeof raw!=='string'||raw.length>500000)throw Error();receive(JSON.parse(raw));}catch(_){render();content.replaceChildren(el('p','hr150-note','تعذر قراءة ملف العلاوات المعتمد.'));}};
  file.onchange=async()=>{const f=file.files?.[0];if(!f||!allowed())return;const token=++seq;session=null;skeleton();try{if(f.size>4000000)throw Error();const data=JSON.parse(await f.text());if(token!==seq||!allowed()||!overlay)return;receive(data);}catch(_){if(token===seq&&allowed()&&overlay)content.replaceChildren(el('p','hr150-note','تعذر قراءة ملف العلاوات المعتمد.'));}finally{file.value='';}};
  render();}
-root.hr150OpenAllowances=open;root.hr150CloseAllowances=close;root.addEventListener('pagehide',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay)close();});
+root.hr150OpenAllowances=open;root.hr150CloseAllowances=close;root.addEventListener('pagehide',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay)dismiss();});
 function install(){const host=document.getElementById('hr145-open-stats');if(host&&!document.getElementById('hr150-open-allowances')){const b=btn('مركز العلاوات السنوية',open,'money','hr150-entry');b.id='hr150-open-allowances';host.after(b);}}
 let scheduled=false;function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;install();});}install();document.addEventListener('DOMContentLoaded',install);new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true});
 })(globalThis);

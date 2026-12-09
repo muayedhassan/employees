@@ -3,7 +3,7 @@ import fs from 'node:fs';
 
 const fail=m=>{console.error('VERIFY_MOBILE_R1 FAIL:',m);process.exit(1)};
 const read=p=>fs.readFileSync(p,'utf8');
-const E='MOBILE-R1.5.152-FOCUSED-SEARCH';
+const E='MOBILE-R1.5.153-SECURE-ALLOWANCE-LINK';
 const CAREER='MOBILE-R1.5.88-REFERENCE-BACKED-CAREER-PROGRESSION-CONSOLIDATION';
 const countOf=(h,n)=>h.split(n).length-1;
 const key=(d,t)=>d+'|||'+String(t||'').trim();
@@ -19,7 +19,7 @@ const m=JSON.parse(read('manifest.webmanifest'));
 const v=read('VERSION.txt').trim();
 
 if(v!==E||!i.includes('<meta name="app-release" content="'+E+'">'))fail('release mismatch');
-if(!String(m.name||'').includes('R1.5.152')||!String(m.short_name||'').includes('R1.5.152'))fail('manifest release mismatch');
+if(!String(m.name||'').includes('R1.5.153')||!String(m.short_name||'').includes('R1.5.153'))fail('manifest release mismatch');
 
 for(const x of [
  'R1579_DASHBOARD_VISUAL_SYSTEM_FIRST_TAP_NAVIGATION_FIX_RELEASE',
@@ -209,3 +209,12 @@ if(!i.includes('HR_R15151_SMART_ALLOWANCES_PRO')||!i.includes('hr151-person-tabs
 console.log('VERIFY_R15151_SMART_ALLOWANCES_PRO_OK');
 
 const s152=globalThis.HR152Search;const sr152=[{name:'أحمد عبد الله علي',employeeNo:'001',division:'أ',due:'2027-01-01'},{name:'محمد حسين',employeeNo:'002',division:'ب',due:''}];for(const [q,n] of [['احمد',1],['عبدالله',1],['علي احمد',1],['٩٩٩',0],['٠٠١',1],['محمد',1],['غائب',0],['',2]])if(s152.search(sr152,q).length!==n)fail('search '+q);if(s152.search(sr152,'001','ب').length||a150[1].includes("['stats','الإحصائيات'")||a150[1].includes('function exportUnit(')||!a150[1].includes('function compactRow('))fail('focused allowance UI');console.log('VERIFY_R15152_FOCUSED_SEARCH_OK');
+
+// Unique-ID linkage: only tightly bounded orthographic equivalence is accepted.
+const h153=globalThis.HR153Link;
+for(const [a,b,expect] of [['محمد عبد الله أحمد','محمد عبدالله احمد','spelling'],['محمد علي','محمد علي','exact'],['محمد علي','محمد حسن','review'],['محمد علي','محمد','review'],['فاطمة علي','فاطمه علي','review'],['محمد علي','', 'review']])if(h153.nameLinkStatus(a,b)!==expect)fail('name link '+a+' '+b);
+const base153={perm:[{employeeNo:'001',name:'محمد عبد الله أحمد',division:'أ'},{employeeNo:'002',name:'محمد حسن'},{employeeNo:'003',name:'مكرر'},{employeeNo:'003',name:'مكرر'}],cont:[]};
+const data153={schema:'hr-allowances-preview.v1',records:[{employeeNo:'001',officialName:'محمد عبدالله احمد',salary:100},{employeeNo:'002',officialName:'محمد علي',salary:999},{employeeNo:'003',officialName:'مكرر'}]};
+const r153=h150.validate(data153,base153);if(r153.rows.length!==1||r153.rows[0].name!==base153.perm[0].name||r153.rejected!==2||r153.nameNotices.length!==2||r153.nameNotices[0].status!=='spelling'||r153.nameNotices[1].status!=='review')fail('ID linkage audit');
+if(!a150[1].includes('root.hr150ClearPreviewForLock=close')||!a150[1].includes('session.uid===currentIdentity()')||!a150[1].includes('session.permRef===BASE.perm')||!a150[1].includes('function dismiss()')||!a150[1].includes('function close(){dismiss();session=null')||!a150[1].includes('btn(\'إغلاق\',dismiss')||/localStorage|sessionStorage|indexedDB/.test(a150[1]))fail('in-memory guard invariant');
+console.log('VERIFY_R15153_SECURE_ALLOWANCE_LINK_OK');
