@@ -3,7 +3,7 @@ import fs from 'node:fs';
 
 const fail=m=>{console.error('VERIFY_MOBILE_R1 FAIL:',m);process.exit(1)};
 const read=p=>fs.readFileSync(p,'utf8');
-const E='MOBILE-R1.5.153-SECURE-ALLOWANCE-LINK';
+const E='MOBILE-R1.5.154-SALARY-CAREER-LINK';
 const CAREER='MOBILE-R1.5.88-REFERENCE-BACKED-CAREER-PROGRESSION-CONSOLIDATION';
 const countOf=(h,n)=>h.split(n).length-1;
 const key=(d,t)=>d+'|||'+String(t||'').trim();
@@ -19,7 +19,7 @@ const m=JSON.parse(read('manifest.webmanifest'));
 const v=read('VERSION.txt').trim();
 
 if(v!==E||!i.includes('<meta name="app-release" content="'+E+'">'))fail('release mismatch');
-if(!String(m.name||'').includes('R1.5.153')||!String(m.short_name||'').includes('R1.5.153'))fail('manifest release mismatch');
+if(!String(m.name||'').includes('R1.5.154')||!String(m.short_name||'').includes('R1.5.154'))fail('manifest release mismatch');
 
 for(const x of [
  'R1579_DASHBOARD_VISUAL_SYSTEM_FIRST_TAP_NAVIGATION_FIX_RELEASE',
@@ -218,3 +218,5 @@ const data153={schema:'hr-allowances-preview.v1',records:[{employeeNo:'001',offi
 const r153=h150.validate(data153,base153);if(r153.rows.length!==1||r153.rows[0].name!==base153.perm[0].name||r153.rejected!==2||r153.nameNotices.length!==2||r153.nameNotices[0].status!=='spelling'||r153.nameNotices[1].status!=='review')fail('ID linkage audit');
 if(!a150[1].includes('root.hr150ClearPreviewForLock=close')||!a150[1].includes('session.uid===currentIdentity()')||!a150[1].includes('session.permRef===BASE.perm')||!a150[1].includes('function dismiss()')||!a150[1].includes('function close(){dismiss();session=null')||!a150[1].includes('btn(\'إغلاق\',dismiss')||/localStorage|sessionStorage|indexedDB/.test(a150[1]))fail('in-memory guard invariant');
 console.log('VERIFY_R15153_SECURE_ALLOWANCE_LINK_OK');
+
+const c154=globalThis.HR154Career;for(const row of salary.salaryScale.rows)for(let ix=0;ix<row.stages.length;ix++){const a=c154.salaryPosition(row.stages[ix]);if(a.state!=='exact'||a.grade!==row.grade||a.stage!==ix+1)fail('salary matrix mismatch');}if(c154.salaryPosition(null).state!=='missing'||c154.salaryPosition(123456).state!=='outside')fail('salary no guessing');const annual154=c154.career({salary:296000,newSalary:302000,allowance:6000,jobTitle:'معاون مبرمج',education:'بكالوريوس',recordedGrade:'7'});if(annual154.state!=='annual'||annual154.afterTitle!=='معاون مبرمج'||annual154.next.title!=='مبرمج'||annual154.current.stage!==1||annual154.after.stage!==2)fail('annual career');if(c154.career({salary:296000,newSalary:362000,jobTitle:'معاون مبرمج',education:'',recordedGrade:'7'}).afterTitle||c154.nextTitle('عنوان غير موجود',7).state!=='unmapped'||c154.career({salary:296000,newSalary:362000,jobTitle:'معاون مبرمج',education:'بكالوريوس',recordedGrade:'6'}).next.state!=='recorded-grade-mismatch')fail('career guard');console.log('VERIFY_R15154_SALARY_CAREER_LINK_OK');
